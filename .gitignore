@@ -1,0 +1,33 @@
+
+# Visual Studio temporary files
+.vs/
+**/.vs/
+*.suo
+*.user
+
+# .NET generated files
+**/bin/
+**/obj/
+
+# Private uploads
+PrivateUploads/
+**/PrivateUploads/
+
+# Database files
+*.bak
+*.mdf
+*.ldf
+
+# Sensitive settings
+appsettings.json
+appsettings.*.json
+**/appsettings.json
+**/appsettings.*.json
+.env
+.env.*
+*.pfx
+*.key
+secrets.json
+
+# HTTP requests containing JWT tokens
+*.http

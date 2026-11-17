@@ -1,0 +1,42 @@
+
+# Visual Studio
+.vs/
+**/.vs/
+*.suo
+*.user
+
+# .NET Build
+**/bin/
+**/obj/
+TestResults/
+
+# NuGet
+*.nupkg
+
+# Secrets and local configuration
+appsettings.json
+appsettings.*.json
+**/appsettings.json
+**/appsettings.*.json
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+secrets.json
+
+# HTTP testing files (may contain JWT tokens)
+*.http
+
+# Private user uploads
+PrivateUploads/
+**/PrivateUploads/
+
+# Database files and backups
+*.bak
+*.mdf
+*.ldf
+
+# Temporary files
+*.tmp
+*.log
