@@ -592,6 +592,7 @@ public partial class fyp_HumrahContext : DbContext
             entity.Property(e => e.Destination).HasMaxLength(200);
             entity.Property(e => e.DestinationLatitude).HasColumnType("decimal(9, 6)");
             entity.Property(e => e.DestinationLongitude).HasColumnType("decimal(9, 6)");
+            entity.Property(e => e.SavedRouteName).HasMaxLength(60);
             entity.Property(e => e.Origin).HasMaxLength(200);
             entity.Property(e => e.OriginLatitude).HasColumnType("decimal(9, 6)");
             entity.Property(e => e.OriginLongitude).HasColumnType("decimal(9, 6)");

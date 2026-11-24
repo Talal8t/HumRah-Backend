@@ -8,6 +8,8 @@ public class DriverDocumentDto
 
     // Example: CNIC_FRONT, LICENSE
     public string? DocumentType { get; set; }
+    public string? VehicleRegistrationNumber { get; set; }
+    public string? LicenseNumberLastFour { get; set; }
 
     // FYP mein usually Approved hoga
     public string? VerificationStatus { get; set; }

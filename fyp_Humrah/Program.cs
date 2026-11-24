@@ -1,3 +1,15 @@
+using fyp_Humrah.Services.Routing;
+using fyp_Humrah.Services.Common.RideTracking;
+using fyp_Humrah.Services.RideManagement.RideLifecycle;
+using fyp_Humrah.Services.CostSharing.CostEstimation;
+using fyp_Humrah.Services.CostSharing.CostAllocation;
+using fyp_Humrah.Services.CostSharing.CostFinalization;
+using fyp_Humrah.Services.Booking.RideRequest;
+using fyp_Humrah.Services.Booking.BookingManagement;
+using fyp_Humrah.Services.Booking.SeatAllocation;
+using fyp_Humrah.Services.RideManagement.DriverRide;
+using fyp_Humrah.Services.Matching.RideMatching;
+using fyp_Humrah.Services.Matching.RouteMatching;
 using fyp_humrah.Data;
 using fyp_humrah.Services.Authentication.Signup;
 using fyp_Humrah.Data;
@@ -41,7 +53,9 @@ builder.Services
         options.Password.RequireLowercase = true;
         options.Password.RequireNonAlphanumeric = true;
 
-        options.User.RequireUniqueEmail = true;
+        // Identity ka built-in email rule phone-only signup par bhi email maangta hai.
+        // Signup aur profile services email verify karti hain, SQL uniqueness enforce karta hai.
+        options.User.RequireUniqueEmail = false;
 
         options.Stores.SchemaVersion =
             IdentitySchemaVersions.Version1;
@@ -202,6 +216,37 @@ builder.Services.AddScoped<IProfileActivityService,ProfileActivityService>();
 // Completed ride ke Rider/Driver ratings
 builder.Services.AddScoped<IRideRatingService,RideRatingService>();
 
+builder.Services.AddHttpClient<IRoutingService, OsrmRoutingService>(client =>
+{
+    var endpoint = builder.Configuration["Routing:OsrmBaseUrl"] ?? "https://router.project-osrm.org/";
+    client.BaseAddress = new Uri(endpoint.TrimEnd('/') + "/");
+    // OSRM ko app ka User-Agent bhejo; khali header par request reject hoti hai.
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("HumRah-FYP/1.0");
+    client.Timeout = TimeSpan.FromSeconds(10);
+});
+builder.Services.AddScoped<IDriverRideService, DriverRideService>();
+builder.Services.AddScoped<IRideMatchingService, RideMatchingService>();
+builder.Services.AddSingleton<IRouteMatchingService, RouteMatchingService>();
+builder.Services.AddScoped<IRideRequestService, RideRequestService>();
+builder.Services.AddScoped<BookingItineraryService>();
+builder.Services.AddScoped<RequestItineraryPreviewService>();
+builder.Services.AddScoped<RideQuoteService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+builder.Services.AddSingleton<ISeatAllocationService, SeatAllocationService>();
+builder.Services.AddScoped<IRideLifecycleService, RideLifecycleService>();
+builder.Services.AddOptions<TrackingOptions>().BindConfiguration("Tracking")
+    .Validate(settings => settings.MaxSampleAgeSeconds > 0 && settings.FutureSkewSeconds >= 0 &&
+        settings.StaleAfterSeconds > 0 && settings.MaxAccuracyMeters is > 0 and <= 999999 &&
+        settings.MaxSpeedKmh is > 0 and <= 9999 && settings.JumpSlackMeters >= 0 &&
+        settings.RouteCorridorMeters > 0 && settings.EtaCacheSeconds is > 0 and <= 120)
+    .ValidateOnStart();
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<RouteProgressService>();
+builder.Services.AddScoped<RideTrackingService>();
+builder.Services.AddScoped<IRideTrackingService>(services => services.GetRequiredService<RideTrackingService>());
+builder.Services.AddScoped<EtaService>();
+builder.Services.AddSingleton<ICostAllocationService, CostAllocationService>();
+builder.Services.AddScoped<ICostFinalizationService, CostFinalizationService>();
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -214,7 +259,12 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
+// Local Android testing HTTP par hoti hai. Development mein redirect se
+// phone HTTPS dev certificate wale port par chala jata tha.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseExceptionHandler();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="fyp_Humrah/fyp_Humrah.csproj" />
+  <Project Path="Humrah.Backend.Tests/Humrah.Backend.Tests.csproj" />
 </Solution>

@@ -36,6 +36,11 @@ public class DriverDocumentService : IDriverDocumentService
             {
                 DocumentId = d.DocumentId,
                 DocumentType = d.DocumentType,
+                VehicleRegistrationNumber = d.DocumentType == "VEHICLE_REGISTRATION" ||
+                    d.DocumentType == "VEHICLE_FRONT" || d.DocumentType == "VEHICLE_REAR" ||
+                    d.DocumentType == "VEHICLE_SIDE" ? d.DocumentNumber : null,
+                LicenseNumberLastFour = d.DocumentType == "LICENSE" && d.DocumentNumber != null &&
+                    d.DocumentNumber.Length >= 4 ? d.DocumentNumber.Substring(d.DocumentNumber.Length - 4) : null,
                 VerificationStatus = d.VerificationStatus,
                 ExpiryDate = d.ExpiryDate,
                 UploadedAt = d.UploadedAt
@@ -71,6 +76,11 @@ public class DriverDocumentService : IDriverDocumentService
             {
                 DocumentId = d.DocumentId,
                 DocumentType = d.DocumentType,
+                VehicleRegistrationNumber = d.DocumentType == "VEHICLE_REGISTRATION" ||
+                    d.DocumentType == "VEHICLE_FRONT" || d.DocumentType == "VEHICLE_REAR" ||
+                    d.DocumentType == "VEHICLE_SIDE" ? d.DocumentNumber : null,
+                LicenseNumberLastFour = d.DocumentType == "LICENSE" && d.DocumentNumber != null &&
+                    d.DocumentNumber.Length >= 4 ? d.DocumentNumber.Substring(d.DocumentNumber.Length - 4) : null,
                 VerificationStatus = d.VerificationStatus,
                 ExpiryDate = d.ExpiryDate,
                 UploadedAt = d.UploadedAt

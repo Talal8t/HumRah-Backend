@@ -14,7 +14,9 @@ public static class SignupBusinessLogic
             return Fail("ContactRequired", "Email or phone is required.");
 
         if (!string.IsNullOrWhiteSpace(request.EmailAddress) &&
-            !new EmailAddressAttribute().IsValid(request.EmailAddress.Trim()))
+            (request.EmailAddress.Trim().Length > 256 ||
+             request.EmailAddress.Trim().Any(char.IsWhiteSpace) ||
+             !new EmailAddressAttribute().IsValid(request.EmailAddress.Trim())))
             return Fail("InvalidEmail", "Invalid email address.");
 
         if (!string.IsNullOrWhiteSpace(request.PhoneNumber) &&

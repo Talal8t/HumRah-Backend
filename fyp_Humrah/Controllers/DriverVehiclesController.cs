@@ -1,4 +1,7 @@
-﻿
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using fyp_Humrah.Services.Verification.DriverVerification;
+
 using fyp_Humrah.DTOs.Vehicle;
 using fyp_Humrah.Services.VehicleManagement;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -19,6 +22,36 @@ public class DriverVehiclesController : ControllerBase
         IDriverVehicleService vehicleService)
     {
         _vehicleService = vehicleService;
+    }
+
+    [HttpPost]
+    [Consumes("multipart/form-data")]
+    [RequestSizeLimit(25_000_000)]
+    public async Task<IActionResult> AddVehicle(
+        [FromForm] AddVehicleDto request,
+        [FromServices] IDriverVerificationService verification,
+        CancellationToken token)
+    {
+        if (!int.TryParse(User.FindFirst("sub")?.Value, out var userId) || userId <= 0)
+            return Unauthorized();
+
+        try
+        {
+            var vehicleId = await verification.AddVehicleAsync(userId, request, token);
+            return CreatedAtAction(nameof(GetVehicleById), new { vehicleId }, new { vehicleId });
+        }
+        catch (ArgumentException error)
+        {
+            return BadRequest(new { message = error.Message });
+        }
+        catch (InvalidOperationException error)
+        {
+            return Conflict(new { message = error.Message });
+        }
+        catch (DbUpdateException error) when (error.InnerException is SqlException { Number: 2601 or 2627 })
+        {
+            return Conflict(new { message = "Vehicle registration already exists." });
+        }
     }
 
     // ==========================================

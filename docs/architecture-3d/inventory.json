@@ -1,0 +1,2557 @@
+[
+  {
+    "path": "fyp_Humrah/Services/Verification/DriverVerification/DriverVerificationService.cs",
+    "root": "backend",
+    "name": "DriverVerificationService",
+    "classes": [
+      "DriverVerificationService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "DriverVerificationService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/VehicleManagement/DriverVehicleService.cs",
+    "root": "backend",
+    "name": "DriverVehicleService",
+    "classes": [
+      "DriverVehicleService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "DriverVehicleService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/VehicleManagement/VehicleUpdateResult.cs",
+    "root": "backend",
+    "name": "VehicleUpdateResult",
+    "classes": [
+      "VehicleUpdateResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/ContactChangeResult.cs",
+    "root": "backend",
+    "name": "ContactChangeResult",
+    "classes": [
+      "ContactChangeResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/DriverPreferenceCatalog.cs",
+    "root": "backend",
+    "name": "DriverPreferenceCatalog",
+    "classes": [
+      "DriverPreferenceCatalog"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/DriverPreferenceResult.cs",
+    "root": "backend",
+    "name": "DriverPreferenceResult",
+    "classes": [
+      "DriverPreferenceResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/EmailChangeResult.cs",
+    "root": "backend",
+    "name": "EmailUpdateResult",
+    "classes": [
+      "EmailUpdateResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/PasswordChangeResult.cs",
+    "root": "backend",
+    "name": "PasswordChangeResult",
+    "classes": [
+      "PasswordChangeResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/PhoneUpdateResult.cs",
+    "root": "backend",
+    "name": "PhoneUpdateResult",
+    "classes": [
+      "PhoneUpdateResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/ProfilePhotoUploadResult.cs",
+    "root": "backend",
+    "name": "ProfilePhotoUploadResult",
+    "classes": [
+      "ProfilePhotoUploadResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/ProfileService.cs",
+    "root": "backend",
+    "name": "ProfileService",
+    "classes": [
+      "ProfileService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "ProfileService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/RiderPreferenceCatalog.cs",
+    "root": "backend",
+    "name": "RiderPreferenceCatalog",
+    "classes": [
+      "RiderPreferenceCatalog"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/UserManagement/Profile/RiderPreferenceResult.cs",
+    "root": "backend",
+    "name": "RiderPreferenceResult",
+    "classes": [
+      "RiderPreferenceResult"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Routing/BookingItineraryService.cs",
+    "root": "backend",
+    "name": "BookingItineraryError",
+    "classes": [
+      "BookingItineraryError",
+      "BookingItineraryService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Routing/IRoutingService.cs",
+    "root": "backend",
+    "name": "RoutePreviewError",
+    "classes": [
+      "RoutePreviewError"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Routing/OsrmRoutingService.cs",
+    "root": "backend",
+    "name": "OsrmRoutingService",
+    "classes": [
+      "OsrmRoutingService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Routing/RequestItineraryPreviewService.cs",
+    "root": "backend",
+    "name": "RequestItineraryPreviewService",
+    "classes": [
+      "RequestItineraryPreviewService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "PreviewAsync"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/RideManagement/RideLifecycle/IRideLifecycleService.cs",
+    "root": "backend",
+    "name": "RideLifecycleAction",
+    "classes": [
+      "RideLifecycleAction"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs",
+    "root": "backend",
+    "name": "RideLifecyclePolicy",
+    "classes": [
+      "RideLifecyclePolicy"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/RideManagement/RideLifecycle/RideLifecycleService.cs",
+    "root": "backend",
+    "name": "RideLifecycleService",
+    "classes": [
+      "RideLifecycleService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/RideManagement/DriverRide/DriverRideService.cs",
+    "root": "backend",
+    "name": "DriverRideService",
+    "classes": [
+      "DriverRideService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "GetAsync"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/ProfileActivity/ProfileActivityService.cs",
+    "root": "backend",
+    "name": "ProfileActivityService",
+    "classes": [
+      "ProfileActivityService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "ProfileActivityService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Matching/RouteMatching/RouteMatchingService.cs",
+    "root": "backend",
+    "name": "RouteMatchingService",
+    "classes": [
+      "RouteMatchingService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "Match",
+      "FindSlots"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Matching/RideMatching/RideMatchingService.cs",
+    "root": "backend",
+    "name": "RideMatchingService",
+    "classes": [
+      "RideMatchingService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/FileStorage/PrivateFileStorageService.cs",
+    "root": "backend",
+    "name": "PrivateFileStorageService",
+    "classes": [
+      "PrivateFileStorageService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "PrivateFileStorageService",
+      "SaveImageAsync",
+      "DeleteAsync",
+      "SaveProfilePhotoAsync",
+      "DeleteProfilePhotoAsync"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/DriverDocuments/DriverDocumentService.cs",
+    "root": "backend",
+    "name": "DriverDocumentService",
+    "classes": [
+      "DriverDocumentService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "DriverDocumentService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/CostSharing/CostFinalization/CostFinalizationService.cs",
+    "root": "backend",
+    "name": "CostFinalizationService",
+    "classes": [
+      "CostFinalizationService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "Record"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/CostSharing/CostFinalization/SettlementAllocation.cs",
+    "root": "backend",
+    "name": "SettlementAllocation",
+    "classes": [
+      "SettlementAllocation"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/CostSharing/CostEstimation/ItineraryFareCalculator.cs",
+    "root": "backend",
+    "name": "ItineraryFareCalculator",
+    "classes": [
+      "ItineraryFareCalculator"
+    ],
+    "layer": "Services",
+    "methods": [
+      "Calculate"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/CostSharing/CostEstimation/RideQuoteService.cs",
+    "root": "backend",
+    "name": "RideQuoteService",
+    "classes": [
+      "RideQuoteService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/CostSharing/CostAllocation/CostAllocationService.cs",
+    "root": "backend",
+    "name": "CostAllocationService",
+    "classes": [
+      "CostAllocationService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "Allocate"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/RideTracking/EtaService.cs",
+    "root": "backend",
+    "name": "EtaService",
+    "classes": [
+      "EtaService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/RideTracking/IRideTrackingService.cs",
+    "root": "backend",
+    "name": "TrackingOptions",
+    "classes": [
+      "TrackingOptions"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/RideTracking/RideTrackingService.cs",
+    "root": "backend",
+    "name": "RideTrackingService",
+    "classes": [
+      "RideTrackingService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/RideTracking/RouteProgressService.cs",
+    "root": "backend",
+    "name": "RouteProgressService",
+    "classes": [
+      "RouteProgressService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "Project"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/Ratings/IRatingService.cs",
+    "root": "backend",
+    "name": "SubmitRatingOutcome",
+    "classes": [
+      "SubmitRatingOutcome"
+    ],
+    "layer": "Services",
+    "methods": [
+      "SubmitRatingResult"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Common/Ratings/RatingService.cs",
+    "root": "backend",
+    "name": "RideRatingService",
+    "classes": [
+      "RideRatingService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "RideRatingService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Booking/SeatAllocation/SeatAllocationService.cs",
+    "root": "backend",
+    "name": "SeatAllocationService",
+    "classes": [
+      "SeatAllocationService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "SelectSeats"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Booking/RideRequest/RideRequestService.cs",
+    "root": "backend",
+    "name": "RideRequestService",
+    "classes": [
+      "RideRequestService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Booking/BookingManagement/BookingService.cs",
+    "root": "backend",
+    "name": "BookingService",
+    "classes": [
+      "BookingService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Authentication/Signup/SignupService.cs",
+    "root": "backend",
+    "name": "SignupService",
+    "classes": [
+      "SignupService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "SignupService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Authentication/Login/LoginService.cs",
+    "root": "backend",
+    "name": "LoginService",
+    "classes": [
+      "LoginService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "LoginService"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Services/Authentication/Jwt/JwtTokenService.cs",
+    "root": "backend",
+    "name": "JwtTokenService",
+    "classes": [
+      "JwtTokenService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "JwtTokenService",
+      "GenerateToken"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/BookingPickupEstimate.cs",
+    "root": "backend",
+    "name": "BookingPickupEstimate",
+    "classes": [
+      "BookingPickupEstimate"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/DriverDocument.cs",
+    "root": "backend",
+    "name": "DriverDocument",
+    "classes": [
+      "DriverDocument"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/EmergencyContact.cs",
+    "root": "backend",
+    "name": "EmergencyContact",
+    "classes": [
+      "EmergencyContact"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/fyp_HumrahContext.cs",
+    "root": "backend",
+    "name": "fyp_HumrahContext",
+    "classes": [
+      "fyp_HumrahContext"
+    ],
+    "layer": "Entities",
+    "methods": [
+      "fyp_HumrahContext",
+      "fyp_HumrahContext",
+      "OnConfiguring",
+      "OnModelCreating",
+      "OnModelCreatingPartial"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/GroupInvitation.cs",
+    "root": "backend",
+    "name": "GroupInvitation",
+    "classes": [
+      "GroupInvitation"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/GroupMember.cs",
+    "root": "backend",
+    "name": "GroupMember",
+    "classes": [
+      "GroupMember"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/GroupRoute.cs",
+    "root": "backend",
+    "name": "GroupRoute",
+    "classes": [
+      "GroupRoute"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/GroupRouteStop.cs",
+    "root": "backend",
+    "name": "GroupRouteStop",
+    "classes": [
+      "GroupRouteStop"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/GroupSchedule.cs",
+    "root": "backend",
+    "name": "GroupSchedule",
+    "classes": [
+      "GroupSchedule"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/IssueReport.cs",
+    "root": "backend",
+    "name": "IssueReport",
+    "classes": [
+      "IssueReport"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/JourneyPreference.cs",
+    "root": "backend",
+    "name": "JourneyPreference",
+    "classes": [
+      "JourneyPreference"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Notification.cs",
+    "root": "backend",
+    "name": "Notification",
+    "classes": [
+      "Notification"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Preference.cs",
+    "root": "backend",
+    "name": "Preference",
+    "classes": [
+      "Preference"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Rating.cs",
+    "root": "backend",
+    "name": "Rating",
+    "classes": [
+      "Rating"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideBooking.cs",
+    "root": "backend",
+    "name": "RideBooking",
+    "classes": [
+      "RideBooking"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideCostCalculation.cs",
+    "root": "backend",
+    "name": "RideCostCalculation",
+    "classes": [
+      "RideCostCalculation"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideEvent.cs",
+    "root": "backend",
+    "name": "RideEvent",
+    "classes": [
+      "RideEvent"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideGroup.cs",
+    "root": "backend",
+    "name": "RideGroup",
+    "classes": [
+      "RideGroup"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideLiveStatus.cs",
+    "root": "backend",
+    "name": "RideLiveStatus",
+    "classes": [
+      "RideLiveStatus"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideMessage.cs",
+    "root": "backend",
+    "name": "RideMessage",
+    "classes": [
+      "RideMessage"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideRequest.cs",
+    "root": "backend",
+    "name": "RideRequest",
+    "classes": [
+      "RideRequest"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RiderTripPlan.cs",
+    "root": "backend",
+    "name": "RiderTripPlan",
+    "classes": [
+      "RiderTripPlan"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideSeat.cs",
+    "root": "backend",
+    "name": "RideSeat",
+    "classes": [
+      "RideSeat"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/RideShare.cs",
+    "root": "backend",
+    "name": "RideShare",
+    "classes": [
+      "RideShare"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/ShareRide.cs",
+    "root": "backend",
+    "name": "ShareRide",
+    "classes": [
+      "ShareRide"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Stopover.cs",
+    "root": "backend",
+    "name": "Stopover",
+    "classes": [
+      "Stopover"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/User.cs",
+    "root": "backend",
+    "name": "User",
+    "classes": [
+      "User"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/UserPreference.cs",
+    "root": "backend",
+    "name": "UserPreference",
+    "classes": [
+      "UserPreference"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Vehicle.cs",
+    "root": "backend",
+    "name": "Vehicle",
+    "classes": [
+      "Vehicle"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Models/Identity/HumrahIdentityUser.cs",
+    "root": "backend",
+    "name": "HumrahIdentityUser",
+    "classes": [
+      "HumrahIdentityUser"
+    ],
+    "layer": "Entities",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Data/customDbContext.cs",
+    "root": "backend",
+    "name": "customDbContext",
+    "classes": [
+      "customDbContext"
+    ],
+    "layer": "Data",
+    "methods": [
+      "customDbContext",
+      "OnModelCreating",
+      "OnModelCreatingPartial"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Data/HumrahIdentityDbContext.cs",
+    "root": "backend",
+    "name": "HumrahIdentityDbContext",
+    "classes": [
+      "HumrahIdentityDbContext"
+    ],
+    "layer": "Data",
+    "methods": [
+      "HumrahIdentityDbContext",
+      "OnModelCreating"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Data/IdentityEntities/SignupEmergencyContact.cs",
+    "root": "backend",
+    "name": "SignupEmergencyContact",
+    "classes": [
+      "SignupEmergencyContact"
+    ],
+    "layer": "Data",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/AuthController.cs",
+    "root": "backend",
+    "name": "AuthController",
+    "classes": [
+      "AuthController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "AuthController",
+      "GetCurrentUser"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/BookingCancellationController.cs",
+    "root": "backend",
+    "name": "BookingCancellationController",
+    "classes": [
+      "BookingCancellationController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/DriverDocumentsController.cs",
+    "root": "backend",
+    "name": "DriverDocumentsController",
+    "classes": [
+      "DriverDocumentsController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "DriverDocumentsController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/DriverRidesController.cs",
+    "root": "backend",
+    "name": "DriverRidesController",
+    "classes": [
+      "DriverRidesController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/DriverVehiclesController.cs",
+    "root": "backend",
+    "name": "DriverVehiclesController",
+    "classes": [
+      "DriverVehiclesController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "DriverVehiclesController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/DriverVerificationController.cs",
+    "root": "backend",
+    "name": "DriverVerificationController",
+    "classes": [
+      "DriverVerificationController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "DriverVerificationController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/FareSettlementController.cs",
+    "root": "backend",
+    "name": "FareSettlementController",
+    "classes": [
+      "FareSettlementController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "Booking",
+      "FinalizeBooking",
+      "Ride",
+      "FinalizeRide"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/ProfileActivityController.cs",
+    "root": "backend",
+    "name": "ProfileActivityController",
+    "classes": [
+      "ProfileActivityController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "ProfileActivityController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/ProfileController.cs",
+    "root": "backend",
+    "name": "ProfileController",
+    "classes": [
+      "ProfileController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "ProfileController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RequestItineraryController.cs",
+    "root": "backend",
+    "name": "RequestItineraryController",
+    "classes": [
+      "RequestItineraryController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RideFareQuotesController.cs",
+    "root": "backend",
+    "name": "RideFareQuotesController",
+    "classes": [
+      "RideFareQuotesController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RideLifecycleController.cs",
+    "root": "backend",
+    "name": "RideLifecycleController",
+    "classes": [
+      "RideLifecycleController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "Start",
+      "Arrive",
+      "Board",
+      "Dropoff",
+      "Complete"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RideRatingsController.cs",
+    "root": "backend",
+    "name": "RideRatingsController",
+    "classes": [
+      "RideRatingsController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "RideRatingsController"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RiderDiscoveryController.cs",
+    "root": "backend",
+    "name": "RiderDiscoveryController",
+    "classes": [
+      "RiderDiscoveryController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RideRequestsController.cs",
+    "root": "backend",
+    "name": "RideRequestsController",
+    "classes": [
+      "RideRequestsController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "Withdraw",
+      "Reject"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RideTrackingController.cs",
+    "root": "backend",
+    "name": "RideTrackingController",
+    "classes": [
+      "RideTrackingController"
+    ],
+    "layer": "Controllers",
+    "methods": [
+      "Ride",
+      "Booking"
+    ],
+    "mock": false
+  },
+  {
+    "path": "fyp_Humrah/Controllers/RoutingController.cs",
+    "root": "backend",
+    "name": "RoutingController",
+    "classes": [
+      "RoutingController"
+    ],
+    "layer": "Controllers",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/main.dart",
+    "root": "frontend",
+    "name": "HumRahApp",
+    "classes": [
+      "HumRahApp"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "main",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/app_button.dart",
+    "root": "frontend",
+    "name": "AppButtonVariant",
+    "classes": [
+      "AppButtonVariant",
+      "AppButton"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/contact_action_tile.dart",
+    "root": "frontend",
+    "name": "ContactActionTile",
+    "classes": [
+      "ContactActionTile"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/drawer.dart",
+    "root": "frontend",
+    "name": "HumRahMode",
+    "classes": [
+      "HumRahMode",
+      "HumRahDrawer"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "selectItem",
+      "menuItem",
+      "sectionTitle",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/drivereligibilitycard.dart",
+    "root": "frontend",
+    "name": "DriverEligibilityCard",
+    "classes": [
+      "DriverEligibilityCard"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/image_picker.dart",
+    "root": "frontend",
+    "name": "AppImageUploadField",
+    "classes": [
+      "AppImageUploadField"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/locationfield.dart",
+    "root": "frontend",
+    "name": "AppLocationField",
+    "classes": [
+      "AppLocationField"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/location_picker.dart",
+    "root": "frontend",
+    "name": "LocationPickerScreen",
+    "classes": [
+      "LocationPickerScreen",
+      "_LocationPickerScreenState"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "initState",
+      "dispose",
+      "_updateCorridorMeasurement",
+      "_fitWholeRoute",
+      "_onSearchChanged",
+      "_selectPlace",
+      "_confirmSelection",
+      "_buildSuggestions",
+      "_buildMap",
+      "_buildRouteRule",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/osmmap.dart",
+    "root": "frontend",
+    "name": "AppOsmMap",
+    "classes": [
+      "AppOsmMap",
+      "_AppOsmMapState"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "_fitTrip",
+      "didUpdateWidget",
+      "centerOnMyLocation",
+      "dispose",
+      "build",
+      "mapControlButton"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/profileheadercard.dart",
+    "root": "frontend",
+    "name": "Profileheadercard",
+    "classes": [
+      "Profileheadercard"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/profilemenutile.dart",
+    "root": "frontend",
+    "name": "ProfileMenuTile",
+    "classes": [
+      "ProfileMenuTile"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/rider_screen_layout.dart",
+    "root": "frontend",
+    "name": "RiderPage",
+    "classes": [
+      "RiderPage",
+      "RiderCard"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "openRiderSafety",
+      "build",
+      "build",
+      "riderIcon",
+      "riderInfo",
+      "riderNote"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/widgets/routemap.dart",
+    "root": "frontend",
+    "name": "RouteMap",
+    "classes": [
+      "RouteMap",
+      "_RouteMapState"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "_fitMap",
+      "didUpdateWidget",
+      "dispose",
+      "_changeZoom",
+      "_controlButton",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/stopoversheet.dart",
+    "root": "frontend",
+    "name": "StopoverSheet",
+    "classes": [
+      "StopoverSheet",
+      "_StopoverSheetState"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "initState",
+      "dispose",
+      "_saveStopover",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/text_field.dart",
+    "root": "frontend",
+    "name": "AppTextField",
+    "classes": [
+      "AppTextField",
+      "_AppTextFieldState"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/widgets/topbar.dart",
+    "root": "frontend",
+    "name": "HumRahTopBar",
+    "classes": [
+      "HumRahTopBar"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/theme/app_colors.dart",
+    "root": "frontend",
+    "name": "AppColors",
+    "classes": [
+      "AppColors"
+    ],
+    "layer": "Widgets",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/services/account_session.dart",
+    "root": "frontend",
+    "name": "AccountSession",
+    "classes": [
+      "AccountSession"
+    ],
+    "layer": "Services",
+    "methods": [
+      "initialize",
+      "updatePersonal",
+      "updateContact",
+      "updateEmergencyContacts"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/services/driver_ride_requests_service.dart",
+    "root": "frontend",
+    "name": "DriverRideRequestsService",
+    "classes": [
+      "DriverRideRequestsService",
+      "MockDriverRideRequestsService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "recordDropOffArrival",
+      "_loadDemoRequests",
+      "recordDropOffArrival",
+      "_replaceRequest"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/services/driver_ride_session.dart",
+    "root": "frontend",
+    "name": "DriverRideSession",
+    "classes": [
+      "DriverRideSession"
+    ],
+    "layer": "Services",
+    "methods": [
+      "dispose"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/services/location_service.dart",
+    "root": "frontend",
+    "name": "LocationService",
+    "classes": [
+      "LocationService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "dispose"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/services/rider_ride_service.dart",
+    "root": "frontend",
+    "name": "RiderRideService",
+    "classes": [
+      "RiderRideService",
+      "MockRiderRideService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "saveRoute",
+      "deleteRoute",
+      "savePreferences",
+      "simulateDriverResponse",
+      "simulateNextStage",
+      "simulateEndedBooking",
+      "advanceSamplePosition",
+      "_requireOwned",
+      "saveRoute",
+      "deleteRoute",
+      "savePreferences"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/services/ride_publish_service.dart",
+    "root": "frontend",
+    "name": "PublishedRide",
+    "classes": [
+      "PublishedRide",
+      "RidePublishService",
+      "MockRidePublishService"
+    ],
+    "layer": "Services",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/services/routing_service.dart",
+    "root": "frontend",
+    "name": "RoutingService",
+    "classes": [
+      "RoutingService"
+    ],
+    "layer": "Services",
+    "methods": [
+      "dispose"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Rider/riderhome.dart",
+    "root": "frontend",
+    "name": "RiderHomeScreen",
+    "classes": [
+      "RiderHomeScreen",
+      "_RiderHomeScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_refreshAccount",
+      "dispose",
+      "_findRide",
+      "_profile",
+      "_myRides",
+      "_savedRoutes",
+      "_location",
+      "_quickAction",
+      "build"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/Screens/Rider/rider_journey_screen.dart",
+    "root": "frontend",
+    "name": "RiderJourneyScreen",
+    "classes": [
+      "RiderJourneyScreen",
+      "_RiderJourneyScreenState",
+      "_WaitingDots",
+      "_WaitingDotsState",
+      "RiderTripSummarySheet",
+      "_RiderTripSummarySheetState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_simulate",
+      "_otherRides",
+      "_summary",
+      "_penalty",
+      "_sampleControls",
+      "build",
+      "didChangeDependencies",
+      "dispose",
+      "build",
+      "dispose",
+      "build"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/Screens/Rider/rider_my_rides.dart",
+    "root": "frontend",
+    "name": "RiderMyRidesScreen",
+    "classes": [
+      "RiderMyRidesScreen",
+      "_RiderMyRidesScreenState",
+      "RiderHistoricalDetailsScreen",
+      "RiderActivityScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "build",
+      "build",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Rider/rider_saved_routes.dart",
+    "root": "frontend",
+    "name": "RiderSavedRoutesScreen",
+    "classes": [
+      "RiderSavedRoutesScreen",
+      "RiderSaveRouteScreen",
+      "_RiderSaveRouteScreenState",
+      "RiderPreferencesScreen",
+      "_RiderPreferencesScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_edit",
+      "build",
+      "dispose",
+      "_save",
+      "build",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Rider/rider_search_flow.dart",
+    "root": "frontend",
+    "name": "RiderSeatSelectionScreen",
+    "classes": [
+      "RiderSeatSelectionScreen",
+      "_RiderSeatSelectionScreenState",
+      "RiderMatchingRidesScreen",
+      "_RiderMatchingRidesScreenState",
+      "RiderOfferCard",
+      "RiderRideDetailsScreen",
+      "_RiderRideDetailsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_seat",
+      "_continue",
+      "build",
+      "initState",
+      "build",
+      "build",
+      "_routeLine",
+      "build"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/Screens/Driver/add_edit_vehicle_screen.dart",
+    "root": "frontend",
+    "name": "AddEditVehicleScreen",
+    "classes": [
+      "AddEditVehicleScreen",
+      "_AddEditVehicleScreenState",
+      "ke"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_field",
+      "_saveVehicle",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driverhome.dart",
+    "root": "frontend",
+    "name": "DriverHomeScreen",
+    "classes": [
+      "DriverHomeScreen",
+      "_DriverHomeScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_refreshAccount",
+      "dispose",
+      "showMessage",
+      "openProfile",
+      "_buildSuggestions",
+      "_buildLocationCard",
+      "_buildRouteMap",
+      "openFullMap",
+      "_buildDriverModeBadge",
+      "_onDriverDrawerItem",
+      "_quickAction",
+      "_buildQuickActions",
+      "build"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/Screens/Driver/driverroutestopover.dart",
+    "root": "frontend",
+    "name": "DriverRouteStopoversScreen",
+    "classes": [
+      "DriverRouteStopoversScreen",
+      "_DriverRouteStopoversScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "showMessage",
+      "_invalidateRoute",
+      "moveStopover",
+      "openExpandedMap",
+      "routeField",
+      "stopoverCard",
+      "_buildRouteStatus",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driververification.dart",
+    "root": "frontend",
+    "name": "DriverVerificationScreen",
+    "classes": [
+      "DriverVerificationScreen",
+      "_DriverVerificationScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "buildField",
+      "twoColumns",
+      "showMessage",
+      "nextStep",
+      "previousStep",
+      "dispose",
+      "buildIdentityStep",
+      "buildLicenseStep",
+      "buildVehicleStep",
+      "buildStepCircle",
+      "buildStepper",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_activity_ratings_screen.dart",
+    "root": "frontend",
+    "name": "DriverActivityRatingsScreen",
+    "classes": [
+      "DriverActivityRatingsScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_detail",
+      "_reviewCard",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_documents_screen.dart",
+    "root": "frontend",
+    "name": "DriverDocumentsScreen",
+    "classes": [
+      "DriverDocumentsScreen",
+      "_DriverDocumentsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "Function",
+      "initState",
+      "_notifyChanges",
+      "_sectionCard",
+      "_documentRow",
+      "_licenseDetail",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_document_photo_screen.dart",
+    "root": "frontend",
+    "name": "DriverDocumentPhotoScreen",
+    "classes": [
+      "DriverDocumentPhotoScreen",
+      "_DriverDocumentPhotoScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_showMessage",
+      "_savePhoto",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_journey_screen.dart",
+    "root": "frontend",
+    "name": "DriverJourneyStage",
+    "classes": [
+      "DriverJourneyStage",
+      "DriverJourneyScreen",
+      "_DriverJourneyScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_continueRide",
+      "_showMessage",
+      "_card",
+      "_infoLine",
+      "_riderCard",
+      "_viewAllRiders",
+      "_handleAction",
+      "_stageContent",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_my_rides.dart",
+    "root": "frontend",
+    "name": "DriverMyRidesScreen",
+    "classes": [
+      "DriverMyRidesScreen",
+      "_DriverMyRidesScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_openRide",
+      "_card",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_pickup_waiting.dart",
+    "root": "frontend",
+    "name": "PickupWaitingResult",
+    "classes": [
+      "PickupWaitingResult",
+      "DriverPickupWaitingScreen",
+      "_DriverPickupWaitingScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_showMessage",
+      "_callRider",
+      "_card",
+      "_riderCard",
+      "_pickupWindowStatus",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_post_ride_flow.dart",
+    "root": "frontend",
+    "name": "DriverPostRideStage",
+    "classes": [
+      "DriverPostRideStage",
+      "DriverPostRideFlowScreen",
+      "_DriverPostRideFlowScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "dispose",
+      "_showMessage",
+      "_continueAfterDropOff",
+      "_openDestinationMap",
+      "_card",
+      "_detailRow",
+      "_driverModeBadge",
+      "_buildDropOffSummary",
+      "_buildFinalDestination",
+      "_buildRideCompleted",
+      "_buildCurrentStage",
+      "_handleBottomAction",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_pre_pickup.dart",
+    "root": "frontend",
+    "name": "DriverPrePickupScreen",
+    "classes": [
+      "DriverPrePickupScreen",
+      "_DriverPrePickupScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_showCallInformation",
+      "_viewAllPickups",
+      "_openNavigationPreview",
+      "_riderCard",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_published_details.dart",
+    "root": "frontend",
+    "name": "DriverPublishedDetailsScreen",
+    "classes": [
+      "DriverPublishedDetailsScreen",
+      "_DriverPublishedDetailsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_card",
+      "_row",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_review_publish.dart",
+    "root": "frontend",
+    "name": "DriverReviewPublishScreen",
+    "classes": [
+      "DriverReviewPublishScreen",
+      "_DriverReviewPublishScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_card",
+      "_detailRow",
+      "_showEditOptions",
+      "_routeSummary",
+      "_vehicleSummary",
+      "_rideDetailsSummary",
+      "_publishingOverlay",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_ride_details.dart",
+    "root": "frontend",
+    "name": "DriverRideDetailsScreen",
+    "classes": [
+      "DriverRideDetailsScreen",
+      "_DriverRideDetailsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_sectionCard",
+      "_option",
+      "_journeySummary",
+      "_departureSection",
+      "_journeyCostSection",
+      "_visibilitySection",
+      "_preferencesSection",
+      "_riderNoteSection",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_ride_history_screen.dart",
+    "root": "frontend",
+    "name": "DriverRideHistoryScreen",
+    "classes": [
+      "DriverRideHistoryScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_informationCard",
+      "_rideCard",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_ride_published.dart",
+    "root": "frontend",
+    "name": "DriverRidePublishedScreen",
+    "classes": [
+      "DriverRidePublishedScreen",
+      "_DriverRidePublishedScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_openRideRequests",
+      "_showRideDetails",
+      "_rideSummary",
+      "_summaryRow",
+      "_waitingCard",
+      "_connectionStatus",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_ride_requests.dart",
+    "root": "frontend",
+    "name": "DriverRideRequestsScreen",
+    "classes": [
+      "DriverRideRequestsScreen",
+      "_DriverRideRequestsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_showMessage",
+      "_viewMatchDetails",
+      "_openAcceptedPickup",
+      "_requestCard",
+      "_previousRequests",
+      "_emptyState",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_vehicle_seats.dart",
+    "root": "frontend",
+    "name": "DriverVehicleSeatsScreen",
+    "classes": [
+      "DriverVehicleSeatsScreen",
+      "_DriverVehicleSeatsScreenState",
+      "_SeatsLuggageSheet",
+      "_SeatsLuggageSheetState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_changeVehicle",
+      "initState",
+      "_vehicleCard",
+      "_configurationCard",
+      "_addVehicle",
+      "build",
+      "initState",
+      "_toggleSeat",
+      "_seatTile",
+      "_driverSeat",
+      "_seatLayout",
+      "_luggageOption",
+      "_confirmConfiguration",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driver_verification_status_screen.dart",
+    "root": "frontend",
+    "name": "DriverVerificationStatusScreen",
+    "classes": [
+      "DriverVerificationStatusScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_detail",
+      "_openDocuments",
+      "_completeVerification",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/driving_preferences_screen.dart",
+    "root": "frontend",
+    "name": "DrivingPreferencesScreen",
+    "classes": [
+      "DrivingPreferencesScreen",
+      "_DrivingPreferencesScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_detail",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/edit_driving_preferences_screen.dart",
+    "root": "frontend",
+    "name": "EditDrivingPreferencesScreen",
+    "classes": [
+      "EditDrivingPreferencesScreen",
+      "_EditDrivingPreferencesScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_savePreferences",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/my_vehicles_screen.dart",
+    "root": "frontend",
+    "name": "MyVehiclesScreen",
+    "classes": [
+      "MyVehiclesScreen",
+      "_MyVehiclesScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_openVehicleDetails",
+      "_vehicleCard",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/vehicle_details_screen.dart",
+    "root": "frontend",
+    "name": "VehicleDetailsScreen",
+    "classes": [
+      "VehicleDetailsScreen",
+      "_VehicleDetailsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_detail",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Driver/vehicle_photos_screen.dart",
+    "root": "frontend",
+    "name": "VehiclePhotosScreen",
+    "classes": [
+      "VehiclePhotosScreen",
+      "_VehiclePhotosScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_savePhotos",
+      "_photoTile",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/account_verification_screen.dart",
+    "root": "frontend",
+    "name": "AccountVerificationScreen",
+    "classes": [
+      "AccountVerificationScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/add_change_phone_screen.dart",
+    "root": "frontend",
+    "name": "AddChangePhoneScreen",
+    "classes": [
+      "AddChangePhoneScreen",
+      "_AddChangePhoneScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_savePhoneNumber",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/add_edit_emergency_contact_screen.dart",
+    "root": "frontend",
+    "name": "AddEditEmergencyContactScreen",
+    "classes": [
+      "AddEditEmergencyContactScreen",
+      "_AddEditEmergencyContactScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_saveContact",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/change_email_screen.dart",
+    "root": "frontend",
+    "name": "ChangeEmailScreen",
+    "classes": [
+      "ChangeEmailScreen",
+      "_ChangeEmailScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "dispose",
+      "_saveEmail",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/change_password_screen.dart",
+    "root": "frontend",
+    "name": "ChangePasswordScreen",
+    "classes": [
+      "ChangePasswordScreen",
+      "_ChangePasswordScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "dispose",
+      "_updatePassword",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/choosemode.dart",
+    "root": "frontend",
+    "name": "ChooseModeScreen",
+    "classes": [
+      "ChooseModeScreen",
+      "_ChooseModeScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "buildModeCard",
+      "continueWithMode",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/contact_information_screen.dart",
+    "root": "frontend",
+    "name": "ContactInformationScreen",
+    "classes": [
+      "ContactInformationScreen",
+      "_ContactInformationScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_openEmergencyContacts",
+      "_notifyParent",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/edit_personal_information_screen.dart",
+    "root": "frontend",
+    "name": "EditPersonalInformationScreen",
+    "classes": [
+      "EditPersonalInformationScreen",
+      "_EditPersonalInformationScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "dispose",
+      "_closeScreen",
+      "_saveChanges",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/emergency_contacts_screen.dart",
+    "root": "frontend",
+    "name": "EmergencyContactsScreen",
+    "classes": [
+      "EmergencyContactsScreen",
+      "_EmergencyContactsScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_markPrimary",
+      "_notifyParent",
+      "_showMessage",
+      "_setPrimary",
+      "_showManageContacts",
+      "_contactDetails",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/general_error_screen.dart",
+    "root": "frontend",
+    "name": "GeneralErrorScreen",
+    "classes": [
+      "GeneralErrorScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/loginscreen.dart",
+    "root": "frontend",
+    "name": "Loginscreen",
+    "classes": [
+      "Loginscreen",
+      "_LoginscreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "buildOption",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/personalinformationscreen.dart",
+    "root": "frontend",
+    "name": "PersonalInformationScreen",
+    "classes": [
+      "PersonalInformationScreen",
+      "_PersonalInformationScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/profilescreen.dart",
+    "root": "frontend",
+    "name": "ProfileScreen",
+    "classes": [
+      "ProfileScreen",
+      "_ProfileScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "_refreshAccount",
+      "dispose",
+      "initState",
+      "_updateVerificationStatus",
+      "_handleEligibilityTap",
+      "buildMenuCard",
+      "buildRiderSummaryCard",
+      "build"
+    ],
+    "mock": true
+  },
+  {
+    "path": "lib/Screens/Common/profilesetup.dart",
+    "root": "frontend",
+    "name": "EmergencyContact",
+    "classes": [
+      "EmergencyContact",
+      "ProfileSetupScreen",
+      "_ProfileSetupScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "dispose",
+      "addContact",
+      "removeContact",
+      "completeProfile",
+      "dispose",
+      "buildEmergencyContact",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/safety_security_screen.dart",
+    "root": "frontend",
+    "name": "SafetySecurityScreen",
+    "classes": [
+      "SafetySecurityScreen",
+      "_SafetySecurityScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "_showMessage",
+      "_openEmergencyContacts",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/selectregistration.dart",
+    "root": "frontend",
+    "name": "RegistrationAccountScreen",
+    "classes": [
+      "RegistrationAccountScreen"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/setpassword.dart",
+    "root": "frontend",
+    "name": "CreatePasswordScreen",
+    "classes": [
+      "CreatePasswordScreen",
+      "_CreatePasswordScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "initState",
+      "updateScreen",
+      "dispose",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/signup.dart",
+    "root": "frontend",
+    "name": "SignUpScreen",
+    "classes": [
+      "SignUpScreen",
+      "_SignUpScreenState"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "dispose",
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/Screens/Common/splash.dart",
+    "root": "frontend",
+    "name": "Splash",
+    "classes": [
+      "Splash"
+    ],
+    "layer": "Screens",
+    "methods": [
+      "build"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/models/driver_ride_request.dart",
+    "root": "frontend",
+    "name": "DriverRequestStatus",
+    "classes": [
+      "DriverRequestStatus",
+      "DriverRideRequest"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/place_result.dart",
+    "root": "frontend",
+    "name": "PlaceResult",
+    "classes": [
+      "PlaceResult"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/rider_ride.dart",
+    "root": "frontend",
+    "name": "RiderSearch",
+    "classes": [
+      "RiderSearch",
+      "RiderOffer",
+      "RiderBookingStage",
+      "RiderBooking",
+      "SavedRiderRoute"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/ride_details_configuration.dart",
+    "root": "frontend",
+    "name": "DepartureMode",
+    "classes": [
+      "DepartureMode",
+      "RideVisibility",
+      "ConversationPreference",
+      "RideDetailsConfiguration"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/ride_draft.dart",
+    "root": "frontend",
+    "name": "RideDraft",
+    "classes": [
+      "RideDraft"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/road_route.dart",
+    "root": "frontend",
+    "name": "RoadRoute",
+    "classes": [
+      "RoadRoute"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/stopover.dart",
+    "root": "frontend",
+    "name": "Stopover",
+    "classes": [
+      "Stopover"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/models/vehicle_configuration.dart",
+    "root": "frontend",
+    "name": "SeatPosition",
+    "classes": [
+      "SeatPosition",
+      "LuggageAllowance",
+      "VehicleOption",
+      "VehicleConfiguration"
+    ],
+    "layer": "Models",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/helpers/route_corridor_validator.dart",
+    "root": "frontend",
+    "name": "RouteCorridorResult",
+    "classes": [
+      "RouteCorridorResult",
+      "RouteCorridorValidator"
+    ],
+    "layer": "Widgets",
+    "methods": [],
+    "mock": false
+  },
+  {
+    "path": "lib/helpers/route_setup_helper.dart",
+    "root": "frontend",
+    "name": "RouteSetupHelper",
+    "classes": [
+      "RouteSetupHelper"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "dispose"
+    ],
+    "mock": false
+  },
+  {
+    "path": "lib/helpers/trip_location_helper.dart",
+    "root": "frontend",
+    "name": "LocationTarget",
+    "classes": [
+      "LocationTarget",
+      "TripLocationHelper"
+    ],
+    "layer": "Widgets",
+    "methods": [
+      "_changeRevision",
+      "_refresh",
+      "_clearRoutes",
+      "onLocationChanged",
+      "selectPlace",
+      "switchToNextRoute",
+      "dispose"
+    ],
+    "mock": false
+  }
+]

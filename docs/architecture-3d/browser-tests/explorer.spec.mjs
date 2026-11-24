@@ -1,0 +1,71 @@
+import { test, expect } from '@playwright/test';
+
+test('desktop scene, search, playback, camera input and errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await expect(page.locator('#canvas canvas')).toBeVisible();
+  await page.locator('#query').fill('BookingService');
+  await expect(page.locator('#results button').first()).toBeVisible();
+  await page.locator('#results button').first().click();
+  await expect(page.locator('#detail')).toContainText('BookingService');
+  await page.locator('#query').fill('');
+  const canvas = page.locator('#canvas canvas');
+  const box = await canvas.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 70, box.y + box.height / 2 + 20, { steps: 5 });
+  await page.mouse.up();
+  await page.mouse.wheel(0, -250);
+  await page.mouse.down({ button: 'right' });
+  await page.mouse.move(box.x + box.width / 2 + 35, box.y + box.height / 2 + 35);
+  await page.mouse.up({ button: 'right' });
+  await page.locator('#reset').click();
+  await page.locator('#feature').selectOption({ label: 'Booking acceptance' });
+  await expect(page.locator('#step')).toContainText('1 /');
+  await page.locator('#next').click();
+  await expect(page.locator('#step')).toContainText('2 /');
+  await page.locator('#prev').click();
+  await page.locator('#speed').selectOption('800');
+  await page.locator('#play').click();
+  await expect(page.locator('#play')).toHaveText('Pause');
+  await page.waitForTimeout(900);
+  await page.locator('#play').click();
+  await expect(page.locator('#play')).toHaveText('Play');
+  await page.locator('#play').click();
+  await expect(page.locator('#play')).toHaveText('Pause');
+  await page.locator('#feature').selectOption({ label: 'Rider matching' });
+  await expect(page.locator('#play')).toHaveText('Play');
+  await expect(page.locator('#step')).toContainText('1 /');
+  await page.locator('#next').click();
+  await page.locator('#flow-reset').click();
+  await expect(page.locator('#step')).toContainText('1 /');
+  expect(errors).toEqual([]);
+});
+
+test('mobile layout and offline reload use only local assets', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  const external = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (!['127.0.0.1', 'localhost'].includes(url.hostname)) external.push(url.hostname);
+  });
+  await page.goto('/');
+  await expect(page.locator('#canvas canvas')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await page.route('**/*', async route => {
+    const host = new URL(route.request().url()).hostname;
+    if (host === '127.0.0.1' || host === 'localhost') await route.continue();
+    else await route.abort();
+  });
+  await page.locator('#feature').selectOption({ label: 'Authentication' });
+  await expect(page.locator('#step')).toContainText('1 /');
+  await page.reload();
+  await expect(page.locator('#canvas canvas')).toBeVisible();
+  await page.locator('#query').fill('AuthController');
+  await expect(page.locator('#results button').first()).toBeVisible();
+  expect(external).toEqual([]);
+  await context.close();
+});

@@ -3,10 +3,9 @@ namespace fyp_Humrah.DTOs.Authentication
 {
     public class SignupRequestDto
     {
-        [EmailAddress]
         public string? EmailAddress { get; set; }
         
-        public string? PhoneNumber{ get; set; }
+        public string? PhoneNumber { get; set; }
 
         [Required]
         public string Password { get; set; } = string.Empty;

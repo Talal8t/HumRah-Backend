@@ -1,0 +1,218 @@
+[
+  {
+    "title": "Request ka poora safar aur bunyadi architecture",
+    "flow": "User button dabata hai. Flutter screen form validate karti hai, service data ko DTO jaisi JSON shape mein banati hai, HumrahApi HTTP request bhejta hai, ASP.NET controller JWT aur route values leta hai, service business rules lagati hai aur EF Core SQL Server se kaam karta hai. Response wapas service model aur screen state ko update karta hai.",
+    "mechanism": "Controller endpoint ka darwaza hai. Service faisla karti hai ke operation allowed hai ya nahi. DbContext entity tracking aur queries sambhalta hai. Har network request ka apna waqt aur response hota hai. UI mein success tab dikhani chahiye jab server response aur zaroori read back tasdeeq kar dein. Local memory, database record aur map marker teen alag cheezen hain. Misal ke taur par marker move hone se booking Onboard nahi hoti.",
+    "best": "Rider request bhejta hai. Server RequestId return karta hai. Flutter us ID se status dobara parhti hai aur Pending dikhati hai. Driver inbox mein bhi wohi ID milti hai.",
+    "worst": "Network response se pehle app band ho jati hai. Rider ko success nazar nahi aati lekin request save ho sakti hai. App restart par history parh kar asal halat nikalti hai. Dobara submit karne par duplicate policy ko check karna zaroori hai.",
+    "source": "lib/services/humrah_api.dart | Controllers/RideRequestsController.cs | Data/customDbContext.cs"
+  },
+  {
+    "title": "Signup aur optional contact ka flow",
+    "flow": "Signup screen primary email ya phone leti hai, password screen password banwati hai aur Profile Setup naam, gender, optional doosra contact aur emergency contacts ko POST /api/auth/signup par bhejta hai.",
+    "mechanism": "Kam az kam aik valid email ya Pakistani mobile number chahiye. Phone se signup ho to email optional hai. Email se signup ho to phone optional hai. Diya gaya optional contact bhi format aur uniqueness validation se guzarta hai. Phone normalization spaces aur hyphens hata kar 03 format ko +92 format mein badalti hai. Password mein kam az kam aath characters, uppercase, lowercase, digit aur symbol chahiye. Identity user aur emergency contacts transaction mein save hote hain. User table ka EmailOrPhone check kam az kam aik contact lazmi rakhta hai, jab ke filtered unique indexes nonnull contacts ki duplication rokte hain.",
+    "best": "User phone se signup karta hai, email blank chhorta hai aur complete emergency contact deta hai. Server user save karta hai aur JWT return karta hai. Flutter token save karke mode selection kholta hai.",
+    "worst": "User optional email deta hai jo pehle kisi account ka hai, ya kamzor password bhejta hai. Backend request reject karta hai. Form mein exact validation message dikhna chahiye. Is example mein naya account successful create nahi hota.",
+    "source": "Controllers/AuthController.cs | Services/Authentication/Signup/SignupService.cs | BusinessLogic/Authentication/SignupBusinessLogic.cs | lib/Screens/Common/profilesetup.dart"
+  },
+  {
+    "title": "Login JWT session aur Logout",
+    "flow": "POST /api/auth/login identifier aur password leta hai. LoginService Identity se account aur password verify karti hai. JwtTokenService token banata hai. Flutter secure storage mein token rakhta hai aur authorized requests ke Authorization header mein Bearer token lagata hai.",
+    "mechanism": "JWT account ki pehchan ka signed saboot hai. Har controller ka sub claim user ID deta hai. Token validation ke baad bhi ride ya document ki ownership service ko check karni hoti hai. restoreSession GET /api/auth/me se saved token check karta hai. Current startup mein restore fail ho to Splash se Login khulta hai. Logout memory aur secure storage se token saaf karta hai. Device secure storage write fail ho to account banne ya login hone ke bawajood app ko session save error aa sakta hai.",
+    "best": "Valid password se HTTP 200 milta hai. Secure token restore hota hai aur user Rider ya Driver mode kholta hai. API apne records hi return karti hai.",
+    "worst": "Token expire ho jata hai ya user doosre Driver ki ride mangta hai. Pehli surat mein 401 aur doosri mein ownership ke mutabiq 404 ya business conflict aa sakta hai. Token valid hona har resource ki ijazat nahi deta.",
+    "source": "Controllers/AuthController.cs | Services/Authentication/Login/LoginService.cs | Services/Authentication/Jwt | Program.cs | lib/services/humrah_api.dart"
+  },
+  {
+    "title": "Profile preferences aur emergency contacts",
+    "flow": "Profile GET /api/profile/me se load hota hai. Personal details, email, phone, emergency contacts aur Rider ya Driver preferences apne controller actions se update hote hain. Update ke baad UI saved data dobara parhti hai.",
+    "mechanism": "Email aur phone change actions current password aur duplicate contact jaise rules lagate hain. Emergency contact apne UserId ke saath juda hota hai. Primary contact aur active record ko server ki policy ke mutabiq manage karna chahiye. Driver profile catalog mein Music aur Pets options hain. Journey ki date, seats aur detour per ride inputs hain. Mode switch aik account ko doosre role ka UI deta hai, lekin Driver eligibility database value se aati hai.",
+    "best": "Driver music allowed save karta hai. PUT successful hoti hai. Screen GET se wahi preference ID aur BooleanValue load karke saved value dikhati hai.",
+    "worst": "User doosre account ka contact edit karne ya duplicate email rakhne ki koshish karta hai. Backend ownership ya uniqueness rule reject karta hai. UI ko local successful value dikha kar server failure chhupana nahi chahiye.",
+    "source": "Controllers/ProfileController.cs | Services/UserManagement/Profile/ProfileService.cs | lib/Screens/Common/emergency_contacts_screen.dart | lib/Screens/Driver/driving_preferences_screen.dart"
+  },
+  {
+    "title": "Driver verification documents aur private images",
+    "flow": "Driver verification form CNIC front/back, identity photo, license, vehicle registration aur front/rear/side images multipart POST /api/driver-verification/submit par bhejta hai. File storage image validate karke private folder mein rakhta hai. Service vehicle, documents aur DriverVerified value save karti hai.",
+    "mechanism": "Current FYP endpoint demo approval karta hai. Is ko real external CNIC ya licensing authority ki verification samajhna ghalat hoga. DriverDocument mein DocumentType string ko SQL CHECK constraint allow karta hai. Aath allowed values CNIC_FRONT, CNIC_BACK, IDENTITY_PHOTO, LICENSE, VEHICLE_REGISTRATION, VEHICLE_FRONT, VEHICLE_REAR aur VEHICLE_SIDE hain. File download authenticated endpoint se hota hai. Database failure par transaction rollback aur saved file cleanup ka path maujood hai. Checklist API ke saved records se banani chahiye.",
+    "best": "Driver valid demo images aur metadata bhejta hai. Database DriverVerified true aur vehicle verified save karta hai. Documents GET list aur authenticated file download se tasdeeq hote hain.",
+    "worst": "Photo type database constraint se bahar ho ya image size/signature invalid ho. Submission reject hoti hai. Pehle vehicle photo types ke mismatch ne SQL error 547 diya tha. Sirf image local picker mein select kar lena successful upload ka saboot nahi.",
+    "source": "Controllers/DriverVerificationController.cs | Services/Verification/DriverVerification/DriverVerificationService.cs | Services/FileStorage/PrivateFileStorageService.cs | Controllers/DriverDocumentsController.cs"
+  },
+  {
+    "title": "Offer Ride guard aur multiple vehicles",
+    "flow": "Offer Ride pehle GET /api/driver-verification/status parhta hai. Unverified Driver ko verification dialog milta hai. Verified Driver pickup aur destination ki validation ke baad vehicle choose karta hai. Additional vehicle multipart POST /api/driver/vehicles se add hoti hai.",
+    "mechanism": "Backend verified account, owned vehicle, valid year aur passenger capacity ko enforce karta hai. Additional vehicle mein registration document aur teen vehicle pictures chahiye. Registration comparison case, spaces aur hyphens ko normalize karta hai. Transaction ke andar duplicate dobara check hota hai. Vehicle ke make/model aik jaise hona akelay duplicate car ka proof nahi. Plate aur registration authority database identity ke aham inputs hain. Existing ride history wali vehicle ki edit policy alag restriction laga sakti hai.",
+    "best": "Verified Driver aik doosri registration wali car add karta hai. API vehicle ID return karti hai. My Vehicles aur ride picker list reload karke nayi car dikhate hain.",
+    "worst": "Do requests aik plate AB-123 aur ab 123 submit karti hain. Normalized comparison duplicate ko pakarta hai. Concurrent database unique conflict ko user-friendly conflict mein map karna chahiye. Pehli verification complete na ho to additional vehicle flow pehle verification mangta hai.",
+    "source": "lib/Screens/Driver/driverhome.dart | Controllers/DriverVehiclesController.cs | Services/Verification/DriverVerification/DriverVerificationService.cs | Services/VehicleManagement/DriverVehicleService.cs"
+  },
+  {
+    "title": "Location selection geocoding aur reverse geocoding",
+    "flow": "User naam type karta hai. Suggestions service text ko address aur latitude/longitude mein resolve karti hai. GPS current coordinates leta hai. Reverse geocoding coordinates se readable address banati hai. Selected PlaceResult route request ka input banta hai.",
+    "mechanism": "Current forward search Geoapify ki koshish karke native geocoding fallback use karti hai. Reverse lookup pehle native, phir Geoapify aur aakhir coordinates ki fallback representation de sakti hai. Native plugin ki availability platform par depend karti hai. Permission denied aur deniedForever ke cases GPS ko rok sakte hain. Typed text aur resolved selected point consistent rehna chahiye. Agar user purana resolved text badal de to purani coordinates ko naye naam ke saath route nahi karna chahiye.",
+    "best": "User Saddar ka suggestion select karta hai. Screen ko aik readable address aur real point milta hai. Pickup aur destination alag valid points hote hain, is liye routing shuru hoti hai.",
+    "worst": "Geoapify key unavailable hai, native geocoder bhi result nahi deta ya GPS permission band hai. Screen unresolved input ka message dikhati hai. System ko fabricated coordinates bana kar ride publish nahi karni chahiye.",
+    "source": "lib/services/location_service.dart | lib/helpers/trip_location_helper.dart | lib/models/place_result.dart"
+  },
+  {
+    "title": "Road route preview aur OSRM",
+    "flow": "Flutter RoutingService POST /api/routing/preview ko origin, destination, ordered stopovers aur fastest preference bhejti hai. RoutingController IRoutingService.PreviewAsync call karta hai. OsrmRoutingService external road engine se geometry, distance aur duration leti hai.",
+    "mechanism": "OSRM URL mein coordinate order longitude phir latitude hota hai. Valid distinct coordinates aur zyada se zyada aath stopovers accept hote hain. Normalize geometry ko LineString, valid point pairs aur sahi leg count ke saath check karta hai. Route ID geometry ka SHA256 hash hai. Fastest duration phir distance se ordering hoti hai. Bohat lambi alternatives ko fastest route ke 1.5 distance/duration factor se filter kiya jata hai. Current HTTP client HumRah User-Agent bhejta hai, kyun ke khali header ki request provider ne reject ki thi.",
+    "best": "OSRM teen usable paths deta hai. Backend fastest ko select karta hai aur allowed alternatives return karta hai. Flutter metres ko kilometres aur seconds ko minutes mein convert karke road polyline dikhati hai.",
+    "worst": "Provider timeout ho to 504, unavailable ho to 503, ya road route na mile to 422 aa sakta hai. Screen retry dikhati hai. Straight line ko successful road route bana kar dikhana distance, detour aur fare ko ghalat kar sakta hai.",
+    "source": "Controllers/RoutingController.cs | Services/Routing/OsrmRoutingService.cs | lib/services/routing_service.dart"
+  },
+  {
+    "title": "Stopover corridor aur route editing",
+    "flow": "Driver baseline route ke baad stopover select karta hai. Flutter RouteCorridorValidator baseline polyline se offset check karta hai. Valid stop add, edit, reorder ya delete hone par final journey route ordered stops ke through dobara calculate hoti hai.",
+    "mechanism": "Flutter mein stopover ka baseline corridor 500 metres hai. Rider matching ka backend corridor 1000 metres hai. Yeh do alag checks hain. Pickup ya destination badalne se purane stops baseline se door ho sakte hain, is liye dobara validate karne hote hain. Baseline route aur stops wali final route alag values hain. Server publication par actual OSRM route recheck karta hai. Frontend corridor ko har backend endpoint par independently enforced samajhna theek nahi.",
+    "best": "Driver baseline se 200 metre door aik stop choose karta hai. Order mein add hota hai. OSRM nayi geometry aur duration deta hai. Map final path fit karta hai.",
+    "worst": "Driver 2 km door stop add karta hai ya origin badalne se existing stop 500 metre se bahar chala jata hai. UI reject ya removal/review mangti hai. Provider down ho to final route unavailable rehti hai aur proceed se pehle retry zaroori hoti hai.",
+    "source": "lib/helpers/route_corridor_validator.dart | lib/Screens/Driver/driverroutestopover.dart | Services/RideManagement/DriverRide/DriverRideService.cs"
+  },
+  {
+    "title": "Ride publication schedule aur seat inventory",
+    "flow": "Driver route, verified vehicle, offered seat numbers, departure, preferences, luggage aur journey cost choose karta hai. Review screen POST /api/driver/rides bhejti hai. DriverRideService.PublishAsync server par selected route dobara calculate karke save karti hai.",
+    "mechanism": "Vehicle ownership aur Driver/vehicle verification publication ki shart hain. Departure future mein honi chahiye. Offered seats positive, distinct aur vehicle capacity ke andar hon. Selected route ID recalculated alternatives mein milni chahiye. Service RideShare mein geometry/distance/cost, ordered Stopover records, RideSeat inventory aur audit RideEvent banati hai. Publication aik advertised ride hai. Is waqt kisi Rider ke naam booking ya assigned seat paida nahi hoti.",
+    "best": "Driver kal 9 baje ke liye three seats aur PKR 900 journey cost publish karta hai. API RideId return karti hai. Driver history wahi published ride aur seats dikhati hai.",
+    "worst": "Client purana route hash bhejta hai, unverified car choose karta hai, duplicate seat numbers deta hai ya departure past ho jati hai. Backend request reject karta hai. Screen ko nayi preview ya corrected configuration mangni chahiye.",
+    "source": "Controllers/DriverRidesController.cs | Services/RideManagement/DriverRide/DriverRideService.cs | lib/services/ride_publish_service.dart"
+  },
+  {
+    "title": "Rider discovery aur spatial matching",
+    "flow": "Rider pickup, dropoff, departure window, seats aur luggage POST /api/rider/rides/search par bhejta hai. RideMatchingService.SearchAsync database candidates nikalti hai. Har candidate ki saved route geometry RouteMatchingService.Match ko di jati hai.",
+    "mechanism": "Database pehle Published, Public, future departure, doosre Driver ki ride, luggage capacity aur enough distinct free seats filter karta hai. Departure window valid aur maximum seven days ki honi chahiye. Match pickup/dropoff ko polyline ke nearest segment par project karta hai. Dono offset 1000 metres tak hon aur pickup route order mein dropoff se pehle ho. Result total offsets, departure aur ID ke mutabiq sort hota hai, maximum 50 results milte hain. Search seat snapshot hai. Acceptance par inventory dobara check hoti hai.",
+    "best": "Pickup route se 300 metre aur dropoff 400 metre door hai, dono sahi direction mein hain, do seats free hain. Ride candidate list mein aati hai. Rider phir request aur real detour stage tak jata hai.",
+    "worst": "Pickup/dropoff route ke qareeb hain lekin Rider reverse direction chahta hai, ya aik point 1.3 km door hai. Match reject hota hai. Naam aik city ka hona coordinate compatibility ki guarantee nahi deta.",
+    "source": "Controllers/RiderDiscoveryController.cs | Services/Matching/RideMatching/RideMatchingService.cs | Services/Matching/RouteMatching/RouteMatchingService.cs"
+  },
+  {
+    "title": "Join request Driver inbox aur withdrawal",
+    "flow": "Rider selected ride par POST /api/rides/{rideId}/requests bhejta hai. RideRequestService.SubmitAsync ownership, ride availability, geometry, requested capacity aur duplicates check karke Pending request save karti hai. Rider status aur Driver inbox read endpoints usi request ko return karte hain.",
+    "mechanism": "RequestId aur BookingId ka farq zaroori hai. Pending request sirf intent hai. BookingId acceptance ke baad banti hai. Pending request seat reserve nahi karti. Driver request reject kar sakta hai. Rider pending request withdraw kar sakta hai. Request state badalne ki ownership server se check hoti hai. UI mein button loading, retry aur read back hona chahiye. Same rider ki active request ko dobara submit karne par supported duplicate policy apply hoti hai.",
+    "best": "Rider one seat request karta hai. API RequestId 2 deti hai. Rider history mein Pending aur Driver inbox mein wahi request nazar aati hai.",
+    "worst": "Rider button do baar tap karta hai, ya list load ke baad Driver ride cancel kar deta hai. Server duplicate ya unavailable state ko handle karta hai. Nayi guaranteed booking claim nahi honi chahiye. Withdrawal ke baad old request ka status bhi reload karna zaroori hai.",
+    "source": "Controllers/RideRequestsController.cs | Services/Booking/RideRequest/RideRequestService.cs | Controllers/RideHistoryController.cs"
+  },
+  {
+    "title": "Actual pickup insertion detour aur deadlines",
+    "flow": "Fare preview RequestItineraryPreviewService se pending request aur current ride itinerary load karta hai. FindSlots correct insertion order nikalta hai. BookingItineraryService.EvaluateAsync pickup/dropoff ko existing stops ke beech insert karke OSRM ko real road preview bhejti hai.",
+    "mechanism": "Purane stops ka order preserve hota hai. New total road distance minus current distance Driver ki detour allowance ke andar honi chahiye. Existing bookings ki saved latest arrival commitments bhi protect hoti hain. Agar pickup origin par ya dropoff final destination par ho to logical stops same point repeat kar sakte hain. Current repair routing ke liye adjacent duplicates collapse karti hai, lekin logical zero-distance legs aur booking indices preserve karti hai. Fare calculator zero-distance segments ko skip karta hai.",
+    "best": "Existing itinerary 20 km hai aur 2 km detour allowance hai. New pickup/dropoff ke baad route 21 km aur saved arrival deadlines ke andar rehti hai. Preview valid milti hai.",
+    "worst": "Pickup geometric corridor ke andar hai lekin divider ki wajah se 5 km extra road travel chahiye. 2 km allowance cross hoti hai. Ya doosre Rider ki deadline miss hoti hai. Preview reject hoti hai aur request ko automatic accept nahi karna chahiye.",
+    "source": "Services/Routing/RequestItineraryPreviewService.cs | Services/Routing/BookingItineraryService.cs | Services/Matching/RouteMatching/RouteMatchingService.cs"
+  },
+  {
+    "title": "Fare quote aur Rider consent",
+    "flow": "Rider request screen POST fare-quote se server quote leti hai. Result mein amount, RideVersion aur RouteId aate hain. Rider approve par wahi values fare-quote/approve endpoint ko bhejta hai. RideQuoteService.ApproveAsync current preview dobara verify karke RiderApproved record save karti hai.",
+    "mechanism": "JourneyCost Driver ka supplied whole journey budget hai. Quote us budget ka distance aur occupancy ke mutabiq Rider share hai. Rider approval ko Driver acceptance se pehle lena lazmi hai. Approved cap MaximumAcceptedAmount mein save hota hai. Driver UI approvedFare se amount dikhati hai aur approval se pehle Accept disable rakhti hai. Route/version/amount badal jaye to stale confirmation reject ho sakti hai. Existing approved quote ko silently barhana allowed nahi.",
+    "best": "Server amount PKR 100 deta hai. Rider approve karta hai. Read back approvedFare 100 dikhata hai. Driver inbox refresh ke baad Accept enable hota hai.",
+    "worst": "Driver approval se pehle Accept karta hai to 409 fare_approval_required milta hai. Agar approval ke baad route change ho to approved_route_changed aa sakta hai. Current flow mein Rider ko request withdraw karke nayi request/quote leni par sakti hai.",
+    "source": "Controllers/RideFareQuotesController.cs | Services/CostSharing/CostEstimation/RideQuoteService.cs | lib/Screens/Rider/rider_journey_screen.dart"
+  },
+  {
+    "title": "Segment based contribution aur decimal rounding",
+    "flow": "ItineraryFareCalculator.Calculate logical pickup/dropoff indices aur road legs ko occupancy segments banata hai. CostAllocationService.Allocate har segment ko total road distance ke proportion se journey budget deta hai aur Driver plus us segment par maujood occupants mein share karta hai.",
+    "mechanism": "Booking party agar multiple seats mangti hai to calculator per seat synthetic occupant IDs banata hai aur un shares ko party amount mein jama karta hai. Occupancy ke saath Driver hamesha include hota hai. Cumulative distance-based allocation budget reconciliation mein madad karti hai. C# decimal amounts use hote hain. Rider total two decimal places par ToNegativeInfinity se round hota hai. Accepted cap se kam ya barabar charge lagta hai. Driver residual total journey cost minus Rider charges hai. Separate pickup detour fee aur surge pricing current sharing rule ka hissa nahi.",
+    "best": "PKR 1000 aur two equal legs. Pehli leg Driver akela. Doosri leg Driver aur one Rider. Har leg ka budget 500 hai. Rider doosri leg ka half 250 deta hai. Driver 750 cover karta hai.",
+    "worst": "PKR 100 ko three equal occupants share karte hain. Har Rider charge 33.33 tak round down hota hai aur Driver residual 33.34 rehta hai. Agar Rider cap 30 ho to Rider 30 aur baqi Driver contribution mein jata hai. Invalid negative budget ya zero billable distance reject hoti hai.",
+    "source": "Services/CostSharing/CostEstimation/ItineraryFareCalculator.cs | Services/CostSharing/CostAllocation/CostAllocationService.cs"
+  },
+  {
+    "title": "Driver acceptance booking aur whole ride seat locking",
+    "flow": "Driver POST /api/rides/{rideId}/requests/{requestId}/accept karta hai. BookingService.AcceptAsync request state, Driver ownership aur approved quote check karti hai. External itinerary preview ke baad current row version ke saath EF transaction ride claim karti hai.",
+    "mechanism": "Transaction ke andar request, seats aur fare dobara verify hote hain. SeatAllocationService.SelectSeats available preferred seats leti hai aur remaining free numbers order se fill karti hai. RideBooking, seat assignment, pickup/dropoff stops, locked fare aur RideEvent aik consistent operation mein save hote hain. Pending seat reserve nahi karti. Accepted seat poori ride ke liye reserved rehti hai. Rider jaldi utar jaye to doosri booking ko usi ride par woh seat allocate nahi hoti. Legitimate predeparture cancellation ka seat release alag rule hai.",
+    "best": "Three offered seats mein Rider one seat mangta hai aur quote approved hai. API BookingId, assigned seat number aur LockedFare return karti hai. Dono accounts same confirmed booking parhte hain.",
+    "worst": "Aik Driver do Riders ki requests ko same final seat ke liye aik waqt mein accept karta hai. Concurrent accept calls mein parent row claim aur inventory recheck ke baad maximum aik booking seat leti hai. Doosri request conflict leti hai. Required write fail ho to transaction partial booking ya orphan stops ko persist nahi karni chahiye.",
+    "source": "Services/Booking/BookingManagement/BookingService.cs | Services/Booking/SeatAllocation/SeatAllocationService.cs | Controllers/RideRequestsController.cs"
+  },
+  {
+    "title": "Idempotency concurrency aur rollback",
+    "flow": "Repeated API call ko operation ki state aur pehle saved record ke against check kiya jata hai. Acceptance existing accepted booking return kar sakti hai. Lifecycle existing matching RideEvent se pehle successful action ka waqt read kar sakti hai. GPS exact repeated sample ko same result de sakta hai.",
+    "mechanism": "Idempotency ka matlab har endpoint par same generic behavior nahi. Har service ka implemented rule dekhna hota hai. RowVersion stale calculation identify karta hai. EF BeginTransactionAsync, ExecuteUpdateAsync parent claim, SaveChangesAsync aur CommitAsync SQL operations ko coherent rakhte hain. External OSRM calls transaction ke bahar rakhna long database locks se bachata hai. External result ke baad state/version recheck zaroori hai. Deadlock ya infrastructure failure ko success nahi kehna chahiye, aur retry ke pehle latest persisted state parhni chahiye.",
+    "best": "Accept response network mein kho jata hai. Driver retry karta hai. Server pehle saved booking identify karta hai. UI same BookingId recover karti hai.",
+    "worst": "Seat write successful tracking state mein hai lekin stops ya event insert fail hota hai. Transaction commit nahi hoti. Latest request/booking state dobara load karke verify karna hota hai. Agar data integrity constraint conflict ho to random ID ya fake success bana kar recover nahi karna chahiye.",
+    "source": "Services/Booking/BookingManagement/BookingService.cs | Services/RideManagement/RideLifecycle/RideLifecycleService.cs | Services/Common/RideTracking/RideTrackingService.cs"
+  },
+  {
+    "title": "Cancellation rejection aur seat release",
+    "flow": "Pending request par Rider withdraw aur Driver reject actions use hote hain. Confirmed booking ke liye POST /api/rides/{rideId}/bookings/{bookingId}/cancel use hota hai. BookingService.CancelAsync role aur state check karke fare/seat/stop records ko update karti hai.",
+    "mechanism": "Confirmed cancellation sirf supported predeparture state mein allowed hai. Ride Published ho, departure abhi future mein ho aur booking Confirmed ho. Ride start hone ke baad predeparture cancellation logic seats release nahi karti. Cancelled request/booking ko histories mein terminal state ke saath dikhana chahiye. Whole ride cancel aur single Rider cancel ko aik jaisa operation samajhna ghalat hai. Client sirf relevant server-supported action expose kare.",
+    "best": "Rider approved aur confirmed booking departure se pehle cancel karta hai. Backend cancelled state, released seats aur removed booking stops ko aik transaction mein save karta hai. Driver availability dobara reload hoti hai.",
+    "worst": "Rider Onboard state mein purana Cancel button tap karta hai. Server booking_not_cancellable conflict deta hai. Seat release ya journey ko silently complete nahi kiya jata. UI current state reload karti hai aur suitable explanation dikhati hai.",
+    "source": "Controllers/BookingCancellationController.cs | Services/Booking/BookingManagement/BookingService.cs | Services/Booking/RideRequest/RideRequestService.cs"
+  },
+  {
+    "title": "Ride start pickup arrival aur boarding",
+    "flow": "Driver POST /api/driver/rides/{rideId}/start karta hai. Specific booking ke arrive action se pickup arrival record hoti hai. Board action usi booking ko Onboard karta hai. Har action Driver JWT aur ownership ke saath execute hota hai.",
+    "mechanism": "Ride Published se InProgress jati hai jab scheduled departure eligible ho aur itinerary valid ho. Booking Confirmed se PickupArrived, phir Onboard hoti hai. Board se pehle arrival chahiye. Actual pickup/boarding waqt PickupTime mein aur relevant audit event RideEvent mein aata hai. Arrival doosre Rider ki booking ko update nahi karni chahiye. Existing successful event repeat request ke handling mein madad karta hai. GPS position aur lifecycle confirmation related hain, lekin current API ke har action par automatic distance threshold assume nahi karna chahiye.",
+    "best": "Driver sahi ride start karta hai, Booking A par arrive karta hai aur Rider ko board confirm karta hai. A Onboard hota hai. Booking B Confirmed rehti hai.",
+    "worst": "Driver board se pehle arrive nahi karta ya cancelled booking ko board karne ki koshish karta hai. Service invalid transition reject karti hai. Doosra account booking ID guess karke action nahi chala sakta.",
+    "source": "Controllers/RideLifecycleController.cs | Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs | Services/RideManagement/RideLifecycle/RideLifecycleService.cs"
+  },
+  {
+    "title": "GPS submission freshness aur jump validation",
+    "flow": "Active ride mein Driver service Geolocator se phone sample leti hai aur POST /api/rides/{rideId}/location bhejti hai. Body mein latitude, longitude, accuracy, capturedAt aur optional speed/heading hote hain. RideTrackingService.UpdateAsync sample aur current ride owner check karti hai.",
+    "mechanism": "Latitude/longitude range, positive acceptable accuracy, sample age, future skew, speed aur heading validate hote hain. Active ride parent row transaction mein claim hoti hai. Exact repeated sample same result de sakta hai. Purana timestamp out_of_order_sample aur impossible movement gps_jump reject kar sakta hai. Jump comparison distance ko allowed speed multiplied by elapsed seconds plus previous/current accuracy aur slack ke against dekhta hai. Latest RideLiveStatus update hota hai. This flow current HTTP submission aur polling use karta hai.",
+    "best": "Driver ka naya sample fresh hai, 10 metre accuracy hai aur pichle sample se realistic distance par hai. API sample persist karti hai aur Rider authorized tracking read karta hai.",
+    "worst": "Test mein map ko seedha kai kilometre aage teleport karne ke liye synthetic GPS bheja jata hai. Time gap chhota hone se HTTP 422 gps_jump aa sakta hai. Lifecycle completion ho jane ka matlab yeh synthetic location bhi save ho gayi nahi hota.",
+    "source": "Controllers/RideTrackingController.cs | Services/Common/RideTracking/RideTrackingService.cs | lib/services/driver_ride_requests_service.dart"
+  },
+  {
+    "title": "Route progress aur authorized tracking read",
+    "flow": "GET /api/bookings/{bookingId}/tracking ya Driver ride tracking endpoint current authorized snapshot parhta hai. Snapshot ride, latest shared Driver fix, ordered stops aur booking statuses ko combine karta hai. RouteProgressService.Project saved geometry par current point project karta hai.",
+    "mechanism": "Tracking active InProgress rides aur relevant Confirmed, PickupArrived ya Onboard bookings tak restricted hai. Cancelled ya unrelated Rider ko private position access nahi milna chahiye. Fresh location aur valid geometry ho to progress fraction aur remaining metres milte hain. Offroute ya stale fix par calculated progress unavailable ho sakti hai. RemainingStops completed/cancelled targets aur already passed driver stops ko filter karta hai. Driver aur Rider ko next stop ki information unki permission ke mutabiq milti hai.",
+    "best": "Current fix route ke qareeb hai aur roughly 40 percent progress par project hota hai. UI Driver marker aur remaining estimate ko available backend values se update karti hai.",
+    "worst": "GPS fix bahut purana hai ya geometry se door hai. Server raw position ko stale flag de sakta hai aur progress null rehti hai. Flutter ko stale marker aur unavailable state samajh kar fake moving vehicle ya fixed progress percentage nahi dikhani chahiye.",
+    "source": "Services/Common/RideTracking/RouteProgressService.cs | Services/Common/RideTracking/RideTrackingService.cs"
+  },
+  {
+    "title": "Dynamic ETA aur cache",
+    "flow": "GET /api/bookings/{bookingId}/eta EtaService.GetAsync ko call karta hai. Pehle authorized fresh tracking snapshot milta hai. Current point se remaining stops aur Driver destination tak OSRM legs calculate hoti hain.",
+    "mechanism": "ETA road estimate hai. Yeh live traffic prediction ki guarantee nahi. Cache ride aur remaining stop IDs ke saath short period ke liye estimate share karti hai taa ke multiple polls provider ko repeat na karein. ArrivalTimes leg durations ko cumulative jama karti hai. Estimate calculate hone ke baad authorization dobara check hoti hai. No location, stale location, offroute geometry, waypoint limit ya routing failure par HTTP 200 ke saath Confidence Unavailable aur reason aa sakta hai. Is liye status code 200 akela usable ETA ka proof nahi.",
+    "best": "Fresh position se next stop 180 seconds aur final destination 900 seconds banta hai. Response RoadEstimate ke saath nextStopSeconds aur relevant pickup/dropoff ETA deta hai.",
+    "worst": "OSRM timeout hota hai ya Driver ki sharing band ho jati hai. API unavailable reason deti hai ya authorization dobara fail hone par 404. UI estimatedArrival clear karke location/ETA unavailable dikhati hai.",
+    "source": "Services/Common/RideTracking/EtaService.cs | Services/Common/RideTracking/RideTrackingService.cs | lib/services/rider_ride_service.dart"
+  },
+  {
+    "title": "Individual dropoff Driver destination aur ride completion",
+    "flow": "Driver booking dropoff endpoint call karta hai. Service Onboard booking ko Completed karti hai aur DropoffTime/audit event save karti hai. Baqi riders ke liye ride InProgress rehti hai. Driver overall complete endpoint tab chalata hai jab confirmed bookings terminal hon.",
+    "mechanism": "Booking completion aur RideShare completion alag state transitions hain. Aik Rider utarne par Driver ka final destination automatically complete nahi hota. Whole ride completion par RideCompleted event aur tracking end values persist hoti hain. Current lifecycle rule undelivered confirmed Rider ko silently Completed nahi banata. Final destination screen ka route/GPS display aur backend completion eligibility ko alag explain karna zaroori hai.",
+    "best": "Rider A dropoff hota hai aur A Completed hai. B Onboard hai, is liye Driver journey active rehti hai. B ke dropoff ke baad Driver final destination par ride complete karta hai aur history Completed dikhati hai.",
+    "worst": "Driver B ke Onboard hote hue complete call karta hai. Backend unfinished booking ki wajah se reject karta hai. Synthetic GPS teleport reject hone par bhi Driver ko actual saved location aur state ki tasdeeq alag karni hoti hai.",
+    "source": "Services/RideManagement/RideLifecycle/RideLifecycleService.cs | Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs | lib/Screens/Driver/driver_post_ride_flow.dart"
+  },
+  {
+    "title": "Final settlement accepted cap aur accounting",
+    "flow": "Completed booking ya ride ka settlement GET se preview/read aur POST se finalize hota hai. FareSettlementController CostFinalizationService ko target ID, current user aur scope deta hai. SettlementAllocation.Build travelled occupancy aur distance se final contribution nikalta hai.",
+    "mechanism": "LockedAmount acceptance ka agreed commitment hai. FinalAmount finalize action ke baad persist hota hai. Overall ride Completed hone se FinalAmount automatically nonnull assume nahi karna chahiye. Separate settlement endpoint current implementation ka hissa hai. Cancelled Riders ko eligible travelled occupancy se exclude kiya jata hai. Final rider charge accepted locked cap se zyada nahi ho sakta. Reconciliation, breakdown aur audit event accounting ko trace karne ke liye hain. Online wallet, bank transfer ya payment gateway is calculation se execute nahi hota.",
+    "best": "Completed ride par Driver settlement finalize karta hai. Final Rider shares aur Driver residual journey budget ke barabar reconcile hote hain. Read back CalculationStatus aur FinalAmount confirm karta hai.",
+    "worst": "Ride Completed hai lekin settlement POST nahi chali. Fare record Locked aur FinalAmount null reh sakta hai. Ya required locked quote missing ho to finalization reject hoti hai. UI ko null ko zero payment ya successful settlement samajhna nahi chahiye.",
+    "source": "Controllers/FareSettlementController.cs | Services/CostSharing/CostFinalization/CostFinalizationService.cs | Services/CostSharing/CostFinalization/SettlementAllocation.cs"
+  },
+  {
+    "title": "History restart recovery aur ratings",
+    "flow": "Rider GET /api/rider/ride-history aur booking detail route se apni requests, optional booking, fares aur seats load karta hai. Driver history aur ride requests endpoint accepted bookings aur journey progress reload karte hain. Rating status GET aur submit POST /api/ratings/bookings/{bookingId} use hota hai.",
+    "mechanism": "App memory clear hone ke baad persisted IDs aur states source of truth hain. History projection RequestId, RideShareId, BookingId, timestamps aur assigned seats combine karti hai. Pending request mein BookingId null valid hai. Rider individual completed booking ke baad Driver ko rate kar sakta hai. Driver overall journey completion ke baad eligible Rider ko rate karta hai. Score 1 se 5, review length aur allowed feedback tags validate hote hain. Duplicate rating server rule aur uniqueness se roki jati hai.",
+    "best": "Driver app restart karta hai. My Rides backend se active ride aur accepted seat restore karti hai. Completed booking ka user rating submit karta hai aur saved rating dobara parhta hai.",
+    "worst": "Client purani in-memory pending state rakhta hai jab server booking Completed kar chuka hai. Refresh se sahi state aani chahiye. Unrelated account rating submit kare ya same booking ko dobara rate kare to backend reject karta hai.",
+    "source": "Controllers/RideHistoryController.cs | Controllers/RideRatingsController.cs | Services/Common/Ratings/RatingService.cs | lib/services/driver_ride_session.dart"
+  },
+  {
+    "title": "Errors retries aur local backend connection",
+    "flow": "Flutter HumrahApi timeout, connection failure, API validation aur business conflict ko message banata hai. Debug snackbars action path, HTTP status aur source label de sakti hain. Backend controller result code ko response mein map karta hai.",
+    "mechanism": "400 aam tor par invalid input, 401 missing/invalid authentication, 404 inaccessible target, 409 stale state ya conflict, 422 route/GPS/business feasibility failure aur 503/504 provider failure ho sakte hain. Exact endpoint mapping ko source se check karna hota hai. Source backend current HTTP port 5275 par run hota hai. Development mein HTTPS redirection band ki gayi thi kyun ke phone 307 se untrusted local HTTPS port par chala jata tha. Backend stopped ho to Flutter connection fail karegi. USB test mein phone localhost ko host backend tak relay chahiye.",
+    "best": "Backend running hai aur phone request server tak jati hai. Validation error ka exact message milta hai. User correct amount de kar retry karta hai.",
+    "worst": "Backend build ke waqt exe process lock hoti hai, ya backend stop hone ke baad app request bhejti hai. Build/start status aur port check karna zaroori hai. Har failure ko account invalid ya database corruption kehna ghalat tashkhees hogi.",
+    "source": "lib/services/humrah_api.dart | lib/widgets/humrah_snack_bar.dart | Properties/launchSettings.json | Program.cs"
+  },
+  {
+    "title": "Saved routes notifications chat aur current gaps",
+    "flow": "Saved route UI template ko pickup/dropoff ke saath reuse karti hai. Backend source mein owner-scoped saved route CRUD RiderTripPlan se map hoti hai. Realtime notifications aur chat ke liye current inspected system mein complete registered SignalR flow nahi mila.",
+    "mechanism": "SavedRouteName column ka schema requirement pehle pending record hua tha. Backend source aur actual deployed database ki compatibility check kiye baghair saved routes ko guaranteed working nahi kehna chahiye. Local message drafts actual delivery nahi karte. No-show UI ya method ka hona supported backend no-show action ka proof nahi. Current Driver service unsupported no-show API ke liye unavailable error de sakti hai. Deferred functionality ko database entities ya class names ki wajah se live feature assume nahi karna chahiye.",
+    "best": "Schema compatible saved-route endpoint par Rider template save karke list reload karta hai. Future search wahi addresses aur points reuse karti hai. Yeh stored template hai, ride booking nahi.",
+    "worst": "User local message draft ko sent message samajhta hai ya missing column ke saath saved-route API call karta hai. UI ko actual server failure/gap dikhani chahiye. SignalR message delivery ko current verified ride flow ke saath mix nahi karna chahiye.",
+    "source": "Controllers/SavedRiderRoutesController.cs | Models/RiderTripPlan.cs | lib/Screens/Rider/rider_saved_routes.dart | lib/services/driver_ride_requests_service.dart"
+  }
+]

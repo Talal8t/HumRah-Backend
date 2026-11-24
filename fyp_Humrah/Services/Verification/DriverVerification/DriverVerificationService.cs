@@ -1,3 +1,4 @@
+using fyp_Humrah.DTOs.Vehicle;
 
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.DriverVerification;
@@ -31,7 +32,7 @@ public class DriverVerificationService: IDriverVerificationService
             Model = request.Model,
             ModelYear = checked((short)request.ModelYear),
             Color = request.Color,
-            RegistrationNumber = request.RegistrationNumber,
+            RegistrationNumber = request.RegistrationNumber.Trim().ToUpperInvariant(),
             PassengerCapacity = request.PassengerCapacity,
             IsVerified = false,
             RegistrationAuthority = request.RegistrationAuthority?.Trim().ToUpperInvariant(),
@@ -220,6 +221,8 @@ public class DriverVerificationService: IDriverVerificationService
                 throw new InvalidOperationException(
                     "Verification already exists.");
 
+            await EnsureUniqueRegistrationAsync(request.RegistrationNumber, cancellationToken);
+
             // 5. Add vehicle
             var vehicle = BuildVehicle(userId, request);
 
@@ -247,8 +250,8 @@ public class DriverVerificationService: IDriverVerificationService
                         "LICENSE"
                             => request.LicenseNumber,
 
-                        "VEHICLE_REGISTRATION"
-                            => request.RegistrationNumber,
+                        "VEHICLE_REGISTRATION" or "VEHICLE_FRONT" or "VEHICLE_REAR" or "VEHICLE_SIDE"
+                            => request.RegistrationNumber.Trim().ToUpperInvariant(),
 
                         _ => null
                     },
@@ -298,5 +301,85 @@ public class DriverVerificationService: IDriverVerificationService
         }
     }
 
+
+
+    public async Task<int> AddVehicleAsync(int userId, AddVehicleDto request, CancellationToken token)
+    {
+        if (request.ModelYear is not { } year || year < 1980 || year > DateTime.UtcNow.Year + 1 ||
+            request.PassengerCapacity is not (>= 1 and <= 20))
+            throw new ArgumentException("Invalid model year or passenger capacity.");
+
+        if (!await IsVerifiedDriverAsync(userId, token))
+            throw new InvalidOperationException("Complete driver verification before adding a vehicle.");
+        await EnsureUniqueRegistrationAsync(request.RegistrationNumber, token);
+
+        var registration = request.RegistrationNumber.Trim().ToUpperInvariant();
+        var photos = new (string Type, IFormFile File)[]
+        {
+            ("VEHICLE_REGISTRATION", request.VehicleRegistrationDocument),
+            ("VEHICLE_FRONT", request.VehicleFrontPhoto),
+            ("VEHICLE_REAR", request.VehicleRearPhoto),
+            ("VEHICLE_SIDE", request.VehicleSidePhoto)
+        };
+        var documents = new List<DriverDocument>();
+
+        try
+        {
+            foreach (var (type, file) in photos)
+            {
+                documents.Add(new DriverDocument
+                {
+                    UserId = userId,
+                    DocumentType = type,
+                    DocumentPath = await _fileStorage.SaveImageAsync(file, token),
+                    DocumentNumber = registration,
+                    VerificationStatus = "Approved",
+                    UploadedAt = DateTime.UtcNow
+                });
+            }
+
+            // Dobara check karo taa ke do concurrent requests duplicate row na bana dein.
+            await using var transaction = await _db.Database.BeginTransactionAsync(
+                System.Data.IsolationLevel.Serializable, token);
+            if (!await IsVerifiedDriverAsync(userId, token))
+                throw new InvalidOperationException("Complete driver verification before adding a vehicle.");
+            await EnsureUniqueRegistrationAsync(registration, token);
+
+            var vehicle = new Vehicle
+            {
+                UserId = userId, Make = request.Make.Trim(), Model = request.Model.Trim(),
+                ModelYear = year, Color = request.Color.Trim(),
+                RegistrationNumber = registration,
+                RegistrationAuthority = request.RegistrationAuthority.Trim().ToUpperInvariant(),
+                PassengerCapacity = request.PassengerCapacity,
+                IsVerified = true
+            };
+            _db.Vehicles.Add(vehicle);
+            _db.DriverDocuments.AddRange(documents);
+            await _db.SaveChangesAsync(token);
+            await transaction.CommitAsync(token);
+            return vehicle.VehicleId;
+        }
+        catch
+        {
+            foreach (var document in documents)
+                await _fileStorage.DeleteAsync(document.DocumentPath!);
+            throw;
+        }
+    }
+
+    private Task<bool> IsVerifiedDriverAsync(int userId, CancellationToken token) =>
+        _db.Users.AnyAsync(user => user.UserId == userId && user.DriverVerified == true, token);
+
+    private async Task EnsureUniqueRegistrationAsync(string registration, CancellationToken token)
+    {
+        var key = registration.Trim().ToUpperInvariant().Replace(" ", "").Replace("-", "");
+        if (key.Length < 4)
+            throw new ArgumentException("Enter a valid vehicle registration number.");
+
+        if (await _db.Vehicles.AnyAsync(vehicle => vehicle.RegistrationNumber != null &&
+            vehicle.RegistrationNumber.ToUpper().Replace(" ", "").Replace("-", "") == key, token))
+            throw new InvalidOperationException("Vehicle registration already exists.");
+    }
 
 }

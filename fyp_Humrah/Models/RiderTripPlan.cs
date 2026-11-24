@@ -9,6 +9,8 @@ public partial class RiderTripPlan
 
     public int? UserId { get; set; }
 
+    public string? SavedRouteName { get; set; }
+
     public string? Origin { get; set; }
 
     public string? Destination { get; set; }
