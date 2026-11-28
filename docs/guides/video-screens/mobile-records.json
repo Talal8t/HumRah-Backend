@@ -1,0 +1,405 @@
+[
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.37 AM (2).jpeg",
+    "label": "Splash screen",
+    "section": "Authentication",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.37 AM (1).jpeg",
+    "label": "Login with phone",
+    "section": "Authentication",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.37 AM.jpeg",
+    "label": "Login with email",
+    "section": "Authentication",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.36 AM (2).jpeg",
+    "label": "Create your account",
+    "section": "Authentication",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.35 AM (3).jpeg",
+    "label": "Signup with phone",
+    "section": "Authentication",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.36 AM (1).jpeg",
+    "label": "Email signup",
+    "section": "Signup aur profile banana",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.35 AM (2).jpeg",
+    "label": "Password banana",
+    "section": "Signup aur profile banana",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/03.png",
+    "label": "Password mismatch validation",
+    "section": "Signup aur profile banana",
+    "source": "Video 2 | 00:15",
+    "cropped": true
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.35 AM (1).jpeg",
+    "label": "Profile ka form",
+    "section": "Signup aur profile banana",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/05.png",
+    "label": "Gender selection",
+    "section": "Signup aur profile banana",
+    "source": "Video 2 | 00:30",
+    "cropped": true
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.35 AM.jpeg",
+    "label": "Emergency contact ka form",
+    "section": "Signup aur profile banana",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/07.png",
+    "label": "Rider ya Driver mode chunna",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:00",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/08.png",
+    "label": "Rider home screen",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:06",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/09.png",
+    "label": "Rider navigation menu",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:12",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/10.png",
+    "label": "Driver home screen",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:27",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/11.png",
+    "label": "Driver navigation menu",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:30",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/12.png",
+    "label": "Profile aur verification required",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:36",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/13.png",
+    "label": "Driver verification incomplete",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 00:57",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/14.png",
+    "label": "Identity aur license checklist",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:03",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/15.png",
+    "label": "My Vehicles empty state",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:12",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/16.png",
+    "label": "Vehicle document checklist",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:18",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/17.png",
+    "label": "Driving preferences",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:24",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/18.png",
+    "label": "Ride history empty state",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:33",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/19.png",
+    "label": "Safety aur security",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:36",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/20.png",
+    "label": "Offer Ride verification dialog",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:48",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/21.png",
+    "label": "Identity verification form",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 01:57",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/22.png",
+    "label": "Photo source selection",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 02:21",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/23.png",
+    "label": "Camera se document photo",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 02:27",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/24.png",
+    "label": "Driving license form",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 02:48",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/25.png",
+    "label": "Expiry date calendar",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 02:57",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/26.png",
+    "label": "Expiry date manual entry",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 03:00",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/27.png",
+    "label": "Vehicle information form",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 03:21",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/28.png",
+    "label": "Registration document selected",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 03:54",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/29.png",
+    "label": "Vehicle photos selected",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 04:15",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/30.png",
+    "label": "Authority aur passenger capacity",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 04:24",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/31.png",
+    "label": "Verification complete ki state",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 04:39",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/32.png",
+    "label": "CNIC document upload",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 04:45",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/33.png",
+    "label": "Profile aur Logout option",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 05:03",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/34.png",
+    "label": "Vehicle photos form",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 05:09",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/35.png",
+    "label": "Vehicle registration upload",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 05:15",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/36.png",
+    "label": "Road route error",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 05:51",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/37.png",
+    "label": "Your route aur stopovers",
+    "section": "Mode selection aur Driver verification",
+    "source": "Video 3 | 06:06",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/38.png",
+    "label": "Personal information",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:06",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/39.png",
+    "label": "Email change form",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:09",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/40.png",
+    "label": "Phone number add karna",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:10",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/41.png",
+    "label": "Contact information saved state",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:14",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/42.png",
+    "label": "Saved emergency contact",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:21",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/43.png",
+    "label": "Registered vehicle",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:24",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/44.png",
+    "label": "Vehicle details neeche ka hissa",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:27",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/45.png",
+    "label": "Vehicle photos ka dialog",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:29",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/46.png",
+    "label": "Front vehicle image preview",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:30",
+    "cropped": true
+  },
+  {
+    "file": "D:/fyp_Humrah/docs/guides/video-screens/clean/47.png",
+    "label": "Registration document preview",
+    "section": "Profile aur vehicle documents ka review",
+    "source": "Video 1 | 00:33",
+    "cropped": true
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.34 AM.jpeg",
+    "label": "Ride published confirmation",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.34 AM (1).jpeg",
+    "label": "Published ride details",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.33 AM (1).jpeg",
+    "label": "Ride requests awaiting fare approval",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.33 AM (2).jpeg",
+    "label": "Ride acceptance fare error",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.32 AM (2).jpeg",
+    "label": "Navigate to pickup",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.33 AM.jpeg",
+    "label": "Waiting at pickup",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.32 AM (1).jpeg",
+    "label": "Rider onboard confirmation",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  },
+  {
+    "file": "C:/Users/UC/Desktop/ss/WhatsApp Image 2026-11-23 at 10.55.32 AM.jpeg",
+    "label": "Active ride and next drop off",
+    "section": "Driver ride aur pickup",
+    "source": "Screenshot collection"
+  }
+]

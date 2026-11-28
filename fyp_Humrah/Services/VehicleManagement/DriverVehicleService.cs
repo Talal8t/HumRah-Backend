@@ -5,14 +5,16 @@ using Microsoft.EntityFrameworkCore;
 
 namespace fyp_Humrah.Services.VehicleManagement;
 
-public class DriverVehicleService : IDriverVehicleService
+public partial class DriverVehicleService : IDriverVehicleService
 {
     // Hamara existing EF Core DbContext
     private readonly customDbContext _db;
 
-    public DriverVehicleService(customDbContext db)
+    private readonly fyp_Humrah.Services.FileStorage.IPrivateFileStorageService? _storage;
+    public DriverVehicleService(customDbContext db, fyp_Humrah.Services.FileStorage.IPrivateFileStorageService? storage=null)
     {
         _db = db;
+        _storage = storage;
     }
 
     // ==========================================
@@ -22,6 +24,7 @@ public class DriverVehicleService : IDriverVehicleService
     public async Task<List<VehicleDto>> GetMyVehiclesAsync(
         int userId)
     {
+        if(_db.VehicleManagementEnabled) return await GetManagedVehiclesAsync(userId);
         // Sirf logged-in user ki vehicles return karo
         return await _db.Vehicles
             .AsNoTracking()
@@ -50,6 +53,7 @@ public class DriverVehicleService : IDriverVehicleService
         int userId,
         int vehicleId)
     {
+        if(_db.VehicleManagementEnabled) return (await GetManagedVehiclesAsync(userId,true)).SingleOrDefault(v=>v.VehicleId==vehicleId);
         // UserId aur VehicleId dono match honi chahiye
         return await _db.Vehicles
             .AsNoTracking()
@@ -80,6 +84,9 @@ public class DriverVehicleService : IDriverVehicleService
         int vehicleId,
         UpdateVehicleDto request)
     {
+        if(_db.VehicleManagementEnabled) return await EditManagedVehicleAsync(userId,vehicleId,request);
+        await using var legacyTransaction=await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
         // Step 1: Vehicle find karo
         // Sirf current user ki vehicle edit ho sakti hai
         var vehicle = await _db.Vehicles
@@ -127,6 +134,7 @@ public class DriverVehicleService : IDriverVehicleService
         // Step 5: EF Core se database update karo
         await _db.SaveChangesAsync();
 
+        await legacyTransaction.CommitAsync();
         return VehicleUpdateResult.Updated;
     }
 }

@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Hosting;
+using fyp_Humrah.Infrastructure;
 
 namespace fyp_Humrah.Services.FileStorage;
 
@@ -19,10 +20,14 @@ public class PrivateFileStorageService : IPrivateFileStorageService
     // Constructor: application ke private folders create karega
     public PrivateFileStorageService(IHostEnvironment environment)
     {
+        // Test uploads ka root original private uploads se alag hai.
+        string uploads = environment.IsEnvironment("Testing")
+            ? TestEnvironmentGuard.GetUploadsRoot(environment.ContentRootPath)
+            : Path.Combine(environment.ContentRootPath, "PrivateUploads");
+
         // Driver documents ka folder
         _folder = Path.Combine(
-            environment.ContentRootPath,
-            "PrivateUploads",
+            uploads,
             "DriverDocuments"
         );
 
@@ -30,8 +35,7 @@ public class PrivateFileStorageService : IPrivateFileStorageService
 
         // Profile photos ka folder
         _profileFolder = Path.Combine(
-            environment.ContentRootPath,
-            "PrivateUploads",
+            uploads,
             "ProfilePhotos"
         );
 
@@ -320,7 +324,7 @@ public class PrivateFileStorageService : IPrivateFileStorageService
             CancellationToken cancellationToken = default)
     {
         // 1. Filename missing ya invalid ho to reject karo
-        if (string.IsNullOrWhiteSpace(storedFileName))
+        if (!IsValidStoredFileName(storedFileName))
             return null;
 
         // 2. Extension check karo

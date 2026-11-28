@@ -1,0 +1,11 @@
+# Lecture 61 registration contract
+
+POST /api/auth/signup accepts emailAddress and/or phoneNumber, password, confirmPassword, fullName, gender and emergencyContacts (contactName, phoneNumber, relationship). Use 200 for signup success, 400 for invalid inputs and 409 for duplicate email/phone. The response is message, userId, accessToken and tokenType. GET /api/auth/me with that token returns 200 and the same userId. Username is server-generated. No profile completion runs during signup.
+
+Identity requires at least eight characters and a digit, uppercase, lowercase and symbol. Names are bounded to 100, gender to 20 by DTO. SQL bounds email to 256 and emergency contact name, phone and relationship to 100, 30 and 50. Those storage limits should reject excessive client input with 400. Signup normalizes Pakistani mobile format to +923 followed by nine digits. Duplicates are checked by normalized email or normalized phone with filtered unique SQL indexes as the race backstop. The intended policy accepts either or both identifiers. Supplied identifiers are marked confirmed for the offline FYP flow.
+
+A complete emergency contact is required. Current rules require nonblank strings, with no approved phone-format, relationship enum or contact-count rules. Requests do not control primary status. The first contact is primary, and all are active. Signup writes the Identity user and contacts through one Identity DbContext transaction to dbo.User and dbo.EmergencyContact. DriverVerified is false and optional mode remains null. The username, user ID and contact flags are generated on the server.
+
+Expected by ID: 200 for R01–R03, R21–R23 (including authenticated read in R22), R27 and R28. 400 for R04–R07, R09–R11, R14–R15 and R24. R12 and R13 each test 200 at the limit and 400 beyond it. R16 expects 200 with exactly one server-assigned primary. R17–R19 expect 200 baseline and 409 duplicate. R25 expects one 200 and one 409. R08 and R20 are N/A because username is not an input. R26 requires a real forced failure after user insert and read-after-rollback verification.
+
+Fixtures use example.test email and synthetic phone values in the 0300 prefix with random suffixes. This prefix is format-compatible but is not formally reserved. No fixture sends email, calls, or SMS. Only the restricted Testing database and loopback API are used.

@@ -7,6 +7,9 @@ public partial class RideMessage
 {
     public int MessageId { get; set; }
 
+    // Purane messages NULL rahenge; nayi submission ka UUID client banata hai.
+    public Guid? ClientMessageId { get; set; }
+
     public int? BookingId { get; set; }
 
     public int? RideShareId { get; set; }

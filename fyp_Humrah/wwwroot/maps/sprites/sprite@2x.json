@@ -1,0 +1,65 @@
+{
+    "restaurant":  {
+                       "y":  0,
+                       "pixelRatio":  2,
+                       "width":  64,
+                       "height":  64,
+                       "x":  128
+                   },
+    "other":  {
+                  "y":  0,
+                  "pixelRatio":  2,
+                  "width":  64,
+                  "height":  64,
+                  "x":  512
+              },
+    "school":  {
+                   "y":  0,
+                   "pixelRatio":  2,
+                   "width":  64,
+                   "height":  64,
+                   "x":  192
+               },
+    "university":  {
+                       "y":  0,
+                       "pixelRatio":  2,
+                       "width":  64,
+                       "height":  64,
+                       "x":  256
+                   },
+    "railway":  {
+                    "y":  0,
+                    "pixelRatio":  2,
+                    "width":  64,
+                    "height":  64,
+                    "x":  448
+                },
+    "shop":  {
+                 "y":  0,
+                 "pixelRatio":  2,
+                 "width":  64,
+                 "height":  64,
+                 "x":  64
+             },
+    "hospital":  {
+                     "y":  0,
+                     "pixelRatio":  2,
+                     "width":  64,
+                     "height":  64,
+                     "x":  0
+                 },
+    "parking":  {
+                    "y":  0,
+                    "pixelRatio":  2,
+                    "width":  64,
+                    "height":  64,
+                    "x":  384
+                },
+    "fuel":  {
+                 "y":  0,
+                 "pixelRatio":  2,
+                 "width":  64,
+                 "height":  64,
+                 "x":  320
+             }
+}

@@ -20,6 +20,13 @@ public class GlobalExceptionHandler : IExceptionHandler
         CancellationToken cancellationToken)
     {
 
+        // Expected business conflict ko unexpected HTTP 500 nahi banana.
+        if(exception is fyp_Humrah.Services.RideManagement.DriverRide.RideOperationException business)
+        {
+            context.Response.StatusCode=business.StatusCode;
+            await context.Response.WriteAsJsonAsync(new { message=business.Message },cancellationToken);
+            return true;
+        }
         _logger.LogError(
             exception,
             "HumRah API Error | TraceId: {TraceId}",

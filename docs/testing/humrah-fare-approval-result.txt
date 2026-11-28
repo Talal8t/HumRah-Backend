@@ -1,0 +1,4 @@
+HumRah source backend read-only checks in progress
+PASS - Rider login HTTP 200 with JWT and user ID
+PASS - Request 2 fare approved and read back, PKR 100.00
+Fare approval check finished

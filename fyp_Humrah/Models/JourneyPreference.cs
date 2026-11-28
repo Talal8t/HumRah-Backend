@@ -16,7 +16,8 @@ public partial class JourneyPreference
     public bool? BooleanValue { get; set; }
 
     public int? NumberValue { get; set; }
-
+    // Is specific journey ke liye compromise allowed hai ya nahi
+    public bool AllowCompromise { get; set; }
     public virtual Preference? Preference { get; set; }
 
     public virtual RideShare? RideShare { get; set; }

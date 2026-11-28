@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>HumRah Offline Map</title>
+
+    <!-- Local MapLibre CSS aur JavaScript load karna -->
+    <link rel="stylesheet" href="./lib/maplibre-gl.css">
+
+    <script src="./lib/maplibre-gl.js"></script>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #header {
+            height: 60px;
+            background: #E86A2A;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding-left: 20px;
+            box-sizing: border-box;
+        }
+
+        #map {
+            width: 100%;
+            height: calc(100vh - 60px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="header">
+        <h2>HumRah Offline Map</h2>
+    </div>
+
+    <!-- Map is container mein show hoga -->
+    <div id="map"></div>
+
+    <script>
+
+        // MapLibre map initialize karna
+        const map = new maplibregl.Map({
+
+            container: "map",
+
+            // Local updated style load karna
+            style: "./styles/humrah-light.json?v=4",
+
+            // Tiles, glyphs aur sprites isi LAN host se mangwana.
+            transformRequest: (url) => ({
+                url: url.startsWith("/") && !url.startsWith("//")
+                    ? window.location.origin + url
+                    : url
+            }),
+
+            // Rawalpindi ke coordinates
+            center: [73.0479, 33.5651],
+
+            // Starting zoom
+            zoom: 15,
+
+            // Camera zoom limits
+            minZoom: 0,
+            maxZoom: 18
+        });
+
+        // Zoom aur compass controls add karna
+        map.addControl(
+            new maplibregl.NavigationControl(),
+            "top-right"
+        );
+
+        // Distance scale add karna
+        map.addControl(
+            new maplibregl.ScaleControl({
+                unit: "metric"
+            }),
+            "bottom-left"
+        );
+
+        // Map load hone ke baad events register karna
+        map.on("load", function () {
+
+            console.log("HumRah map loaded successfully.");
+
+            // Check karna ke POI layer available hai
+            if (!map.getLayer("poi-icons-and-labels")) {
+
+                console.error("POI layer not found.");
+
+                return;
+            }
+
+            // POI par click karne ka event
+            map.on("click", "poi-icons-and-labels",
+                function (event) {
+
+                    // Check karna ke feature available hai
+                    if (!event.features ||
+                        event.features.length === 0) {
+
+                        return;
+                    }
+
+                    // Click ki gayi location ka data
+                    const feature = event.features[0];
+
+                    const properties = feature.properties;
+
+                    // Location ka naam lena
+                    const name =
+                        properties["name:en"] ||
+                        properties["name:latin"] ||
+                        properties.name ||
+                        "Unnamed location";
+
+                    // Location ki category lena
+                    const category =
+                        properties.subclass ||
+                        properties.class ||
+                        "Location";
+
+                    // Popup ka text banana
+                    const popupText =
+                        name + " - " + category;
+
+                    // Map par popup show karna
+                    new maplibregl.Popup()
+                        .setLngLat(event.lngLat)
+                        .setText(popupText)
+                        .addTo(map);
+                }
+            );
+
+            // POI par mouse aaye toh cursor change karna
+            map.on("mouseenter", "poi-icons-and-labels",
+                function () {
+
+                    map.getCanvas().style.cursor = "pointer";
+                }
+            );
+
+            // Mouse hatane par normal cursor
+            map.on("mouseleave", "poi-icons-and-labels",
+                function () {
+
+                    map.getCanvas().style.cursor = "";
+                }
+            );
+
+        });
+
+        // Map ki errors console mein show karna
+        map.on("error", function (event) {
+
+            console.error("Map error:", event.error);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -34,7 +34,7 @@ public partial class RiderTripPlan
     public string? PlanStatus { get; set; }
 
     public DateTime? CreatedAt { get; set; }
-
+    public string TripMode { get; set; } = "Scheduled";
     public virtual ICollection<JourneyPreference> JourneyPreferences { get; set; } = new List<JourneyPreference>();
 
     public virtual ICollection<RideRequest> RideRequests { get; set; } = new List<RideRequest>();

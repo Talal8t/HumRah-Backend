@@ -33,6 +33,8 @@ public partial class RideShare
 
     public string? RouteGeometryJson { get; set; }
 
+    public string RideMode { get; set; } = "Scheduled";
+
     public DateTime? DepartureTime { get; set; }
 
     public decimal? JourneyCost { get; set; }

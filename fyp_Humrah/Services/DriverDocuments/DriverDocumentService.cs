@@ -42,6 +42,11 @@ public class DriverDocumentService : IDriverDocumentService
             })
             .ToListAsync();
 
+        if(_db.VehicleManagementEnabled)
+        {
+            var links=await _db.DriverDocuments.AsNoTracking().Where(d=>d.UserId==userId).Select(d=>new{d.DocumentId,d.VehicleId}).ToDictionaryAsync(d=>d.DocumentId,d=>d.VehicleId);
+            foreach(var item in documents)item.VehicleId=links[item.DocumentId];
+        }
         // Har document ka authenticated file endpoint
         foreach (var document in documents)
         {

@@ -23,6 +23,20 @@ public class HumrahIdentityDbContext: IdentityUserContext<HumrahIdentityUser, in
     {
         base.OnModelCreating(builder);
 
+        // Database First: nayi tables sirf approved schema activation par query hoti hain.
+        builder.Entity<fyp_Humrah.Services.Authentication.Sessions.AuthSession>(e=>{
+            e.ToTable("AuthSession","dbo");e.HasKey(x=>x.SessionId);e.Property(x=>x.DeviceLabel).HasMaxLength(100);
+            e.Property(x=>x.RevocationReason).HasMaxLength(32).IsUnicode(false);
+            e.HasOne<HumrahIdentityUser>().WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.NoAction);
+        });
+        builder.Entity<fyp_Humrah.Services.Authentication.Sessions.AuthRefreshToken>(e=>{
+            e.ToTable("AuthRefreshToken","dbo");e.HasKey(x=>x.RefreshTokenId);e.Property(x=>x.TokenHash).HasColumnType("binary(32)");
+            e.HasIndex(x=>x.TokenHash).IsUnique();e.HasOne<fyp_Humrah.Services.Authentication.Sessions.AuthSession>().WithMany().HasForeignKey(x=>x.SessionId).OnDelete(DeleteBehavior.NoAction);
+        });
+        builder.Entity<fyp_Humrah.Services.Authentication.Sessions.PasswordRecovery>(e=>{
+            e.ToTable("PasswordRecovery","dbo");e.HasKey(x=>x.RecoveryId);e.Property(x=>x.CodeHash).HasColumnType("binary(32)");
+            e.HasIndex(x=>x.CodeHash).IsUnique();e.HasOne<HumrahIdentityUser>().WithMany().HasForeignKey(x=>x.UserId).OnDelete(DeleteBehavior.NoAction);
+        });
         // Custom table mappings yahan add hongi
 
         builder.Entity<HumrahIdentityUser>(entity =>

@@ -6,6 +6,9 @@ namespace fyp_Humrah.Services.UserManagement.Profile
     {
         public Task<MyProfileDto?> GetMyProfileAsync(int userId);
 
+        Task<string?> GetModeAsync(int userId);
+        Task<ModeChangeResult> ChangeModeAsync(int userId, string mode);
+
         public Task<bool> UpdatePersonalInfoAsync(int userId,UpdatePersonalInfoDto request);
 
         Task<List<EmergencyContactDto>> GetEmergencyContactsAsync(int userId);

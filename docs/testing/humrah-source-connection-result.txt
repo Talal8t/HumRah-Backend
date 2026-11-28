@@ -1,0 +1,10 @@
+HumRah source backend read-only checks in progress
+PASS - Driver login HTTP 200 with JWT and user ID
+PASS - Source authenticated Profile HTTP 200 (expected 200)
+PASS - Source vehicle list HTTP 200 (expected 200)
+PASS - Source Driver history HTTP 200 (expected 200)
+PASS - Source document metadata HTTP 200 (expected 200)
+PASS - Source private document file returned bytes
+PASS - Source routing HTTP 200 with 0 stops and correct leg count
+PASS - Source routing HTTP 200 with 1 stops and correct leg count
+Source integration checks finished

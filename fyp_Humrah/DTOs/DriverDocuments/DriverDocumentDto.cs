@@ -5,6 +5,7 @@ public class DriverDocumentDto
 {
     // Database mein document ki unique ID
     public int DocumentId { get; set; }
+    public int? VehicleId { get; set; }
 
     // Example: CNIC_FRONT, LICENSE
     public string? DocumentType { get; set; }

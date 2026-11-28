@@ -1,0 +1,10 @@
+const fs=require('fs'),http=require('http');
+const {chromium}=require('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const base='C:/Users/UC/AppData/Local/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm/LocalState/sessions/E9667163446901637B57CE6671D5DF653F64E3CE/transfers/2026-47/';
+const names=['WhatsApp Video 2026-11-23 at 9.56.02 AM.mp4','WhatsApp Video 2026-11-23 at 9.56.01 AM.mp4','WhatsApp Video 2026-11-23 at 10.23.01 AM.mp4'];
+(async()=>{
+const server=http.createServer((rq,res)=>{let idx=Number(rq.url.slice(1));if(!Number.isInteger(idx)||!names[idx]){res.setHeader('Content-Type','text/html');res.end('<video id="v" muted></video>');return;}let p=base+names[idx],size=fs.statSync(p).size;let m=/bytes=(\d+)-(\d*)/.exec(rq.headers.range||'');let start=m?+m[1]:0,end=m&&m[2]?+m[2]:size-1;res.writeHead(m?206:200,{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':end-start+1,...(m?{'Content-Range':'bytes '+start+'-'+end+'/'+size}:{})});fs.createReadStream(p,{start,end}).pipe(res);}).listen(8895,'127.0.0.1');
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});const page=await browser.newPage();await page.goto('http://127.0.0.1:8895/home');
+let meta=[];for(let i=0;i<3;i++){let data=await page.evaluate(async i=>{let v=document.getElementById('v');v.src='/'+i;await new Promise((r,j)=>{v.onloadedmetadata=r;v.onerror=j});return {duration:v.duration,w:v.videoWidth,h:v.videoHeight}},i);meta.push({...data,name:names[i]});console.log(JSON.stringify(meta[i]));}
+fs.writeFileSync(__dirname+'/metadata.json',JSON.stringify(meta));await browser.close();server.close();
+})().catch(e=>{console.error(e);process.exit(1)});

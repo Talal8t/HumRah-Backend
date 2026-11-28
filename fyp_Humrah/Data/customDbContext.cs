@@ -7,9 +7,23 @@ namespace fyp_Humrah.Data;
 
 public partial class customDbContext : DbContext
 {
-    public customDbContext(DbContextOptions<customDbContext> options)
+    public customDbContext(DbContextOptions<customDbContext> options,
+        Microsoft.Extensions.Options.IOptions<fyp_Humrah.DTOs.Messaging.MessageIdempotencyOptions>? messaging = null,
+        Microsoft.Extensions.Options.IOptions<fyp_Humrah.DTOs.Vehicle.VehicleManagementOptions>? vehicles = null,
+        Microsoft.Extensions.Options.IOptions<fyp_Humrah.Services.Common.RideSharing.JourneyShareOptions>? sharing = null)
         : base(options)
     {
+        MessageIdempotencyEnabled = messaging?.Value.Enabled == true;
+        VehicleManagementEnabled = vehicles?.Value.Enabled == true;
+        JourneySharingEnabled = sharing?.Value.Enabled == true;
+    }
+    public bool MessageIdempotencyEnabled { get; }
+    public bool VehicleManagementEnabled { get; }
+    public bool JourneySharingEnabled { get; }
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        // Flag cache key mein hai; legacy schema missing column query nahi karegi.
+        optionsBuilder.ReplaceService<Microsoft.EntityFrameworkCore.Infrastructure.IModelCacheKeyFactory, MessageModelCacheKeyFactory>();
     }
 
     public virtual DbSet<BookingPickupEstimate> BookingPickupEstimates { get; set; }
@@ -456,6 +470,14 @@ public partial class customDbContext : DbContext
             entity.HasKey(e => e.MessageId);
 
             entity.ToTable("RideMessage");
+            if (MessageIdempotencyEnabled)
+            {
+                entity.Property(e => e.ClientMessageId).HasColumnType("uniqueidentifier");
+                entity.HasIndex(e => new { e.SenderUserId, e.ClientMessageId })
+                    .IsUnique().HasDatabaseName("UX_RideMessage_Sender_ClientId")
+                    .HasFilter("[SenderUserId] IS NOT NULL AND [ClientMessageId] IS NOT NULL");
+            }
+            else entity.Ignore(e => e.ClientMessageId);
 
             entity.Property(e => e.MessageText).HasMaxLength(2000);
 
@@ -551,6 +573,9 @@ public partial class customDbContext : DbContext
             entity.Property(e => e.Visibility)
                 .HasMaxLength(20)
                 .IsUnicode(false);
+            entity.Property(e => e.RideMode)
+    .HasMaxLength(10)
+    .IsUnicode(false);
 
             entity.HasOne(d => d.DriverUser).WithMany(p => p.RideShares)
                 .HasForeignKey(d => d.DriverUserId)
@@ -589,6 +614,9 @@ public partial class customDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
             entity.Property(e => e.UserId).IsRequired();
+            entity.Property(e => e.TripMode)
+    .HasMaxLength(10)
+    .IsUnicode(false);
 
             entity.HasOne(d => d.User).WithMany(p => p.RiderTripPlans)
                 .HasForeignKey(d => d.UserId)
@@ -682,7 +710,8 @@ public partial class customDbContext : DbContext
         {
             entity.ToTable("Vehicle");
 
-            entity.HasIndex(e => new { e.VehicleId, e.UserId }, "UQ_Vehicle_VehicleId_UserId").IsUnique();
+            if(VehicleManagementEnabled) entity.HasAlternateKey(e=>new{e.VehicleId,e.UserId}).HasName("UQ_Vehicle_VehicleId_UserId");
+            else entity.HasIndex(e => new { e.VehicleId, e.UserId }, "UQ_Vehicle_VehicleId_UserId").IsUnique();
 
             entity.Property(e => e.Color).HasMaxLength(30);
             entity.Property(e => e.Make).HasMaxLength(50);
@@ -696,8 +725,49 @@ public partial class customDbContext : DbContext
                 .HasConstraintName("FK_Vehicle_UserId_User");
         });
 
+        modelBuilder.Entity<RideNavigationState>(entity =>
+        {
+            entity.ToTable("RideNavigationState", "dbo");
+            entity.HasKey(e => e.RideShareId);
+            entity.Property(e => e.RideShareId).ValueGeneratedNever();
+            entity.Property(e => e.RideVersion).HasColumnType("binary(8)");
+            entity.Property(e => e.Status).HasMaxLength(32).IsUnicode(false);
+            entity.Property(e => e.StateVersion).IsRowVersion();
+            entity.HasOne<RideShare>().WithOne()
+                .HasForeignKey<RideNavigationState>(e => e.RideShareId)
+                .OnDelete(DeleteBehavior.NoAction);
+        });
+
+        if (VehicleManagementEnabled)
+        {
+            modelBuilder.Entity<Vehicle>().Property(v=>v.VehicleType).HasMaxLength(10).IsUnicode(false);
+            modelBuilder.Entity<Vehicle>().Property(v=>v.RowVersion).IsRowVersion();
+            modelBuilder.Entity<DriverDocument>().Property(d=>d.VehicleId);
+            modelBuilder.Entity<DriverDocument>().HasOne<Vehicle>().WithMany()
+                .HasForeignKey(d=>new{d.VehicleId,d.UserId}).HasPrincipalKey(v=>new{v.VehicleId,v.UserId})
+                .OnDelete(DeleteBehavior.NoAction);
+        }
+        else
+        {
+            var vehicle=modelBuilder.Entity<Vehicle>();
+            vehicle.Ignore(v=>v.VehicleType);vehicle.Ignore(v=>v.IsActive);
+            vehicle.Ignore(v=>v.DeactivatedAt);vehicle.Ignore(v=>v.DeletedAt);vehicle.Ignore(v=>v.RowVersion);
+            modelBuilder.Entity<DriverDocument>().Ignore(d=>d.VehicleId);
+        }
+        if(JourneySharingEnabled)
+        {
+            modelBuilder.Entity<ShareRide>().Property(s=>s.BookingId);
+            modelBuilder.Entity<ShareRide>().Property(s=>s.IncludeOwnLocation);
+        }
+        else
+        {
+            modelBuilder.Entity<ShareRide>().Ignore(s=>s.BookingId);
+            modelBuilder.Entity<ShareRide>().Ignore(s=>s.IncludeOwnLocation);
+        }
+        ConfigureSavedPlaces(modelBuilder);
         OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
+

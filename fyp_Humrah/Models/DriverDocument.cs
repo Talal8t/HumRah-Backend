@@ -6,6 +6,7 @@ namespace fyp_Humrah.Models;
 public partial class DriverDocument
 {
     public int DocumentId { get; set; }
+    public int? VehicleId { get; set; }
 
     public int? UserId { get; set; }
 

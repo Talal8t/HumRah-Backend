@@ -53,7 +53,8 @@ public class SignupService : ISignupService
         }
 
         if (phone != null &&
-            await _db.Users.AnyAsync(u => u.PhoneNumber == phone))
+            await _db.Users.AnyAsync(u => u.PhoneNumber == phone ||
+                u.PhoneNumber == "0" + phone.Substring(3)))
         {
             return new SignupResult(IdentityResult.Failed(new IdentityError
             {
@@ -66,6 +67,7 @@ public class SignupService : ISignupService
         //purpose of transaction is to implement full or null e.g ya tu user signup complete krega ya nahi 
 
         await using var transaction =await _db.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
 
         try
         {
@@ -109,7 +111,7 @@ public class SignupService : ISignupService
                     {
                         UserId = user.Id,
                         ContactName = contact.ContactName.Trim(),
-                        PhoneNumber = contact.PhoneNumber.Trim(),
+                        PhoneNumber = SignupBusinessLogic.NormalizePhone(contact.PhoneNumber)!,
                         Relationship = contact.Relationship.Trim(),
                         IsPrimary = i == 0,//equal h if(i==0) isprimary=1;
                         IsActive = true

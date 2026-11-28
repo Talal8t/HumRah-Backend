@@ -1,0 +1,321 @@
+D:/fyp/lib/widgets/humrah_logout_button.dart:3:import '../services/humrah_api.dart';
+D:/fyp/lib/widgets/humrah_logout_button.dart:5:class HumrahLogoutButton extends StatelessWidget {
+D:/fyp/lib/widgets/humrah_logout_button.dart:11:  Future<void> _handleLogout(BuildContext context) async {
+D:/fyp/lib/services\humrah_api.dart:121:    'seats_unavailable' =>
+D:/fyp/lib/services\humrah_api.dart:123:    'luggage_capacity_unavailable' =>
+D:/fyp/lib/services\humrah_api.dart:127:      'This request is unavailable or belongs to another account.',
+D:/fyp/lib/services\humrah_api.dart:157:          Uri.parse('$baseUrl/api/driver/documents/$documentId/file'),
+D:/fyp/lib/services\humrah_api.dart:173:      '/api/auth/login',
+D:/fyp/lib/services\humrah_api.dart:183:      '/api/auth/signup',
+D:/fyp/lib/services\humrah_api.dart:190:  Future<void> _saveToken(dynamic data) async {
+D:/fyp/lib/services\humrah_api.dart:212:  Future<bool> restoreSession() async {
+D:/fyp/lib/services\humrah_api.dart:217:      await request('GET', '/api/auth/me');
+D:/fyp/lib/Screens\Common\account_verification_screen.dart:10:class AccountVerificationScreen extends StatelessWidget {
+D:/fyp/lib/services\driver_ride_requests_service.dart:6:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/services\driver_ride_requests_service.dart:37:  Future<void> cancelRide() async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:38:    throw UnsupportedError('Cancellation is unavailable.');
+D:/fyp/lib/services\driver_ride_requests_service.dart:51:  Future<void> refresh();
+D:/fyp/lib/services\driver_ride_requests_service.dart:108:  Future<void> cancelRide() async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:463:  Future<void> refresh() async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:524:        throw StateError('Requested seats are not available.');
+D:/fyp/lib/services\driver_ride_requests_service.dart:677:  String get _path => '/api/rides/${ride.rideId}/requests';
+D:/fyp/lib/services\driver_ride_requests_service.dart:678:  String get _journey => '/api/driver/rides/${ride.rideId}';
+D:/fyp/lib/services\driver_ride_requests_service.dart:717:  Future<void> refresh() async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:722:      final result = await HumrahApi.instance.request(
+D:/fyp/lib/services\driver_ride_requests_service.dart:724:        '/api/driver/ride-history/${ride.rideId}/requests',
+D:/fyp/lib/services\driver_ride_requests_service.dart:815:  Future<void> _decide(String id, bool accept) async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:826:      final response = await HumrahApi.instance.request(
+D:/fyp/lib/services\driver_ride_requests_service.dart:872:          await HumrahApi.instance.request('POST', '$_journey/start') as Map;
+D:/fyp/lib/services\driver_ride_requests_service.dart:891:    if (booking == null) throw const ApiException('Booking ID is unavailable.');
+D:/fyp/lib/services\driver_ride_requests_service.dart:892:    return await HumrahApi.instance.request(
+D:/fyp/lib/services\driver_ride_requests_service.dart:898:  Future<void> _move(
+D:/fyp/lib/services\driver_ride_requests_service.dart:922:  Future<void> _sendLocation() async {
+D:/fyp/lib/services\driver_ride_requests_service.dart:943:      await HumrahApi.instance.request(
+D:/fyp/lib/services\driver_ride_requests_service.dart:945:        '/api/rides/${ride.rideId}/location',
+D:/fyp/lib/services\driver_ride_requests_service.dart:963:        await HumrahApi.instance.request('POST', '$_journey/complete') as Map;
+D:/fyp/lib/services\location_service.dart:13:  static const String _apiKey = '664beec222d449ca85b9fe4d87c044e0';
+D:/fyp/lib/services\location_service.dart:221:  Future<List<PlaceResult>> searchSuggestions(String text) async {
+D:/fyp/lib/services\location_service.dart:254:    if (_apiKey.isEmpty) {
+D:/fyp/lib/services\location_service.dart:261:      'apiKey': _apiKey,
+D:/fyp/lib/Screens\Common\add_edit_emergency_contact_screen.dart:6:class AddEditEmergencyContactScreen extends StatefulWidget {
+D:/fyp/lib/services\ride_publish_service.dart:1:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/services\ride_publish_service.dart:124:    final data = await HumrahApi.instance.request(
+D:/fyp/lib/services\ride_publish_service.dart:126:      '/api/driver/rides',
+D:/fyp/lib/services\rider_ride_service.dart:1:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/services\rider_ride_service.dart:14:  Future<List<RiderOffer>> search(RiderSearch search);
+D:/fyp/lib/services\rider_ride_service.dart:16:  Future<void> cancel(RiderBooking booking);
+D:/fyp/lib/services\rider_ride_service.dart:23:  Future<void> loadSavedRoutes();
+D:/fyp/lib/services\rider_ride_service.dart:24:  Future<void> saveRoute(SavedRiderRoute route);
+D:/fyp/lib/services\rider_ride_service.dart:93:  Future<List<RiderOffer>> search(RiderSearch search) async {
+D:/fyp/lib/services\rider_ride_service.dart:327:  Future<void> cancel(RiderBooking booking) async {
+D:/fyp/lib/services\rider_ride_service.dart:373:  Future<void> loadSavedRoutes() async {}
+D:/fyp/lib/services\rider_ride_service.dart:376:  Future<void> saveRoute(SavedRiderRoute route) async {
+D:/fyp/lib/services\rider_ride_service.dart:404:  final HumrahApi _api;
+D:/fyp/lib/services\rider_ride_service.dart:405:  IisRiderRideService({HumrahApi? api}) : _api = api ?? HumrahApi.instance;
+D:/fyp/lib/services\rider_ride_service.dart:431:  Future<List<RiderOffer>> search(RiderSearch search) async {
+D:/fyp/lib/services\rider_ride_service.dart:433:    final data = await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:435:      '/api/rider/rides/search',
+D:/fyp/lib/services\rider_ride_service.dart:455:          vehicle: 'Vehicle details unavailable',
+D:/fyp/lib/services\rider_ride_service.dart:475:    final data = await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:477:      '/api/rides/${offer.id}/requests',
+D:/fyp/lib/services\rider_ride_service.dart:502:      '/api/rides/${booking.offer.id}/requests/${booking.requestId}';
+D:/fyp/lib/services\rider_ride_service.dart:505:      await _api.request('POST', '${_path(booking)}/fare-quote')
+D:/fyp/lib/services\rider_ride_service.dart:508:  Future<void> approve(RiderBooking booking, Map<String, dynamic> quote) async {
+D:/fyp/lib/services\rider_ride_service.dart:509:    await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:550:  Future<void> loadHistory() async {
+D:/fyp/lib/services\rider_ride_service.dart:551:    final token = _api.token;
+D:/fyp/lib/services\rider_ride_service.dart:552:    final data = await _api.request('GET', '/api/rider/ride-history') as List;
+D:/fyp/lib/services\rider_ride_service.dart:553:    if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:599:          vehicle: 'Vehicle details unavailable',
+D:/fyp/lib/services\rider_ride_service.dart:616:  Future<void> refresh(RiderBooking booking) async {
+D:/fyp/lib/services\rider_ride_service.dart:617:    final token = _api.token;
+D:/fyp/lib/services\rider_ride_service.dart:618:    final data = await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:620:      '/api/rider/ride-history/${booking.offer.id}/${booking.requestId}',
+D:/fyp/lib/services\rider_ride_service.dart:622:    if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:633:        final eta = await _api.request('GET', '/api/bookings/$id/eta') as Map;
+D:/fyp/lib/services\rider_ride_service.dart:634:        if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:658:  Future<void> cancel(RiderBooking booking) async {
+D:/fyp/lib/services\rider_ride_service.dart:665:    await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:669:          : '/api/rides/${booking.offer.id}/bookings/$id/cancel',
+D:/fyp/lib/services\rider_ride_service.dart:685:    final token = _api.token;
+D:/fyp/lib/services\rider_ride_service.dart:686:    final path = '/api/ratings/bookings/$id';
+D:/fyp/lib/services\rider_ride_service.dart:687:    var status = await _api.request('GET', '$path/mine') as Map;
+D:/fyp/lib/services\rider_ride_service.dart:688:    if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:693:      await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:702:      if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:704:      status = await _api.request('GET', '$path/mine') as Map;
+D:/fyp/lib/services\rider_ride_service.dart:706:    if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:720:  Future<void> loadSavedRoutes() async {
+D:/fyp/lib/services\rider_ride_service.dart:721:    final token = _api.token;
+D:/fyp/lib/services\rider_ride_service.dart:722:    final rows = await _api.request('GET', '/api/rider/saved-routes') as List;
+D:/fyp/lib/services\rider_ride_service.dart:723:    if (token != _api.token) return;
+D:/fyp/lib/services\rider_ride_service.dart:750:  Future<void> saveRoute(SavedRiderRoute route) async {
+D:/fyp/lib/services\rider_ride_service.dart:757:    await _api.request(
+D:/fyp/lib/services\rider_ride_service.dart:759:      id == null ? '/api/rider/saved-routes' : '/api/rider/saved-routes/$id',
+D:/fyp/lib/services\rider_ride_service.dart:772:    await _api.request('DELETE', '/api/rider/saved-routes/$id');
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:15:class RiderJourneyScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:59:  Future<void> _refreshServerStatus() async {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:77:  Future<void> _approveFare() async {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:122:  Future<void> _cancel() async {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:165:  Future<void> _verifyVehicle() => showModalBottomSheet<void>(
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:540:                            ? 'Fare unavailable'
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:555:                '${_mock != null ? 'Simulated tracking' : 'Driver location'} · ${updated == null ? 'Location unavailable.' : 'Last update: ${TimeOfDay.fromDateTime(updated).format(context)}'}',
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:558:                riderNote('Driver location is currently unavailable.'),
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:609:class _WaitingDots extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:671:class RiderTripSummarySheet extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_journey_screen.dart:697:  Future<void> _save() async {
+D:/fyp/lib/services\routing_service.dart:1:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/services\routing_service.dart:52:    final data = await HumrahApi.instance.request(
+D:/fyp/lib/services\routing_service.dart:54:      '/api/routing/preview',
+D:/fyp/lib/Screens\Common\add_change_phone_screen.dart:7:class AddChangePhoneScreen extends StatefulWidget {
+D:/fyp/lib/services\driver_ride_session.dart:4:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/services\driver_ride_session.dart:56:  Future<void> loadHistory() async {
+D:/fyp/lib/services\driver_ride_session.dart:59:    final data = await api.request('GET', '/api/driver/ride-history') as List;
+D:/fyp/lib/Screens\Common\change_password_screen.dart:6:class ChangePasswordScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\change_email_screen.dart:6:class ChangeEmailScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\change_email_screen.dart:115:    // Current email missing ho to placeholder show karo
+D:/fyp/lib/Screens\Rider\riderhome.dart:20:class RiderHomeScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\riderhome.dart:84:  Future<void> _selectPlace(bool pickup) async {
+D:/fyp/lib/Screens\Common\choosemode.dart:8:class ChooseModeScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_my_rides.dart:8:class RiderMyRidesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_my_rides.dart:132:class RiderHistoricalDetailsScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Rider\rider_my_rides.dart:191:class RiderActivityScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:12:class RiderSeatSelectionScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:43:  Future<void> _pickDate() async {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:65:  Future<void> _pickTime() async {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:138:  Future<void> _skipSeat() async {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:331:class RiderMatchingRidesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:358:  Future<void> _load() async {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:383:  Future<void> _filter() async {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:654:class RiderOfferCard extends StatelessWidget {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:765:class RiderRideDetailsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_search_flow.dart:780:  Future<void> _request() async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:10:class RiderSavedRoutesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:28:  Future<void> _load() async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:117:class RiderSaveRouteScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:139:  Future<void> _select(bool pickup) async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:156:  Future<void> _save() async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:180:  Future<void> _mutate(Future<void> Function() action) async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:198:  Future<void> _delete() async {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:273:class RiderPreferencesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Rider\rider_saved_routes.dart:292:              content: Text('Preference saving is unavailable on this screen.'),
+D:/fyp/lib/Screens\Common\contact_information_screen.dart:10:class ContactInformationScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\contact_information_screen.dart:63:  Future<void> _openPhoneScreen() async {
+D:/fyp/lib/Screens\Common\contact_information_screen.dart:114:  Future<void> _openEmailScreen() async {
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:16:class AddEditVehicleScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:198:  Future<void> _openVehiclePhotos() async {
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:214:  Future<void> _selectRegistration() async {
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:240:  Future<void> _saveVehicle() async {
+D:/fyp/lib/Screens\Driver\add_edit_vehicle_screen.dart:295:        '/api/driver/vehicles',
+D:/fyp/lib/Screens\Common\edit_personal_information_screen.dart:6:class EditPersonalInformationScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\edit_personal_information_screen.dart:76:  Future<void> _handleBack() async {
+D:/fyp/lib/Screens\Common\edit_personal_information_screen.dart:207:                      content: Text('Safety screen coming soon'),
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:9:class EmergencyContactsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:31:  static const _path = '/api/profile/emergency-contacts';
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:42:  Future<void> _runContactAction([Future<void> Function()? change]) async {
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:53:      final data = await HumrahApi.instance.request('GET', _path) as List;
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:106:  Future<void> _openContactForm({int? editIndex}) async {
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:139:      final response = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:150:        await HumrahApi.instance.request('PATCH', '$_path/$savedId/primary');
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:158:      await HumrahApi.instance.request('PATCH', '$_path/$id/primary');
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:163:  Future<void> _deleteContact(int index) async {
+D:/fyp/lib/Screens\Common\emergency_contacts_screen.dart:198:      await HumrahApi.instance.request('DELETE', '$_path/$id');
+D:/fyp/lib/Screens\Common\general_error_screen.dart:8:class GeneralErrorScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driverhome.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driverhome.dart:25:class DriverHomeScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driverhome.dart:148:  Future<void> _useGpsPickup() async {
+D:/fyp/lib/Screens\Driver\driverhome.dart:163:  Future<void> _resolveDestination() async {
+D:/fyp/lib/Screens\Driver\driverhome.dart:765:      final status = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\driverhome.dart:767:        '/api/driver-verification/status',
+D:/fyp/lib/Screens\Driver\driverhome.dart:821:  Future<void> _runDriverTask({
+D:/fyp/lib/Screens\Driver\driverhome.dart:838:  Future<void> _handleOfferRide() async {
+D:/fyp/lib/Screens\Driver\driverhome.dart:976:    // Other actions filhal placeholders
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:27:class DriverRouteStopoversScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:172:  Future<void> _pickLocation({required bool isPickup}) async {
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:286:          _routeError = 'Original road route unavailable';
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:392:  Future<void> _prepareInitialRoute() async {
+D:/fyp/lib/Screens\Driver\driverroutestopover.dart:649:  Future<void> _handleContinue() async {
+D:/fyp/lib/Screens\Common\loginscreen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Common\loginscreen.dart:10:class Loginscreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\personalinformationscreen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Common\personalinformationscreen.dart:8:class PersonalInformationScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\personalinformationscreen.dart:46:  Future<void> _openEditScreen() async {
+D:/fyp/lib/Screens\Common\personalinformationscreen.dart:65:      await api.request(
+D:/fyp/lib/Screens\Common\personalinformationscreen.dart:67:        '/api/profile/personal',
+D:/fyp/lib/Screens\Driver\driver_activity_ratings_screen.dart:7:class DriverActivityRatingsScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driver_documents_screen.dart:13:class DriverDocumentsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_documents_screen.dart:70:  Future<void> _loadDocuments() async {
+D:/fyp/lib/Screens\Driver\driver_documents_screen.dart:163:  Future<void> _openDocument(String key) async {
+D:/fyp/lib/Screens\Driver\driver_documents_screen.dart:207:  Future<void> _editLicenseDetails() async {
+D:/fyp/lib/Screens\Driver\driververification.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driververification.dart:12:class DriverVerificationScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driververification.dart:231:  Future<void> _submitVerification() async {
+D:/fyp/lib/Screens\Driver\driververification.dart:266:        '/api/driver-verification/submit',
+D:/fyp/lib/Screens\Driver\driververification.dart:850:class _VerificationDetailsDialog extends StatefulWidget {
+D:/fyp/lib/Screens\Common\profilescreen.dart:21:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Common\profilescreen.dart:29:class ProfileScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\profilescreen.dart:76:  HumrahApi get _api => widget.api ?? HumrahApi.instance;
+D:/fyp/lib/Screens\Common\profilescreen.dart:86:    if (_api.isLoggedIn) _loadProfile();
+D:/fyp/lib/Screens\Common\profilescreen.dart:116:  Future<void> _completeVerification() async {
+D:/fyp/lib/Screens\Common\profilescreen.dart:138:  Future<void> _openVerificationStatus() async {
+D:/fyp/lib/Screens\Common\profilescreen.dart:275:  Future<void> _loadProfile() async {
+D:/fyp/lib/Screens\Common\profilescreen.dart:277:      final data = await _api.request('GET', '/api/profile/me');
+D:/fyp/lib/Screens\Common\profilescreen.dart:278:      if (!mounted || !_api.isLoggedIn) return;
+D:/fyp/lib/Screens\Common\profilescreen.dart:295:  Future<void> _confirmLogout() async {
+D:/fyp/lib/Screens\Common\profilescreen.dart:335:      await _api.logout();
+D:/fyp/lib/Screens\Common\profilescreen.dart:516:                              api: _api,
+D:/fyp/lib/Screens\Common\profilesetup.dart:3:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Common\profilesetup.dart:23:class ProfileSetupScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_document_photo_screen.dart:11:class DriverDocumentPhotoScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_document_photo_screen.dart:49:  Future<void> _choosePhoto() async {
+D:/fyp/lib/Screens\Driver\driver_document_photo_screen.dart:244:                                      child: Text('Image preview unavailable'),
+D:/fyp/lib/Screens\Common\safety_security_screen.dart:12:class SafetySecurityScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:33:class DriverJourneyScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:187:  Future<void> _loadRoute() async {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:200:        _error = 'Next pickup/drop-off coordinates unavailable.';
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:240:                    () => _error = 'Live GPS is unavailable. Last known position is shown.',
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:340:  Future<void> _openNextPickup() async {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:367:  Future<void> _verifyDropOff() async {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:427:  Future<void> _confirmDropOff() async {
+D:/fyp/lib/Screens\Driver\driver_journey_screen.dart:850:        return _card(child: const Text('Drop-off rider unavailable.'));
+D:/fyp/lib/Screens\Common\selectregistration.dart:8:class RegistrationAccountScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Common\setpassword.dart:8:class CreatePasswordScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Common\signup.dart:10:class SignUpScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_my_rides.dart:14:class DriverMyRidesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_my_rides.dart:48:  Future<void> _openRide(PublishedRide ride) async {
+D:/fyp/lib/Screens\Common\splash.dart:4:class Splash extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driver_pickup_waiting.dart:22:class DriverPickupWaitingScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_pickup_waiting.dart:63:  Future<void> _confirmRiderOnboard() async {
+D:/fyp/lib/Screens\Driver\driver_pickup_waiting.dart:204:  Future<void> _messageRider() async {
+D:/fyp/lib/Screens\Driver\driver_pickup_waiting.dart:271:            'are not available in demo data. '
+D:/fyp/lib/Screens\Driver\driver_pickup_waiting.dart:289:  Future<void> _reportNoShow() async {
+D:/fyp/lib/Screens\Driver\driver_pre_pickup.dart:24:class DriverPrePickupScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_pre_pickup.dart:98:  Future<void> _loadPickupRoute() async {
+D:/fyp/lib/Screens\Driver\driver_pre_pickup.dart:105:        _error = 'Precise rider pickup coordinates are unavailable.';
+D:/fyp/lib/Screens\Driver\driver_pre_pickup.dart:220:  Future<void> _openMessageDraft() async {
+D:/fyp/lib/Screens\Driver\driver_pre_pickup.dart:592:  Future<void> _verifyArrivalAndOpenWaiting() async {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:30:class DriverPostRideFlowScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:125:  Future<void> _showDemoNotice(String message) async {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:168:  Future<void> _loadDestinationRoute() async {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:302:  Future<void> _verifyDestinationArrival() async {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:357:  Future<void> _completeRide() async {
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:804:    String timeLabel = 'Actual trip timing unavailable';
+D:/fyp/lib/Screens\Driver\driver_post_ride_flow.dart:961:                        'are not connected yet.',
+D:/fyp/lib/Screens\Driver\driver_published_details.dart:14:class DriverPublishedDetailsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_published_details.dart:31:  Future<void> _cancel() async {
+D:/fyp/lib/Screens\Driver\driver_review_publish.dart:21:class DriverReviewPublishScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_review_publish.dart:47:  Future<void> _editDraft({required bool route}) async {
+D:/fyp/lib/Screens\Driver\driver_review_publish.dart:455:  Future<void> _publishRide() async {
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:4:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:7:class DriverRiderRatings extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:37:class _RiderRatingDialog extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:55:  String get _path => '/api/ratings/bookings/${widget.bookingId}';
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:69:  Future<void> _load({bool submit = false}) async {
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:78:        await api.request(
+D:/fyp/lib/Screens\Driver\driver_rider_ratings.dart:90:      final status = await api.request('GET', '$_path/mine') as Map;
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:15:class DriverRideDetailsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:35:  Future<void> _editRoute() async {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:126:  Future<void> _pickDepartureDate() async {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:149:  Future<void> _pickDepartureTime() async {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:182:  Future<void> _editJourneyCost() async {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:282:  Future<void> _chooseVisibility() async {
+D:/fyp/lib/Screens\Driver\driver_ride_details.dart:373:  Future<void> _reviewRide() async {
+D:/fyp/lib/Screens\Driver\driver_ride_history_screen.dart:5:class DriverRideHistoryScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driver_ride_history_screen.dart:32:      return 'Date unavailable';
+D:/fyp/lib/Screens\Driver\driver_ride_published.dart:16:class DriverRidePublishedScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_ride_published.dart:108:  Future<void> _refresh() async {
+D:/fyp/lib/Screens\Driver\driver_ride_published.dart:329:                : 'Live updates temporarily unavailable',
+D:/fyp/lib/Screens\Driver\driver_ride_requests.dart:14:class DriverRideRequestsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_ride_requests.dart:76:  Future<void> _acceptRider(DriverRideRequest request) async {
+D:/fyp/lib/Screens\Driver\driver_ride_requests.dart:114:  Future<void> _declineRider(DriverRideRequest request) async {
+D:/fyp/lib/Screens\Driver\driver_ride_requests.dart:650:  Future<void> _refresh({bool silent = false}) async {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:3:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:18:class DriverVehicleSeatsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:74:  Future<void> _loadVehicles() async {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:76:      final data = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:78:        '/api/driver/vehicles',
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:115:  Future<void> _configureVehicle(VehicleOption vehicle) async {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:317:  Future<void> _addVehicle() async {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:334:  Future<void> _handleContinue() async {
+D:/fyp/lib/Screens\Driver\driver_vehicle_seats.dart:488:class _SeatsLuggageSheet extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driver_verification_status_screen.dart:8:class DriverVerificationStatusScreen extends StatelessWidget {
+D:/fyp/lib/Screens\Driver\driver_verification_status_screen.dart:30:      return 'Date unavailable';
+D:/fyp/lib/Screens\Driver\driver_verification_status_screen.dart:303:                                : 'Publishing currently unavailable',
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:8:class DrivingPreferencesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:17:  static const _path = '/api/profile/driver/preferences';
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:31:  Future<void> _load() async {
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:37:      final data = await HumrahApi.instance.request('GET', _path) as List;
+D:/fyp/lib/Screens\Driver\driving_preferences_screen.dart:47:  Future<void> _openEditScreen() async {
+D:/fyp/lib/Screens\Driver\edit_driving_preferences_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\edit_driving_preferences_screen.dart:14:class EditDrivingPreferencesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\edit_driving_preferences_screen.dart:38:  Future<void> _savePreferences() async {
+D:/fyp/lib/Screens\Driver\edit_driving_preferences_screen.dart:45:      await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\edit_driving_preferences_screen.dart:47:        '/api/profile/driver/preferences',
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:13:class MyVehiclesScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:29:  Future<void> _loadVehicles() async {
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:31:      final data = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:33:        '/api/driver/vehicles',
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:61:  Future<void> _addVehicle() async {
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:65:      final status = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\my_vehicles_screen.dart:67:        '/api/driver-verification/status',
+D:/fyp/lib/Screens\Driver\saved_driver_documents.dart:4:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\saved_driver_documents.dart:6:Future<List<Map<String, dynamic>>> loadDriverDocuments() async {
+D:/fyp/lib/Screens\Driver\saved_driver_documents.dart:8:      await HumrahApi.instance.request('GET', '/api/driver/documents') as List;
+D:/fyp/lib/Screens\Driver\saved_driver_documents.dart:25:class _SavedDriverDocument extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:2:import 'package:fyp/services/humrah_api.dart';
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:12:class VehicleDetailsScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:40:  Future<void> _editVehicle() async {
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:55:      await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:57:        '/api/driver/vehicles/$vehicleId',
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:66:      final data = await HumrahApi.instance.request(
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:68:        '/api/driver/vehicles/$vehicleId',
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:92:  Future<void> _openVehicleDocuments(
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:175:  Future<void> _openVehiclePhotos() => _openVehicleDocuments({
+D:/fyp/lib/Screens\Driver\vehicle_details_screen.dart:181:  Future<void> _openRegistration() => _openVehicleDocuments({
+D:/fyp/lib/Screens\Driver\vehicle_photos_screen.dart:10:class VehiclePhotosScreen extends StatefulWidget {
+D:/fyp/lib/Screens\Driver\vehicle_photos_screen.dart:37:  Future<void> _selectPhoto(String key, String title) async {

@@ -1,4 +1,6 @@
+using fyp_humrah.BusinessLogic.Authentication;
 using fyp_Humrah.Data;
+using fyp_Humrah.Infrastructure;
 using fyp_Humrah.DTOs.Profile;
 using fyp_Humrah.Models;
 using fyp_Humrah.Models.Identity;
@@ -15,12 +17,14 @@ public class ProfileService : IProfileService
     
     private readonly customDbContext _customDbContext;
     private readonly IPrivateFileStorageService _fileStorage;
+    private readonly fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? _sessions;
 
-    public ProfileService(customDbContext customDbContext,UserManager<HumrahIdentityUser> userManger,IPrivateFileStorageService privateFileStorageService)
+    public ProfileService(customDbContext customDbContext,UserManager<HumrahIdentityUser> userManger,IPrivateFileStorageService privateFileStorageService, fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? sessions=null)
     {
         _customDbContext = customDbContext;
         _userManager = userManger;
         _fileStorage = privateFileStorageService;
+        _sessions=sessions;
     }
 
 
@@ -80,7 +84,7 @@ public class ProfileService : IProfileService
 
         if (isDriverMode)
         {
-            hasVerifiedVehicle = await _customDbContext.Vehicles
+            hasVerifiedVehicle = await fyp_Humrah.Services.VehicleManagement.VehicleEligibility.Query(_customDbContext)
                 .AsNoTracking()
                 .AnyAsync(v =>
                     v.UserId == userId &&
@@ -165,6 +169,51 @@ public class ProfileService : IProfileService
 
 
 
+    public Task<string?> GetModeAsync(int userId) =>
+        _customDbContext.Users.AsNoTracking()
+            .Where(user => user.UserId == userId)
+            .Select(user => user.CurrentMode)
+            .SingleOrDefaultAsync();
+
+    public async Task<ModeChangeResult> ChangeModeAsync(int userId, string mode)
+    {
+        var selected = mode.Trim().ToUpperInvariant() switch
+        {
+            "RIDER" => "Rider",
+            "DRIVER" => "Driver",
+            _ => null
+        };
+        if (selected == null)
+            return ModeChangeResult.InvalidMode;
+
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        if (!await LockProfileOwnerAsync(userId))
+            return ModeChangeResult.UserNotFound;
+
+        var user = await _customDbContext.Users.SingleAsync(row => row.UserId == userId);
+        // Dobara wahi mode select karna active ride mein bhi safe hai.
+        if (string.Equals(user.CurrentMode, selected, StringComparison.OrdinalIgnoreCase))
+            return ModeChangeResult.Updated;
+
+        var startedRides = _customDbContext.RideShares.Where(ride => ride.RideStatus == "InProgress");
+        bool driving = await startedRides.AnyAsync(ride => ride.DriverUserId == userId);
+        bool travelling = await _customDbContext.RideBookings.AnyAsync(booking =>
+            booking.RiderUserId == userId &&
+            (booking.BookingStatus == "Confirmed" || booking.BookingStatus == "Arrived" ||
+                booking.BookingStatus == "PickedUp") &&
+            startedRides.Any(ride => ride.RideShareId == booking.RideShareId));
+
+        if (driving || travelling)
+            return ModeChangeResult.ActiveJourney;
+
+        // Sirf account ka mode badalta hai. Commitments aur verification waise hi rehte hain.
+        user.CurrentMode = selected;
+        await _customDbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
+        return ModeChangeResult.Updated;
+    }
+
     public async Task<bool> UpdatePersonalInfoAsync(
         int userId,
         UpdatePersonalInfoDto request)
@@ -211,43 +260,29 @@ public class ProfileService : IProfileService
             int userId,
             AddEmergencyContactDto request)
     {
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
         // Check logged-in user
-        bool userExists = await _customDbContext.Users
-            .AnyAsync(u => u.UserId == userId);
+        bool userExists = await LockProfileOwnerAsync(userId);
 
         if (!userExists)
             return new(null, "UserNotFound");
 
-        string phone = request.PhoneNumber.Trim();
+        string phone = SignupBusinessLogic.NormalizePhone(request.PhoneNumber)!;
+        var activePhones = await _customDbContext.EmergencyContacts
+            .Where(c => c.UserId == userId && c.IsActive == true)
+            .Select(c => c.PhoneNumber)
+            .ToListAsync();
 
-        int contactCount = await _customDbContext.EmergencyContacts
-            .CountAsync(c =>
-                c.UserId == userId &&
-                c.IsActive == true);
+        if (activePhones.Count >= SignupBusinessLogic.MaximumEmergencyContacts)
+            return new(null, "ContactLimitReached");
 
-        if (contactCount >= 3)
-        {
-            return new AddEmergencyContactResult(
-                null, "ContactLimitReached");
-        }
-
-
-        // Prevent duplicate active contact
-        bool duplicate = await _customDbContext.EmergencyContacts
-            .AnyAsync(c =>
-                c.UserId == userId &&
-                c.PhoneNumber == phone &&
-                c.IsActive == true);
-
-        if (duplicate)
+        // Purane numbers ko isi normalizer se compare karo. Unhein rewrite nahi karna.
+        if (activePhones.Any(existing => SignupBusinessLogic.NormalizePhone(existing) == phone))
             return new(null, "DuplicatePhone");
 
         // Check whether this is the first contact
-        bool hasActiveContact =
-            await _customDbContext.EmergencyContacts
-                .AnyAsync(c =>
-                    c.UserId == userId &&
-                    c.IsActive == true);
+        bool hasActiveContact = activePhones.Count != 0;
 
         var contact = new EmergencyContact
         {
@@ -262,12 +297,18 @@ public class ProfileService : IProfileService
         _customDbContext.EmergencyContacts.Add(contact);
 
         await _customDbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return new(contact.ContactId);
     }
 
     public async Task<ContactChangeResult> UpdateEmergencyContactAsync(int userId,int contactId,AddEmergencyContactDto request)
     {
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        if (!await LockProfileOwnerAsync(userId))
+            return ContactChangeResult.NotFound;
+
         // 1. Find contact belonging to logged-in user
         var contact = await _customDbContext.EmergencyContacts
             .FirstOrDefaultAsync(c =>
@@ -278,17 +319,15 @@ public class ProfileService : IProfileService
         if (contact == null)
             return ContactChangeResult.NotFound;
 
-        string phone = request.PhoneNumber.Trim();
+        string phone = SignupBusinessLogic.NormalizePhone(request.PhoneNumber)!;
 
         // 2. Check duplicate phone
-        bool duplicate = await _customDbContext.EmergencyContacts
-            .AnyAsync(c =>
-                c.UserId == userId &&
-                c.ContactId != contactId &&
-                c.PhoneNumber == phone &&
-                c.IsActive == true);
+        var otherPhones = await _customDbContext.EmergencyContacts
+            .Where(c => c.UserId == userId && c.ContactId != contactId && c.IsActive == true)
+            .Select(c => c.PhoneNumber)
+            .ToListAsync();
 
-        if (duplicate)
+        if (otherPhones.Any(existing => SignupBusinessLogic.NormalizePhone(existing) == phone))
             return ContactChangeResult.DuplicatePhone;
 
         // 3. Update details
@@ -298,12 +337,18 @@ public class ProfileService : IProfileService
 
         // 4. Save changes
         await _customDbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return ContactChangeResult.Success;
     }
 
     public async Task<ContactChangeResult> DeleteEmergencyContactAsync(int userId,int contactId)
     {
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        if (!await LockProfileOwnerAsync(userId))
+            return ContactChangeResult.NotFound;
+
         // 1. Get current user's active contacts
         var contacts = await _customDbContext.EmergencyContacts
             .Where(c =>
@@ -344,6 +389,7 @@ public class ProfileService : IProfileService
 
         // 6. Save
         await _customDbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return ContactChangeResult.Success;
     }
@@ -351,6 +397,11 @@ public class ProfileService : IProfileService
 
     public async Task<ContactChangeResult> SetPrimaryEmergencyContactAsync(int userId,int contactId)
     {
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        if (!await LockProfileOwnerAsync(userId))
+            return ContactChangeResult.NotFound;
+
         // 1. Get all active contacts
         var contacts = await _customDbContext.EmergencyContacts
             .Where(c =>
@@ -371,12 +422,17 @@ public class ProfileService : IProfileService
 
         // 4. Save
         await _customDbContext.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         return ContactChangeResult.Success;
     }
 
-
-
+    private async Task<bool> LockProfileOwnerAsync(int userId)
+    {
+        // Aik user ki profile writes ko SQL transaction ke andar bari bari chalao.
+        // Contact aur preference checks lock ke baad hi karni hain.
+        return await AccountWriteLock.AcquireAsync(_customDbContext, userId);
+    }
 
     public async Task<EmailUpdateResult> UpdateEmailAsync(
         int userId,
@@ -488,10 +544,11 @@ public class ProfileService : IProfileService
             return PhoneUpdateResult.WrongPassword;
 
         // 3. New phone clean karo
-        string newPhone = request.NewPhoneNumber.Trim();
+        string localPhone = request.NewPhoneNumber.Trim();
+        string newPhone = SignupBusinessLogic.NormalizePhone(localPhone)!;
 
         // 4. Same phone reject karo
-        if (user.PhoneNumber == newPhone)
+        if (SignupBusinessLogic.NormalizePhone(user.PhoneNumber) == newPhone)
             return PhoneUpdateResult.SamePhone;
 
         // 5. Duplicate phone check karo
@@ -499,7 +556,7 @@ public class ProfileService : IProfileService
             .AsNoTracking()
             .AnyAsync(u =>
                 u.UserId != userId &&
-                u.PhoneNumber == newPhone);
+                (u.PhoneNumber == newPhone || u.PhoneNumber == localPhone));
 
         if (phoneExists)
             return PhoneUpdateResult.PhoneAlreadyUsed;
@@ -647,14 +704,15 @@ public class ProfileService : IProfileService
             return PhoneUpdateResult.WrongPassword;
 
         // 4. New phone clean karo
-        string phone = request.NewPhoneNumber.Trim();
+        string localPhone = request.NewPhoneNumber.Trim();
+        string phone = SignupBusinessLogic.NormalizePhone(localPhone)!;
 
         // 5. Duplicate phone check karo
         bool phoneExists = await _customDbContext.Users
             .AsNoTracking()
             .AnyAsync(u =>
                 u.UserId != userId &&
-                u.PhoneNumber == phone);
+                (u.PhoneNumber == phone || u.PhoneNumber == localPhone));
 
         if (phoneExists)
             return PhoneUpdateResult.PhoneAlreadyUsed;
@@ -707,7 +765,9 @@ public class ProfileService : IProfileService
         // 2. Identity se password change karo
         // Ye current password aur new password policy
         // dono ko automatically validate karta hai
-        var result = await _userManager.ChangePasswordAsync(
+        var result = _sessions?.Enabled==true
+            ? await _sessions.ChangePasswordAsync(userId,request.CurrentPassword,request.NewPassword)
+            : await _userManager.ChangePasswordAsync(
             user,
             request.CurrentPassword,
             request.NewPassword);
@@ -900,8 +960,9 @@ public class ProfileService : IProfileService
             return RiderPreferenceResult.InvalidPreference;
 
         // 2. Database mein user exist karta hai?
-        bool userExists = await _customDbContext.Users
-            .AnyAsync(u => u.UserId == userId);
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        bool userExists = await LockProfileOwnerAsync(userId);
 
         if (!userExists)
             return RiderPreferenceResult.UserNotFound;
@@ -1026,6 +1087,7 @@ public class ProfileService : IProfileService
         // 13. Saari changes database mein save karo
         await _customDbContext.SaveChangesAsync();
 
+        await transaction.CommitAsync();
         return RiderPreferenceResult.Success;
     }
 
@@ -1085,8 +1147,9 @@ public class ProfileService : IProfileService
             return DriverPreferenceResult.InvalidPreference;
 
         // 2. User database mein exist karta hai?
-        bool userExists = await _customDbContext.Users
-            .AnyAsync(u => u.UserId == userId);
+        await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        bool userExists = await LockProfileOwnerAsync(userId);
 
         if (!userExists)
             return DriverPreferenceResult.UserNotFound;
@@ -1199,6 +1262,7 @@ public class ProfileService : IProfileService
         // 11. Saari changes save karo
         await _customDbContext.SaveChangesAsync();
 
+        await transaction.CommitAsync();
         return DriverPreferenceResult.Success;
     }
 

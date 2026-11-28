@@ -1,0 +1,9 @@
+HumRah source backend read-only checks in progress
+PASS - Driver login HTTP 200 with JWT and user ID
+Booking 1 status Onboard
+NOT RUN - Rider drop-off synthetic GPS rejected by tracking rules, HTTP 422
+PASS - Booking 1 drop-off and completion persisted
+NOT RUN - Driver destination synthetic GPS rejected by tracking rules, HTTP 422
+PASS - Ride 1 completion persisted in Driver history
+FAIL - Final fare read-back was unavailable or exceeded the locked fare
+Test ride completion checks finished

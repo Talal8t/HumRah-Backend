@@ -1,0 +1,6 @@
+HumRah IIS authorized workflow in progress
+PASS - Driver login HTTP 200 with JWT and user ID
+PASS - Rider login HTTP 200 with JWT and user ID
+PASS - Driver vehicles HTTP 200
+BLOCKED - Demo verification submission HTTP 500
+Workflow checks finished

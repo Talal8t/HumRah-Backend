@@ -31,3 +31,10 @@ secrets.json
 
 # HTTP requests containing JWT tokens
 *.http
+
+# Isolated test uploads, local secrets and generated evidence
+/tests/.local/
+/tests/**/TestResults/
+/tests/Reports/*.csv
+/tests/Reports/*.trx
+/tests/Reports/*.log

@@ -1,0 +1,10 @@
+﻿IF DB_NAME() <> N'fyp_Humrah_Test' THROW 50000, 'Incorrect seed target.', 1;
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+IF EXISTS (SELECT 1 FROM dbo.Preference) THROW 50000, 'Preference catalog is not empty.', 1;
+SET IDENTITY_INSERT dbo.Preference ON;
+INSERT dbo.Preference (PreferenceId, PreferenceCode, PreferenceName, ValueType, CreatedByUserId) VALUES (1, N'RIDER_QUIET_RIDE', N'Quiet Ride', N'Boolean', NULL);
+INSERT dbo.Preference (PreferenceId, PreferenceCode, PreferenceName, ValueType, CreatedByUserId) VALUES (2, N'RIDER_MAX_LUGGAGE', N'Maximum Luggage Bags', N'Number', NULL);
+INSERT dbo.Preference (PreferenceId, PreferenceCode, PreferenceName, ValueType, CreatedByUserId) VALUES (3, N'JOURNEY_SMOKING_ALLOWED', N'Smoking Allowed', N'Boolean', NULL);
+SET IDENTITY_INSERT dbo.Preference OFF;
+COMMIT TRANSACTION;

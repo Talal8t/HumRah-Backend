@@ -1,0 +1,6 @@
+$ErrorActionPreference='Stop';$cp=(Get-Content tests/.local/main-upgrade-current.txt).Trim();$results=@()
+foreach($x in @(@('OpenAPI','GET','http://127.0.0.1:5275/openapi/v1.json',200),@('Protected API without token','GET','http://127.0.0.1:5275/api/Auth/me',401),@('SignalR negotiate without token','POST','http://127.0.0.1:5275/hubs/humrah/negotiate?negotiateVersion=1',401),@('Local OSRM route','GET','http://127.0.0.1:5000/route/v1/driving/73.0479,33.5651;73.0479,33.6844?overview=false',200),@('Local vector tile','GET','http://127.0.0.1:5275/api/tiles/0/0/0.pbf',200))){
+ try{$r=Invoke-WebRequest -Uri $x[2] -Method $x[1] -SkipHttpErrorCheck -MaximumRedirection 0 -TimeoutSec 20;$status=[int]$r.StatusCode;$ok=$status-eq$x[3];if($x[0]-eq 'Local OSRM route' -and $ok){$ok=($r.Content|ConvertFrom-Json).code-eq'Ok'};$results+=[pscustomobject]@{Check=$x[0];Expected=$x[3];Actual=$status;Result=$(if($ok){'PASS'}else{'FAIL'})}}catch{$results+=[pscustomobject]@{Check=$x[0];Expected=$x[3];Actual=$_.Exception.GetType().Name;Result='ERROR'}}
+}
+$results|Export-Csv (Join-Path $cp main-smoke.csv) -NoTypeInformation;$results|Format-Table|Out-String|Write-Output
+Import-Csv (Join-Path $cp fyp_Humrah-preservation.csv)|Where-Object Table -in @('User','DriverDocument','Vehicle','Notification')|Format-Table|Out-String|Write-Output

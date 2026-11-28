@@ -1,0 +1,2832 @@
+{
+  "info": {
+    "name": "HumRah — Frontend Handover",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Read the integration guide first. No credentials included. Do not run the entire collection against application data. Fill example bodies with actual authorized values."
+  },
+  "item": [
+    {
+      "name": "AuthController",
+      "item": [
+        {
+          "name": "POST /api/Auth/signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Auth/signup",
+            "description": "No bearer token required by this controller action. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailAddress\": null,\n  \"phoneNumber\": null,\n  \"password\": \"<supply privately>\",\n  \"confirmPassword\": \"<supply privately>\",\n  \"fullName\": \"<fullName>\",\n  \"gender\": \"Male\",\n  \"emergencyContacts\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Auth/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Auth/me",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/Auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Auth/login",
+            "description": "No bearer token required by this controller action. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceLabel\": null,\n  \"identifier\": \"<identifier>\",\n  \"password\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AuthSessionsController",
+      "item": [
+        {
+          "name": "POST /api/auth/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/refresh",
+            "description": "No bearer token required by this controller action. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/auth/sessions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/sessions",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/logout",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/logout-all",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/logout-all",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/auth/sessions/{sessionId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/sessions/{{sessionId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/recovery-code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/recovery-code",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/auth/recovery/reset",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/recovery/reset",
+            "description": "No bearer token required by this controller action. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recoveryCode\": \"<supply privately>\",\n  \"newPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "BookingController",
+      "item": [
+        {
+          "name": "POST /api/bookings/requests/{requestId}/accept",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings/requests/{{requestId}}/accept",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rideRowVersion\": \"AAAAAAAAAAA=\",\n  \"acceptedPreferenceAgreement\": {},\n  \"maximumAcceptedAmount\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/bookings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/bookings/{bookingId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/bookings/{bookingId}/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DriverDocumentsController",
+      "item": [
+        {
+          "name": "GET /api/driver/documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/documents",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/documents/{documentId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/documents/{{documentId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/documents/{documentId}/file",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/documents/{{documentId}}/file",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DriverRideController",
+      "item": [
+        {
+          "name": "POST /api/driver/rides",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/rides",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": null,\n  \"groupScheduleId\": null,\n  \"visibility\": \"Public\",\n  \"vehicleId\": 1,\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"dropOff\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"selectedRouteIndex\": 1,\n  \"rideMode\": \"Scheduled\",\n  \"selectedRouteCoordinates\": null,\n  \"stopovers\": [],\n  \"departureTime\": null,\n  \"availableSeats\": 1,\n  \"luggageCapacity\": 1,\n  \"detourToleranceKm\": 0,\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/rides",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/rides",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/rides/{rideId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/rides/{{rideId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/driver/rides/{rideId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/rides/{{rideId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"AAAAAAAAAAA=\",\n  \"groupId\": null,\n  \"groupScheduleId\": null,\n  \"visibility\": \"Public\",\n  \"vehicleId\": 1,\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"dropOff\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"selectedRouteIndex\": 1,\n  \"rideMode\": \"Scheduled\",\n  \"selectedRouteCoordinates\": null,\n  \"stopovers\": [],\n  \"departureTime\": null,\n  \"availableSeats\": 1,\n  \"luggageCapacity\": 1,\n  \"detourToleranceKm\": 0,\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/driver/rides/{rideId}/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/rides/{{rideId}}/cancel",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"AAAAAAAAAAA=\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DriverVehiclesController",
+      "item": [
+        {
+          "name": "GET /api/driver/vehicles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/vehicles/{vehicleId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles/{{vehicleId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/driver/vehicles/{vehicleId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles/{{vehicleId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": null,\n  \"vehicleType\": null,\n  \"make\": \"<make>\",\n  \"model\": \"<model>\",\n  \"modelYear\": null,\n  \"color\": \"<color>\",\n  \"passengerCapacity\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/driver/vehicles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleType\": null,\n  \"registrationNumber\": \"<registrationNumber>\",\n  \"registrationAuthority\": null,\n  \"rowVersion\": null,\n  \"make\": \"<make>\",\n  \"model\": \"<model>\",\n  \"modelYear\": null,\n  \"color\": \"<color>\",\n  \"passengerCapacity\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/driver/vehicles/{vehicleId}/{operation}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles/{{vehicleId}}/{{operation}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. operation must be deactivate, reactivate, remove or reverify. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rowVersion\": \"AAAAAAAAAAA=\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver/vehicles/{vehicleId}/documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles/{{vehicleId}}/documents",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/driver/vehicles/{vehicleId}/documents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver/vehicles/{{vehicleId}}/documents",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "documentType",
+                  "type": "text",
+                  "value": "<documentType>",
+                  "disabled": false
+                },
+                {
+                  "key": "documentNumber",
+                  "type": "text",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DriverVerificationController",
+      "item": [
+        {
+          "name": "POST /api/driver-verification/submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver-verification/submit",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "vehicleType",
+                  "type": "text",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "cnicNumber",
+                  "type": "text",
+                  "value": "<cnicNumber>",
+                  "disabled": false
+                },
+                {
+                  "key": "cnicFront",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "cnicBack",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "identityPhoto",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "licenseNumber",
+                  "type": "text",
+                  "value": "<licenseNumber>",
+                  "disabled": false
+                },
+                {
+                  "key": "licenseExpiryDate",
+                  "type": "text",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "drivingLicenseImage",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "vehicleRegistrationDocument",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "make",
+                  "type": "text",
+                  "value": "<make>",
+                  "disabled": false
+                },
+                {
+                  "key": "model",
+                  "type": "text",
+                  "value": "<model>",
+                  "disabled": false
+                },
+                {
+                  "key": "modelYear",
+                  "type": "text",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "color",
+                  "type": "text",
+                  "value": "<color>",
+                  "disabled": false
+                },
+                {
+                  "key": "registrationNumber",
+                  "type": "text",
+                  "value": "<registrationNumber>",
+                  "disabled": false
+                },
+                {
+                  "key": "passengerCapacity",
+                  "type": "text",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "registrationAuthority",
+                  "type": "text",
+                  "value": "",
+                  "disabled": false
+                },
+                {
+                  "key": "vehicleFrontPhoto",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "vehicleRearPhoto",
+                  "type": "file",
+                  "disabled": false
+                },
+                {
+                  "key": "vehicleSidePhoto",
+                  "type": "file",
+                  "disabled": false
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/driver-verification/status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/driver-verification/status",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GroupsController",
+      "item": [
+        {
+          "name": "POST /api/groups",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"<groupName>\",\n  \"description\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups/{groupId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/groups/{groupId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupName\": \"<groupName>\",\n  \"description\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/leave",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/leave",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/groups/{groupId}/members/{memberUserId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/members/{{memberUserId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/deactivate",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/invitations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/invitations",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiverUserId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups/invitations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/invitations",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/invitations/{invitationId}/accept",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/invitations/{{invitationId}}/accept",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/invitations/{invitationId}/reject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/invitations/{{invitationId}}/reject",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/routes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/routes",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"<routeName>\",\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"dropOff\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"stops\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups/{groupId}/routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/routes",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/routes/{routeId}/deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/routes/{{routeId}}/deactivate",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/schedules",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/schedules",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupRouteId\": 1,\n  \"daysOfWeekMask\": 1,\n  \"departureTime\": \"<departureTime>\",\n  \"windowStartTime\": \"<windowStartTime>\",\n  \"windowEndTime\": \"<windowEndTime>\",\n  \"effectiveFrom\": \"<effectiveFrom>\",\n  \"effectiveUntil\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups/{groupId}/schedules",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/schedules",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/groups/{groupId}/schedules/{scheduleId}/deactivate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/schedules/{{scheduleId}}/deactivate",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/groups/{groupId}/schedules/{scheduleId}/occurrences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/groups/{{groupId}}/schedules/{{scheduleId}}/occurrences?days={{days}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "JourneySharingController",
+      "item": [
+        {
+          "name": "POST /api/safety/rides/{rideId}/shares",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/rides/{{rideId}}/shares",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": null,\n  \"expiresMinutes\": 1,\n  \"includeOwnLocation\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/safety/shares",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/shares",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/safety/shares/{shareId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/shares/{{shareId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/safety/shared-journeys/read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/shared-journeys/read",
+            "description": "No bearer token required by this controller action. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /journey-share",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/journey-share",
+            "description": "No bearer token required by this controller action. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "LocationsController",
+      "item": [
+        {
+          "name": "GET /api/locations/search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/locations/search?query={{query}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/locations/reverse",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/locations/reverse?latitude={{latitude}}&longitude={{longitude}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "NotificationController",
+      "item": [
+        {
+          "name": "GET /api/notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications?beforeId={{beforeId}}&take={{take}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/notifications/unread-count",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/unread-count",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/notifications/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/notifications/{id}/acknowledge",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/{{id}}/acknowledge",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/notifications/{id}/read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/{{id}}/read",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/notifications/read-all",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/notifications/read-all",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PickupEtaController",
+      "item": [
+        {
+          "name": "POST /api/rides/{rideId}/tracking/pickup-eta/refresh",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/pickup-eta/refresh",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/rides/{rideId}/tracking/pickup-eta",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/pickup-eta",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/tracking/driver-stops/{stopId}/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/driver-stops/{{stopId}}/complete",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProfileActivityController",
+      "item": [
+        {
+          "name": "GET /api/profile/rider/activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/rider/activity",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/profile/driver/activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/driver/activity",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ProfileController",
+      "item": [
+        {
+          "name": "GET /api/Profile/me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/me",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Profile/mode",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/mode",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/mode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/mode",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mode\": \"Rider\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/personal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/personal",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"<fullName>\",\n  \"gender\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Profile/emergency-contacts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/emergency-contacts",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/Profile/emergency-contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/emergency-contacts",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactName\": \"<contactName>\",\n  \"phoneNumber\": \"<phoneNumber>\",\n  \"relationship\": \"<relationship>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/emergency-contacts/{contactId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/emergency-contacts/{{contactId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contactName\": \"<contactName>\",\n  \"phoneNumber\": \"<phoneNumber>\",\n  \"relationship\": \"<relationship>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/Profile/emergency-contacts/{contactId}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/emergency-contacts/{{contactId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/Profile/emergency-contacts/{contactId}/primary",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/emergency-contacts/{{contactId}}/primary",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/email",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/email",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newEmail\": \"person@example.invalid\",\n  \"currentPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/phone",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/phone",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newPhoneNumber\": \"<newPhoneNumber>\",\n  \"currentPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/Profile/email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/email",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newEmail\": \"person@example.invalid\",\n  \"currentPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/Profile/phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/phone",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"newPhoneNumber\": \"<newPhoneNumber>\",\n  \"currentPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/password",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"<supply privately>\",\n  \"newPassword\": \"<supply privately>\",\n  \"confirmPassword\": \"<supply privately>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/photo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/photo",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "disabled": false
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Profile/photo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/photo",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Profile/rider/preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/rider/preferences",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/rider/preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/rider/preferences",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/Profile/driver/preferences",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/driver/preferences",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/Profile/driver/preferences",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/Profile/driver/preferences",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideLifecycleController",
+      "item": [
+        {
+          "name": "GET /api/rides/{rideId}/lifecycle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/start",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/start",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/complete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/complete",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/bookings/{bookingId}/arrive",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/bookings/{{bookingId}}/arrive",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/bookings/{bookingId}/pickup",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/bookings/{{bookingId}}/pickup",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/bookings/{bookingId}/drop-off",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/bookings/{{bookingId}}/drop-off",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/lifecycle/bookings/{bookingId}/no-show",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/lifecycle/bookings/{{bookingId}}/no-show",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideMatchingController",
+      "item": [
+        {
+          "name": "GET /api/matching/rider/{tripPlanId}/rides",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/matching/rider/{{tripPlanId}}/rides",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/matching/driver/{rideId}/riders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/matching/driver/{{rideId}}/riders",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideMessagingController",
+      "item": [
+        {
+          "name": "GET /api/messages/conversations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/messages/conversations?beforeBookingId={{beforeBookingId}}&take={{take}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/messages/rides/{rideId}/bookings/{bookingId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/messages/rides/{{rideId}}/bookings/{{bookingId}}?beforeId={{beforeId}}&afterId={{afterId}}&take={{take}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/messages/rides/{rideId}/bookings/{bookingId}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/messages/rides/{{rideId}}/bookings/{{bookingId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientMessageId\": null,\n  \"messageText\": \"<messageText>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/messages/rides/{rideId}/bookings/{bookingId}/read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/messages/rides/{{rideId}}/bookings/{{bookingId}}/read",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"throughMessageId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideNavigationController",
+      "item": [
+        {
+          "name": "POST /api/rides/{rideId}/tracking/navigation/process",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/navigation/process",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/rides/{rideId}/tracking/navigation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/navigation",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideRatingsController",
+      "item": [
+        {
+          "name": "GET /api/ratings/bookings/{bookingId}/mine",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ratings/bookings/{{bookingId}}/mine",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/ratings/bookings/{bookingId}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ratings/bookings/{{bookingId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 1,\n  \"reviewText\": null,\n  \"feedbackTags\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideRequestController",
+      "item": [
+        {
+          "name": "POST /api/ride-requests",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rideShareId\": 1,\n  \"tripPlanId\": 1,\n  \"rideRowVersion\": \"AAAAAAAAAAA=\",\n  \"acceptedPreferenceAgreement\": {},\n  \"maximumAcceptedAmount\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/ride-requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests?direction={{direction}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/ride-requests/{requestId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests/{{requestId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/ride-requests/{requestId}/preview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests/{{requestId}}/preview",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/ride-requests/{requestId}/reject",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests/{{requestId}}/reject",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/ride-requests/{requestId}/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/ride-requests/{{requestId}}/cancel",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RiderTripPlanController",
+      "item": [
+        {
+          "name": "POST /api/rider/trip-plans",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rider/trip-plans",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"dropOff\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"departureWindowStart\": null,\n  \"tripMode\": \"<tripMode>\",\n  \"departureWindowEnd\": null,\n  \"expiresAt\": null,\n  \"requiredSeats\": 1,\n  \"luggageBags\": 1,\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/rider/trip-plans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rider/trip-plans",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/rider/trip-plans/{tripPlanId}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rider/trip-plans/{{tripPlanId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/rider/trip-plans/{tripPlanId}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rider/trip-plans/{{tripPlanId}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"dropOff\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"departureWindowStart\": null,\n  \"tripMode\": \"<tripMode>\",\n  \"departureWindowEnd\": null,\n  \"expiresAt\": null,\n  \"requiredSeats\": 1,\n  \"luggageBags\": 1,\n  \"preferences\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PATCH /api/rider/trip-plans/{tripPlanId}/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rider/trip-plans/{{tripPlanId}}/cancel",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RideTrackingController",
+      "item": [
+        {
+          "name": "PUT /api/rides/{rideId}/tracking/sharing",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/sharing",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": null,\n  \"enabled\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/rides/{rideId}/tracking/location",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking/location",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": null,\n  \"latitude\": null,\n  \"longitude\": null,\n  \"accuracyMeters\": null,\n  \"headingDegrees\": null,\n  \"speedKmh\": null,\n  \"capturedAt\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/rides/{rideId}/tracking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rides/{{rideId}}/tracking",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RoutingController",
+      "item": [
+        {
+          "name": "POST /api/routing/routes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/routing/routes",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickup\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"destination\": {\n    \"latitude\": 33.6,\n    \"longitude\": 73.05\n  },\n  \"stopovers\": null,\n  \"includeAlternatives\": false,\n  \"includeSteps\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SafetyController",
+      "item": [
+        {
+          "name": "POST /api/safety/rides/{rideId}/sos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/rides/{{rideId}}/sos",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientEventId\": \"00000000-0000-4000-8000-000000000001\",\n  \"bookingId\": null,\n  \"note\": null,\n  \"latitude\": null,\n  \"longitude\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/safety/rides/{rideId}/issues",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/rides/{{rideId}}/issues",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": null,\n  \"title\": \"<title>\",\n  \"description\": \"<description>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/safety/issues",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/safety/issues",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SavedPlacesController",
+      "item": [
+        {
+          "name": "GET /api/profile/saved-locations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-locations",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/profile/saved-locations/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-locations/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/profile/saved-locations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-locations",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"<label>\",\n  \"address\": \"<address>\",\n  \"latitude\": 33.6,\n  \"longitude\": 73.05\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/profile/saved-locations/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-locations/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"<label>\",\n  \"address\": \"<address>\",\n  \"latitude\": 33.6,\n  \"longitude\": 73.05\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/profile/saved-locations/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-locations/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/profile/saved-routes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-routes",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/profile/saved-routes/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-routes/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/profile/saved-routes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-routes",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"<routeName>\",\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"originLatitude\": 33.6,\n  \"originLongitude\": 73.05,\n  \"destinationLatitude\": 33.6,\n  \"destinationLongitude\": 73.05,\n  \"stopovers\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/profile/saved-routes/{id}",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-routes/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. DTO required fields are shown below; conditional service rules also apply. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"routeName\": \"<routeName>\",\n  \"origin\": \"<origin>\",\n  \"destination\": \"<destination>\",\n  \"originLatitude\": 33.6,\n  \"originLongitude\": 73.05,\n  \"destinationLatitude\": 33.6,\n  \"destinationLongitude\": 73.05,\n  \"stopovers\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/profile/saved-routes/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/profile/saved-routes/{{id}}",
+            "description": "Requires an authenticated JWT; ownership/participant rules still apply. Mutates state: run only with authorized records. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TilesController",
+      "item": [
+        {
+          "name": "GET /api/tiles/{zoom}/{x}/{y}.pbf",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tiles/{{zoom}}/{{x}}/{{y}}.pbf",
+            "description": "No bearer token required by this controller action. Illustrative JSON is a shape example, not a valid runnable fixture. Replace IDs, coordinates, tokens and rowversions with actual authorized values."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

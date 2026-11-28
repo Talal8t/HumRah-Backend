@@ -4,6 +4,8 @@ using fyp_Humrah.Services.Verification.DriverVerification;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace fyp_Humrah.Controllers;
 
@@ -51,6 +53,14 @@ public class DriverVerificationController : ControllerBase
         catch (ArgumentException ex)
         {
             return BadRequest(new { Message = ex.Message });
+        }
+        catch (DbUpdateException ex) when (
+            ex.InnerException is SqlException sql &&
+            sql.Number is 2601 or 2627 &&
+            sql.Message.Contains("UX_Vehicle_Authority_Registration", StringComparison.OrdinalIgnoreCase))
+        {
+            // SQL unique index concurrent submissions ke liye bhi duplicate rokta hai.
+            return Conflict(new { Message = "Vehicle registration is already in use." });
         }
         catch (InvalidOperationException ex)
         {

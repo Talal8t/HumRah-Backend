@@ -6,6 +6,11 @@ namespace fyp_Humrah.Models;
 public partial class Vehicle
 {
     public int VehicleId { get; set; }
+    public string? VehicleType { get; set; }
+    public bool IsActive { get; set; } = true;
+    public DateTime? DeactivatedAt { get; set; }
+    public DateTime? DeletedAt { get; set; }
+    public byte[] RowVersion { get; set; } = [];
 
     public int? UserId { get; set; }
 

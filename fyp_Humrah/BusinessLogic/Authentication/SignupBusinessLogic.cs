@@ -7,6 +7,7 @@ namespace fyp_humrah.BusinessLogic.Authentication;
 
 public static class SignupBusinessLogic
 {
+    public const int MaximumEmergencyContacts = 3;
     public static IdentityResult Validate(SignupRequestDto request)
     {
         if (string.IsNullOrWhiteSpace(request.EmailAddress) &&
@@ -37,6 +38,19 @@ public static class SignupBusinessLogic
                 string.IsNullOrWhiteSpace(c.Relationship)))
             return Fail("InvalidContacts", "At least one complete emergency contact is required.");
 
+        if (request.EmergencyContacts.Count > MaximumEmergencyContacts)
+            return Fail("ContactLimitReached", "Maximum 3 emergency contacts are allowed.");
+
+        // Local aur international format mein aik hi contact dobara save na ho.
+        var phones = new HashSet<string>();
+        foreach (var contact in request.EmergencyContacts)
+        {
+            var phone = NormalizePhone(contact.PhoneNumber);
+            if (phone == null)
+                return Fail("InvalidContactPhone", "Enter a valid Pakistani mobile number.");
+            if (!phones.Add(phone))
+                return Fail("DuplicateEmergencyContactPhone", "Emergency contact numbers must be different.");
+        }
         return IdentityResult.Success;
     }
 

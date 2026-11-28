@@ -11,6 +11,7 @@ public class AddEmergencyContactDto
 
     [Required]
     [MaxLength(30)]
+    [PakistaniEmergencyPhone]
     public string PhoneNumber { get; set; } = string.Empty;
 
     [Required]

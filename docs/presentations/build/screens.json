@@ -1,0 +1,1469 @@
+[
+  {
+    "framework": "flutter",
+    "index": 0,
+    "label": "Splash",
+    "order": 1,
+    "unit": "splash",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-01.png",
+    "source": "Flutter.docx screen 1"
+  },
+  {
+    "framework": "flutter",
+    "index": 1,
+    "label": "Phone login",
+    "order": 2,
+    "unit": "login_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-02.png",
+    "source": "Flutter.docx screen 2"
+  },
+  {
+    "framework": "flutter",
+    "index": 2,
+    "label": "Email login",
+    "order": 2,
+    "unit": "login_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-03.png",
+    "source": "Flutter.docx screen 3"
+  },
+  {
+    "framework": "flutter",
+    "index": 3,
+    "label": "Create account",
+    "order": 3,
+    "unit": "create_account",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-04.png",
+    "source": "Flutter.docx screen 4"
+  },
+  {
+    "framework": "flutter",
+    "index": 4,
+    "label": "Phone signup",
+    "order": 3,
+    "unit": "signup_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-05.png",
+    "source": "Flutter.docx screen 5"
+  },
+  {
+    "framework": "flutter",
+    "index": 5,
+    "label": "Email signup",
+    "order": 3,
+    "unit": "signup_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-06.png",
+    "source": "Flutter.docx screen 6"
+  },
+  {
+    "framework": "flutter",
+    "index": 6,
+    "label": "Password creation",
+    "order": 4,
+    "unit": "password",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-07.png",
+    "source": "Flutter.docx screen 7"
+  },
+  {
+    "framework": "flutter",
+    "index": 7,
+    "label": "Password mismatch",
+    "order": 4,
+    "unit": "password_error",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-08.png",
+    "source": "Flutter.docx screen 8"
+  },
+  {
+    "framework": "flutter",
+    "index": 8,
+    "label": "Profile setup",
+    "order": 5,
+    "unit": "profile_setup",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-09.png",
+    "source": "Flutter.docx screen 9"
+  },
+  {
+    "framework": "flutter",
+    "index": 9,
+    "label": "Gender selection",
+    "order": 5,
+    "unit": "gender",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-10.png",
+    "source": "Flutter.docx screen 10"
+  },
+  {
+    "framework": "flutter",
+    "index": 10,
+    "label": "Emergency contact form",
+    "order": 5,
+    "unit": "emergency_form",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-11.png",
+    "source": "Flutter.docx screen 11"
+  },
+  {
+    "framework": "flutter",
+    "index": 11,
+    "label": "Choose mode",
+    "order": 6,
+    "unit": "mode",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-12.png",
+    "source": "Flutter.docx screen 12"
+  },
+  {
+    "framework": "flutter",
+    "index": 12,
+    "label": "Rider home",
+    "order": 17,
+    "unit": "rider_home",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-13.png",
+    "source": "Flutter.docx screen 13"
+  },
+  {
+    "framework": "flutter",
+    "index": 13,
+    "label": "Rider navigation drawer",
+    "order": 17,
+    "unit": "rider_drawer",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-14.png",
+    "source": "Flutter.docx screen 14"
+  },
+  {
+    "framework": "flutter",
+    "index": 14,
+    "label": "Driver home and map",
+    "order": 8,
+    "unit": "driver_home",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-15.png",
+    "source": "Flutter.docx screen 15"
+  },
+  {
+    "framework": "flutter",
+    "index": 15,
+    "label": "Driver navigation drawer",
+    "order": 8,
+    "unit": "driver_drawer",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-16.png",
+    "source": "Flutter.docx screen 16"
+  },
+  {
+    "framework": "flutter",
+    "index": 16,
+    "label": "Profile verification required",
+    "order": 28,
+    "unit": "profile",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-17.png",
+    "source": "Flutter.docx screen 17"
+  },
+  {
+    "framework": "flutter",
+    "index": 17,
+    "label": "Verification incomplete",
+    "order": 7,
+    "unit": "verification_status",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-18.png",
+    "source": "Flutter.docx screen 18"
+  },
+  {
+    "framework": "flutter",
+    "index": 18,
+    "label": "Identity and license checklist",
+    "order": 7,
+    "unit": "documents",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-19.png",
+    "source": "Flutter.docx screen 19"
+  },
+  {
+    "framework": "flutter",
+    "index": 19,
+    "label": "My Vehicles empty",
+    "order": 11,
+    "unit": "vehicles",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-20.png",
+    "source": "Flutter.docx screen 20"
+  },
+  {
+    "framework": "flutter",
+    "index": 20,
+    "label": "Vehicle document checklist",
+    "order": 7,
+    "unit": "documents_checklist",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-21.png",
+    "source": "Flutter.docx screen 21"
+  },
+  {
+    "framework": "flutter",
+    "index": 21,
+    "label": "Driving preferences",
+    "order": 30,
+    "unit": "preferences",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-22.png",
+    "source": "Flutter.docx screen 22"
+  },
+  {
+    "framework": "flutter",
+    "index": 22,
+    "label": "Ride history empty",
+    "order": 26,
+    "unit": "history",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-23.png",
+    "source": "Flutter.docx screen 23"
+  },
+  {
+    "framework": "flutter",
+    "index": 23,
+    "label": "Safety and security",
+    "order": 30,
+    "unit": "safety",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-24.png",
+    "source": "Flutter.docx screen 24"
+  },
+  {
+    "framework": "flutter",
+    "index": 24,
+    "label": "Verification required dialog",
+    "order": 7,
+    "unit": "verification_gate",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-25.png",
+    "source": "Flutter.docx screen 25"
+  },
+  {
+    "framework": "flutter",
+    "index": 25,
+    "label": "Identity verification",
+    "order": 7,
+    "unit": "identity",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-26.png",
+    "source": "Flutter.docx screen 26"
+  },
+  {
+    "framework": "flutter",
+    "index": 26,
+    "label": "Photo source selection",
+    "order": 7,
+    "unit": "photo_source",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-27.png",
+    "source": "Flutter.docx screen 27"
+  },
+  {
+    "framework": "flutter",
+    "index": 27,
+    "label": "Camera capture",
+    "order": 7,
+    "unit": "camera",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-28.png",
+    "source": "Flutter.docx screen 28"
+  },
+  {
+    "framework": "flutter",
+    "index": 28,
+    "label": "License verification",
+    "order": 7,
+    "unit": "license",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-29.png",
+    "source": "Flutter.docx screen 29"
+  },
+  {
+    "framework": "flutter",
+    "index": 29,
+    "label": "Expiry date calendar",
+    "order": 7,
+    "unit": "expiry_calendar",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-30.png",
+    "source": "Flutter.docx screen 30"
+  },
+  {
+    "framework": "flutter",
+    "index": 30,
+    "label": "Expiry date entry",
+    "order": 7,
+    "unit": "expiry_entry",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-31.png",
+    "source": "Flutter.docx screen 31"
+  },
+  {
+    "framework": "flutter",
+    "index": 31,
+    "label": "Vehicle verification",
+    "order": 7,
+    "unit": "vehicle_verification",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-32.png",
+    "source": "Flutter.docx screen 32"
+  },
+  {
+    "framework": "flutter",
+    "index": 32,
+    "label": "Registration document selected",
+    "order": 7,
+    "unit": "verification_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-33.png",
+    "source": "Flutter.docx screen 33"
+  },
+  {
+    "framework": "flutter",
+    "index": 33,
+    "label": "Vehicle photos selected",
+    "order": 7,
+    "unit": "verification_photos_selected",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-34.png",
+    "source": "Flutter.docx screen 34"
+  },
+  {
+    "framework": "flutter",
+    "index": 34,
+    "label": "Authority and capacity dialog",
+    "order": 7,
+    "unit": "capacity_dialog",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-35.png",
+    "source": "Flutter.docx screen 35"
+  },
+  {
+    "framework": "flutter",
+    "index": 35,
+    "label": "Verification complete",
+    "order": 7,
+    "unit": "verification_complete",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-36.png",
+    "source": "Flutter.docx screen 36"
+  },
+  {
+    "framework": "flutter",
+    "index": 36,
+    "label": "CNIC photo upload",
+    "order": 7,
+    "unit": "document_upload",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-37.png",
+    "source": "Flutter.docx screen 37"
+  },
+  {
+    "framework": "flutter",
+    "index": 37,
+    "label": "Profile and Logout",
+    "order": 28,
+    "unit": "profile_options",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-38.png",
+    "source": "Flutter.docx screen 38"
+  },
+  {
+    "framework": "flutter",
+    "index": 38,
+    "label": "Vehicle photos",
+    "order": 11,
+    "unit": "vehicle_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-39.png",
+    "source": "Flutter.docx screen 39"
+  },
+  {
+    "framework": "flutter",
+    "index": 39,
+    "label": "Vehicle registration upload",
+    "order": 11,
+    "unit": "vehicle_document_upload",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-40.png",
+    "source": "Flutter.docx screen 40"
+  },
+  {
+    "framework": "flutter",
+    "index": 40,
+    "label": "Road route error",
+    "order": 9,
+    "unit": "route_error",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-41.png",
+    "source": "Flutter.docx screen 41"
+  },
+  {
+    "framework": "flutter",
+    "index": 41,
+    "label": "Route and stopovers",
+    "order": 10,
+    "unit": "route",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-42.png",
+    "source": "Flutter.docx screen 42"
+  },
+  {
+    "framework": "flutter",
+    "index": 42,
+    "label": "Personal information",
+    "order": 28,
+    "unit": "personal",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-43.png",
+    "source": "Flutter.docx screen 43"
+  },
+  {
+    "framework": "flutter",
+    "index": 43,
+    "label": "Change email",
+    "order": 28,
+    "unit": "change_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-44.png",
+    "source": "Flutter.docx screen 44"
+  },
+  {
+    "framework": "flutter",
+    "index": 44,
+    "label": "Add phone number",
+    "order": 28,
+    "unit": "change_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-45.png",
+    "source": "Flutter.docx screen 45"
+  },
+  {
+    "framework": "flutter",
+    "index": 45,
+    "label": "Contact information",
+    "order": 28,
+    "unit": "contact",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-46.png",
+    "source": "Flutter.docx screen 46"
+  },
+  {
+    "framework": "flutter",
+    "index": 46,
+    "label": "Emergency contacts",
+    "order": 29,
+    "unit": "emergency",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-47.png",
+    "source": "Flutter.docx screen 47"
+  },
+  {
+    "framework": "flutter",
+    "index": 47,
+    "label": "My Vehicles registered",
+    "order": 11,
+    "unit": "vehicles_populated",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-48.png",
+    "source": "Flutter.docx screen 48"
+  },
+  {
+    "framework": "flutter",
+    "index": 48,
+    "label": "Vehicle details",
+    "order": 11,
+    "unit": "vehicle_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-49.png",
+    "source": "Flutter.docx screen 49"
+  },
+  {
+    "framework": "flutter",
+    "index": 49,
+    "label": "Vehicle photos dialog",
+    "order": 11,
+    "unit": "vehicle_photos_dialog",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-50.png",
+    "source": "Flutter.docx screen 50"
+  },
+  {
+    "framework": "flutter",
+    "index": 50,
+    "label": "Vehicle image preview",
+    "order": 11,
+    "unit": "vehicle_image_preview",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-51.png",
+    "source": "Flutter.docx screen 51"
+  },
+  {
+    "framework": "flutter",
+    "index": 51,
+    "label": "Registration preview",
+    "order": 11,
+    "unit": "vehicle_document_preview",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-52.png",
+    "source": "Flutter.docx screen 52"
+  },
+  {
+    "framework": "flutter",
+    "index": 52,
+    "label": "Ride published",
+    "order": 13,
+    "unit": "published",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-53.png",
+    "source": "Flutter.docx screen 53"
+  },
+  {
+    "framework": "flutter",
+    "index": 53,
+    "label": "Published ride details",
+    "order": 13,
+    "unit": "published_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-54.png",
+    "source": "Flutter.docx screen 54"
+  },
+  {
+    "framework": "flutter",
+    "index": 54,
+    "label": "Requests awaiting fare",
+    "order": 14,
+    "unit": "requests",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-55.png",
+    "source": "Flutter.docx screen 55"
+  },
+  {
+    "framework": "flutter",
+    "index": 55,
+    "label": "Fare approval error",
+    "order": 15,
+    "unit": "fare_error",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-56.png",
+    "source": "Flutter.docx screen 56"
+  },
+  {
+    "framework": "flutter",
+    "index": 56,
+    "label": "Navigate to pickup",
+    "order": 16,
+    "unit": "pickup_navigation",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-57.png",
+    "source": "Flutter.docx screen 57"
+  },
+  {
+    "framework": "flutter",
+    "index": 57,
+    "label": "Waiting at pickup",
+    "order": 16,
+    "unit": "pickup_waiting",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-58.png",
+    "source": "Flutter.docx screen 58"
+  },
+  {
+    "framework": "flutter",
+    "index": 58,
+    "label": "Rider onboard",
+    "order": 16,
+    "unit": "onboard",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-59.png",
+    "source": "Flutter.docx screen 59"
+  },
+  {
+    "framework": "flutter",
+    "index": 59,
+    "label": "Active Driver journey",
+    "order": 16,
+    "unit": "driver_active",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-60.png",
+    "source": "Flutter.docx screen 60"
+  },
+  {
+    "framework": "rn",
+    "index": 0,
+    "label": "Email login",
+    "order": 2,
+    "unit": "login_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image1.png",
+    "source": "reactnative.pptx slide 1"
+  },
+  {
+    "framework": "rn",
+    "index": 1,
+    "label": "Phone login",
+    "order": 2,
+    "unit": "login_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image2.png",
+    "source": "reactnative.pptx slide 1"
+  },
+  {
+    "framework": "rn",
+    "index": 2,
+    "label": "Create account",
+    "order": 3,
+    "unit": "create_account",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image3.png",
+    "source": "reactnative.pptx slide 1"
+  },
+  {
+    "framework": "rn",
+    "index": 3,
+    "label": "Email signup",
+    "order": 3,
+    "unit": "signup_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image4.png",
+    "source": "reactnative.pptx slide 2"
+  },
+  {
+    "framework": "rn",
+    "index": 4,
+    "label": "Phone signup",
+    "order": 3,
+    "unit": "signup_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image5.png",
+    "source": "reactnative.pptx slide 2"
+  },
+  {
+    "framework": "rn",
+    "index": 6,
+    "label": "Password creation",
+    "order": 4,
+    "unit": "password",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image7.png",
+    "source": "reactnative.pptx slide 3"
+  },
+  {
+    "framework": "rn",
+    "index": 7,
+    "label": "Profile setup",
+    "order": 5,
+    "unit": "profile_setup",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image8.png",
+    "source": "reactnative.pptx slide 3"
+  },
+  {
+    "framework": "rn",
+    "index": 8,
+    "label": "Emergency contact form",
+    "order": 5,
+    "unit": "emergency_form",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image9.png",
+    "source": "reactnative.pptx slide 3"
+  },
+  {
+    "framework": "rn",
+    "index": 9,
+    "label": "Choose mode",
+    "order": 6,
+    "unit": "mode",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image10.png",
+    "source": "reactnative.pptx slide 4"
+  },
+  {
+    "framework": "rn",
+    "index": 10,
+    "label": "Verification eligibility",
+    "order": 7,
+    "unit": "verification_gate",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image11.png",
+    "source": "reactnative.pptx slide 4"
+  },
+  {
+    "framework": "rn",
+    "index": 11,
+    "label": "Identity verification",
+    "order": 7,
+    "unit": "identity",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image12.png",
+    "source": "reactnative.pptx slide 4"
+  },
+  {
+    "framework": "rn",
+    "index": 12,
+    "label": "License verification",
+    "order": 7,
+    "unit": "license",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image13.png",
+    "source": "reactnative.pptx slide 5"
+  },
+  {
+    "framework": "rn",
+    "index": 13,
+    "label": "Vehicle verification",
+    "order": 7,
+    "unit": "vehicle_verification",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image14.png",
+    "source": "reactnative.pptx slide 5"
+  },
+  {
+    "framework": "rn",
+    "index": 14,
+    "label": "Vehicle documents and photos",
+    "order": 7,
+    "unit": "verification_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image15.png",
+    "source": "reactnative.pptx slide 5"
+  },
+  {
+    "framework": "rn",
+    "index": 15,
+    "label": "Choose vehicle",
+    "order": 11,
+    "unit": "vehicle_selection",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image16.png",
+    "source": "reactnative.pptx slide 6"
+  },
+  {
+    "framework": "rn",
+    "index": 16,
+    "label": "Route and stopovers",
+    "order": 10,
+    "unit": "route",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image17.png",
+    "source": "reactnative.pptx slide 6"
+  },
+  {
+    "framework": "rn",
+    "index": 17,
+    "label": "Driver home and map",
+    "order": 8,
+    "unit": "driver_home",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image18.png",
+    "source": "reactnative.pptx slide 6"
+  },
+  {
+    "framework": "rn",
+    "index": 18,
+    "label": "Ride details",
+    "order": 12,
+    "unit": "publish_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image19.png",
+    "source": "reactnative.pptx slide 7"
+  },
+  {
+    "framework": "rn",
+    "index": 19,
+    "label": "Ride published",
+    "order": 13,
+    "unit": "published",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image20.png",
+    "source": "reactnative.pptx slide 7"
+  },
+  {
+    "framework": "rn",
+    "index": 20,
+    "label": "Incoming requests",
+    "order": 14,
+    "unit": "requests",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image21.png",
+    "source": "reactnative.pptx slide 7"
+  },
+  {
+    "framework": "rn",
+    "index": 21,
+    "label": "Review and publish",
+    "order": 12,
+    "unit": "review_publish",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image22.png",
+    "source": "reactnative.pptx slide 8"
+  },
+  {
+    "framework": "rn",
+    "index": 22,
+    "label": "Profile",
+    "order": 28,
+    "unit": "profile",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image23.png",
+    "source": "reactnative.pptx slide 8"
+  },
+  {
+    "framework": "rn",
+    "index": 23,
+    "label": "Profile account options",
+    "order": 28,
+    "unit": "profile_options",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image24.png",
+    "source": "reactnative.pptx slide 8"
+  },
+  {
+    "framework": "rn",
+    "index": 25,
+    "label": "Seats and luggage",
+    "order": 11,
+    "unit": "seats",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image26.png",
+    "source": "reactnative.pptx slide 9"
+  },
+  {
+    "framework": "rn",
+    "index": 26,
+    "label": "Ride preferences",
+    "order": 12,
+    "unit": "ride_preferences",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image27.png",
+    "source": "reactnative.pptx slide 9"
+  },
+  {
+    "framework": "rn",
+    "index": 27,
+    "label": "Accepted riders",
+    "order": 15,
+    "unit": "accepted_riders",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image28.png",
+    "source": "reactnative.pptx slide 10"
+  },
+  {
+    "framework": "rn",
+    "index": 28,
+    "label": "Navigate to pickup",
+    "order": 16,
+    "unit": "pickup_navigation",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image29.png",
+    "source": "reactnative.pptx slide 10"
+  },
+  {
+    "framework": "rn",
+    "index": 29,
+    "label": "Waiting at pickup",
+    "order": 16,
+    "unit": "pickup_waiting",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image30.png",
+    "source": "reactnative.pptx slide 10"
+  },
+  {
+    "framework": "rn",
+    "index": 30,
+    "label": "Rider onboard",
+    "order": 16,
+    "unit": "onboard",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image31.png",
+    "source": "reactnative.pptx slide 11"
+  },
+  {
+    "framework": "rn",
+    "index": 31,
+    "label": "Active Driver journey",
+    "order": 16,
+    "unit": "driver_active",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image32.png",
+    "source": "reactnative.pptx slide 11"
+  },
+  {
+    "framework": "rn",
+    "index": 32,
+    "label": "Arrived at drop off",
+    "order": 16,
+    "unit": "dropoff",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image33.png",
+    "source": "reactnative.pptx slide 11"
+  },
+  {
+    "framework": "rn",
+    "index": 33,
+    "label": "Individual drop off summary",
+    "order": 16,
+    "unit": "dropoff_summary",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image34.png",
+    "source": "reactnative.pptx slide 12"
+  },
+  {
+    "framework": "rn",
+    "index": 34,
+    "label": "Driver final destination",
+    "order": 16,
+    "unit": "final_destination",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image35.png",
+    "source": "reactnative.pptx slide 12"
+  },
+  {
+    "framework": "rn",
+    "index": 35,
+    "label": "Ride completed summary",
+    "order": 16,
+    "unit": "completion",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image36.png",
+    "source": "reactnative.pptx slide 12"
+  },
+  {
+    "framework": "rn",
+    "index": 36,
+    "label": "Driver My Rides",
+    "order": 13,
+    "unit": "my_rides",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image37.png",
+    "source": "reactnative.pptx slide 13"
+  },
+  {
+    "framework": "rn",
+    "index": 37,
+    "label": "Invite riders to group",
+    "order": 31,
+    "unit": "group_invite",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image38.png",
+    "source": "reactnative.pptx slide 13"
+  },
+  {
+    "framework": "rn",
+    "index": 38,
+    "label": "Driver navigation drawer",
+    "order": 8,
+    "unit": "driver_drawer",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image39.png",
+    "source": "reactnative.pptx slide 13"
+  },
+  {
+    "framework": "rn",
+    "index": 39,
+    "label": "Verification status",
+    "order": 7,
+    "unit": "verification_status",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image40.png",
+    "source": "reactnative.pptx slide 14"
+  },
+  {
+    "framework": "rn",
+    "index": 40,
+    "label": "Documents and licenses",
+    "order": 7,
+    "unit": "documents",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image41.png",
+    "source": "reactnative.pptx slide 14"
+  },
+  {
+    "framework": "rn",
+    "index": 41,
+    "label": "Document details",
+    "order": 7,
+    "unit": "document_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image42.png",
+    "source": "reactnative.pptx slide 14"
+  },
+  {
+    "framework": "rn",
+    "index": 42,
+    "label": "Upload document",
+    "order": 7,
+    "unit": "document_upload",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image43.png",
+    "source": "reactnative.pptx slide 15"
+  },
+  {
+    "framework": "rn",
+    "index": 43,
+    "label": "Protected document preview",
+    "order": 7,
+    "unit": "document_preview",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image44.png",
+    "source": "reactnative.pptx slide 15"
+  },
+  {
+    "framework": "rn",
+    "index": 44,
+    "label": "My Vehicles",
+    "order": 11,
+    "unit": "vehicles",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image45.png",
+    "source": "reactnative.pptx slide 15"
+  },
+  {
+    "framework": "rn",
+    "index": 45,
+    "label": "Vehicle details",
+    "order": 11,
+    "unit": "vehicle_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image46.png",
+    "source": "reactnative.pptx slide 16"
+  },
+  {
+    "framework": "rn",
+    "index": 46,
+    "label": "Add vehicle",
+    "order": 11,
+    "unit": "vehicle_add",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image47.png",
+    "source": "reactnative.pptx slide 16"
+  },
+  {
+    "framework": "rn",
+    "index": 47,
+    "label": "Edit vehicle",
+    "order": 11,
+    "unit": "vehicle_edit",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image48.png",
+    "source": "reactnative.pptx slide 16"
+  },
+  {
+    "framework": "rn",
+    "index": 48,
+    "label": "Vehicle photos",
+    "order": 11,
+    "unit": "vehicle_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image49.png",
+    "source": "reactnative.pptx slide 17"
+  },
+  {
+    "framework": "rn",
+    "index": 49,
+    "label": "Driving preferences",
+    "order": 30,
+    "unit": "preferences",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image50.png",
+    "source": "reactnative.pptx slide 17"
+  },
+  {
+    "framework": "rn",
+    "index": 50,
+    "label": "Edit driving preferences",
+    "order": 30,
+    "unit": "preferences_edit",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image51.png",
+    "source": "reactnative.pptx slide 17"
+  },
+  {
+    "framework": "rn",
+    "index": 51,
+    "label": "Driver activity and ratings",
+    "order": 27,
+    "unit": "ratings",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image52.png",
+    "source": "reactnative.pptx slide 18"
+  },
+  {
+    "framework": "rn",
+    "index": 52,
+    "label": "Ride history",
+    "order": 26,
+    "unit": "history",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image53.png",
+    "source": "reactnative.pptx slide 18"
+  },
+  {
+    "framework": "react",
+    "index": 0,
+    "label": "Splash",
+    "order": 1,
+    "unit": "splash",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image54.png",
+    "source": "HumRah_ReactJS.pptx slide 1"
+  },
+  {
+    "framework": "react",
+    "index": 1,
+    "label": "Email login",
+    "order": 2,
+    "unit": "login_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image55.png",
+    "source": "HumRah_ReactJS.pptx slide 1"
+  },
+  {
+    "framework": "react",
+    "index": 2,
+    "label": "Phone login",
+    "order": 2,
+    "unit": "login_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image56.png",
+    "source": "HumRah_ReactJS.pptx slide 1"
+  },
+  {
+    "framework": "react",
+    "index": 3,
+    "label": "Create account",
+    "order": 3,
+    "unit": "create_account",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image57.png",
+    "source": "HumRah_ReactJS.pptx slide 2"
+  },
+  {
+    "framework": "react",
+    "index": 4,
+    "label": "Email signup",
+    "order": 3,
+    "unit": "signup_email",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image58.png",
+    "source": "HumRah_ReactJS.pptx slide 2"
+  },
+  {
+    "framework": "react",
+    "index": 5,
+    "label": "Phone signup",
+    "order": 3,
+    "unit": "signup_phone",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image59.png",
+    "source": "HumRah_ReactJS.pptx slide 2"
+  },
+  {
+    "framework": "react",
+    "index": 6,
+    "label": "Password creation",
+    "order": 4,
+    "unit": "password",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image60.png",
+    "source": "HumRah_ReactJS.pptx slide 3"
+  },
+  {
+    "framework": "react",
+    "index": 9,
+    "label": "Profile setup",
+    "order": 5,
+    "unit": "profile_setup",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image62.png",
+    "source": "HumRah_ReactJS.pptx slide 4"
+  },
+  {
+    "framework": "react",
+    "index": 10,
+    "label": "Emergency contact form",
+    "order": 5,
+    "unit": "emergency_form",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image63.png",
+    "source": "HumRah_ReactJS.pptx slide 4"
+  },
+  {
+    "framework": "react",
+    "index": 11,
+    "label": "Choose mode",
+    "order": 6,
+    "unit": "mode",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image64.png",
+    "source": "HumRah_ReactJS.pptx slide 4"
+  },
+  {
+    "framework": "react",
+    "index": 12,
+    "label": "Verification eligibility",
+    "order": 7,
+    "unit": "verification_gate",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image65.png",
+    "source": "HumRah_ReactJS.pptx slide 5"
+  },
+  {
+    "framework": "react",
+    "index": 13,
+    "label": "Identity verification",
+    "order": 7,
+    "unit": "identity",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image66.png",
+    "source": "HumRah_ReactJS.pptx slide 5"
+  },
+  {
+    "framework": "react",
+    "index": 14,
+    "label": "License verification",
+    "order": 7,
+    "unit": "license",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image67.png",
+    "source": "HumRah_ReactJS.pptx slide 5"
+  },
+  {
+    "framework": "react",
+    "index": 15,
+    "label": "Vehicle verification",
+    "order": 7,
+    "unit": "vehicle_verification",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image68.png",
+    "source": "HumRah_ReactJS.pptx slide 6"
+  },
+  {
+    "framework": "react",
+    "index": 16,
+    "label": "Vehicle documents and photos",
+    "order": 7,
+    "unit": "verification_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image69.png",
+    "source": "HumRah_ReactJS.pptx slide 6"
+  },
+  {
+    "framework": "react",
+    "index": 17,
+    "label": "Driver home and map",
+    "order": 8,
+    "unit": "driver_home",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image70.png",
+    "source": "HumRah_ReactJS.pptx slide 6"
+  },
+  {
+    "framework": "react",
+    "index": 18,
+    "label": "Choose vehicle",
+    "order": 11,
+    "unit": "vehicle_selection",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image71.png",
+    "source": "HumRah_ReactJS.pptx slide 7"
+  },
+  {
+    "framework": "react",
+    "index": 19,
+    "label": "Route and stopovers",
+    "order": 10,
+    "unit": "route",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image72.png",
+    "source": "HumRah_ReactJS.pptx slide 7"
+  },
+  {
+    "framework": "react",
+    "index": 20,
+    "label": "Seats and luggage",
+    "order": 11,
+    "unit": "seats",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image73.png",
+    "source": "HumRah_ReactJS.pptx slide 7"
+  },
+  {
+    "framework": "react",
+    "index": 21,
+    "label": "Ride details",
+    "order": 12,
+    "unit": "publish_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image74.png",
+    "source": "HumRah_ReactJS.pptx slide 8"
+  },
+  {
+    "framework": "react",
+    "index": 22,
+    "label": "Ride preferences",
+    "order": 12,
+    "unit": "ride_preferences",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image75.png",
+    "source": "HumRah_ReactJS.pptx slide 8"
+  },
+  {
+    "framework": "react",
+    "index": 23,
+    "label": "Review and publish",
+    "order": 12,
+    "unit": "review_publish",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image76.png",
+    "source": "HumRah_ReactJS.pptx slide 8"
+  },
+  {
+    "framework": "react",
+    "index": 24,
+    "label": "Ride published",
+    "order": 13,
+    "unit": "published",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image77.png",
+    "source": "HumRah_ReactJS.pptx slide 9"
+  },
+  {
+    "framework": "react",
+    "index": 25,
+    "label": "Incoming requests",
+    "order": 14,
+    "unit": "requests",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image78.png",
+    "source": "HumRah_ReactJS.pptx slide 9"
+  },
+  {
+    "framework": "react",
+    "index": 26,
+    "label": "Accepted riders",
+    "order": 15,
+    "unit": "accepted_riders",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image79.png",
+    "source": "HumRah_ReactJS.pptx slide 9"
+  },
+  {
+    "framework": "react",
+    "index": 27,
+    "label": "Navigate to pickup",
+    "order": 16,
+    "unit": "pickup_navigation",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image80.png",
+    "source": "HumRah_ReactJS.pptx slide 10"
+  },
+  {
+    "framework": "react",
+    "index": 28,
+    "label": "Waiting at pickup",
+    "order": 16,
+    "unit": "pickup_waiting",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image81.png",
+    "source": "HumRah_ReactJS.pptx slide 10"
+  },
+  {
+    "framework": "react",
+    "index": 29,
+    "label": "Rider onboard",
+    "order": 16,
+    "unit": "onboard",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image82.png",
+    "source": "HumRah_ReactJS.pptx slide 10"
+  },
+  {
+    "framework": "react",
+    "index": 30,
+    "label": "Active Driver journey",
+    "order": 16,
+    "unit": "driver_active",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image83.png",
+    "source": "HumRah_ReactJS.pptx slide 11"
+  },
+  {
+    "framework": "react",
+    "index": 31,
+    "label": "Arrived at drop off",
+    "order": 16,
+    "unit": "dropoff",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image84.png",
+    "source": "HumRah_ReactJS.pptx slide 11"
+  },
+  {
+    "framework": "react",
+    "index": 32,
+    "label": "Individual drop off summary",
+    "order": 16,
+    "unit": "dropoff_summary",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image85.png",
+    "source": "HumRah_ReactJS.pptx slide 11"
+  },
+  {
+    "framework": "react",
+    "index": 33,
+    "label": "Driver final destination",
+    "order": 16,
+    "unit": "final_destination",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image86.png",
+    "source": "HumRah_ReactJS.pptx slide 12"
+  },
+  {
+    "framework": "react",
+    "index": 34,
+    "label": "Ride completed summary",
+    "order": 16,
+    "unit": "completion",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image87.png",
+    "source": "HumRah_ReactJS.pptx slide 12"
+  },
+  {
+    "framework": "react",
+    "index": 35,
+    "label": "Driver My Rides",
+    "order": 13,
+    "unit": "my_rides",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image88.png",
+    "source": "HumRah_ReactJS.pptx slide 12"
+  },
+  {
+    "framework": "react",
+    "index": 36,
+    "label": "Invite riders to group",
+    "order": 31,
+    "unit": "group_invite",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image89.png",
+    "source": "HumRah_ReactJS.pptx slide 13"
+  },
+  {
+    "framework": "react",
+    "index": 37,
+    "label": "Driver navigation drawer",
+    "order": 8,
+    "unit": "driver_drawer",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image90.png",
+    "source": "HumRah_ReactJS.pptx slide 13"
+  },
+  {
+    "framework": "react",
+    "index": 38,
+    "label": "Profile",
+    "order": 28,
+    "unit": "profile",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image91.png",
+    "source": "HumRah_ReactJS.pptx slide 13"
+  },
+  {
+    "framework": "react",
+    "index": 39,
+    "label": "Profile account options",
+    "order": 28,
+    "unit": "profile_options",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image92.png",
+    "source": "HumRah_ReactJS.pptx slide 14"
+  },
+  {
+    "framework": "react",
+    "index": 40,
+    "label": "Verification status",
+    "order": 7,
+    "unit": "verification_status",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image93.png",
+    "source": "HumRah_ReactJS.pptx slide 14"
+  },
+  {
+    "framework": "react",
+    "index": 41,
+    "label": "Documents and licenses",
+    "order": 7,
+    "unit": "documents",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image94.png",
+    "source": "HumRah_ReactJS.pptx slide 14"
+  },
+  {
+    "framework": "react",
+    "index": 42,
+    "label": "Document details",
+    "order": 7,
+    "unit": "document_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image95.png",
+    "source": "HumRah_ReactJS.pptx slide 15"
+  },
+  {
+    "framework": "react",
+    "index": 43,
+    "label": "Upload document",
+    "order": 7,
+    "unit": "document_upload",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image96.png",
+    "source": "HumRah_ReactJS.pptx slide 15"
+  },
+  {
+    "framework": "react",
+    "index": 44,
+    "label": "Protected document preview",
+    "order": 7,
+    "unit": "document_preview",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image97.png",
+    "source": "HumRah_ReactJS.pptx slide 15"
+  },
+  {
+    "framework": "react",
+    "index": 45,
+    "label": "My Vehicles",
+    "order": 11,
+    "unit": "vehicles",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image98.png",
+    "source": "HumRah_ReactJS.pptx slide 16"
+  },
+  {
+    "framework": "react",
+    "index": 46,
+    "label": "Vehicle details",
+    "order": 11,
+    "unit": "vehicle_details",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image99.png",
+    "source": "HumRah_ReactJS.pptx slide 16"
+  },
+  {
+    "framework": "react",
+    "index": 47,
+    "label": "Add vehicle",
+    "order": 11,
+    "unit": "vehicle_add",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image100.png",
+    "source": "HumRah_ReactJS.pptx slide 16"
+  },
+  {
+    "framework": "react",
+    "index": 48,
+    "label": "Edit vehicle",
+    "order": 11,
+    "unit": "vehicle_edit",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image101.png",
+    "source": "HumRah_ReactJS.pptx slide 17"
+  },
+  {
+    "framework": "react",
+    "index": 49,
+    "label": "Vehicle photos",
+    "order": 11,
+    "unit": "vehicle_photos",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image102.png",
+    "source": "HumRah_ReactJS.pptx slide 17"
+  },
+  {
+    "framework": "react",
+    "index": 50,
+    "label": "Driving preferences",
+    "order": 30,
+    "unit": "preferences",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image103.png",
+    "source": "HumRah_ReactJS.pptx slide 17"
+  },
+  {
+    "framework": "react",
+    "index": 51,
+    "label": "Edit driving preferences",
+    "order": 30,
+    "unit": "preferences_edit",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image104.png",
+    "source": "HumRah_ReactJS.pptx slide 18"
+  },
+  {
+    "framework": "react",
+    "index": 52,
+    "label": "Driver activity and ratings",
+    "order": 27,
+    "unit": "ratings",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image105.png",
+    "source": "HumRah_ReactJS.pptx slide 18"
+  },
+  {
+    "framework": "react",
+    "index": 53,
+    "label": "Ride history",
+    "order": 26,
+    "unit": "history",
+    "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image106.png",
+    "source": "HumRah_ReactJS.pptx slide 18"
+  }
+]

@@ -1,0 +1,357 @@
+HUMRAH
+Core Algorithms & End-to-End Ride-Sharing Logic
+Method-by-method guide  |  Routing � Matching � Detours � Cost Sharing � Booking � GPS/ETA � Settlement
+
+Based on: uploaded fyp_Humrah.zip (backend source snapshot) and the subsequently supplied Flutter�IIS integration checkpoint. Prepared 22 November 2026.
+Scope: authentication, signup, profile and document-verification onboarding are excluded by request. Vehicle eligibility is mentioned only where it blocks ride publication.
+
+How to use this document
+1) Pehle �Journey Story� aur Glossary samjho. 2) Har chapter mein Concept -> Related Methods -> Best Case -> Worst Case follow karo. 3) SQL side effects aur API endpoint dekh kar real backend trace karo. 4) Last mein Viva questions aur testing matrix revise karo.
+
+Table of contents
+01 | Road routing and OSRM
+02 | Publish a ride
+03 | Rider discovery and route matching
+04 | Join requests, withdrawal and inbox
+05 | Real-road insertion, detour and commitments
+06 | Fare quote and cost sharing
+07 | Transactional acceptance and seat locking
+08 | Cancellation and lifecycle state machine
+09 | Driver GPS, freshness, route progress
+10 | Dynamic ETA / arrival estimates
+11 | Final cost settlement and audit trail
+12 | Ratings and post-ride behavior
+13 | History, persistence and later checkpoint additions
+14 | Complete real-world walkthrough: one ride, two riders
+15 | Database relationships and transactions
+16 | Failure / recovery test scenarios
+17 | Viva preparation, complexity and limits
+18 | Source file index and glossary
+Journey Story: one continuous example
+Driver D: Saddar Rawalpindi se COMSATS Islamabad ki journey offer karta hai, 3 seats, PKR 900 cost aur 2 km extra detour allowance ke saath. Rider A Faizabad se I-8 jaana chahta hai; Rider B I-8 ke baad ke ek suitable stop se destination ki taraf. System pehle OSRM route banata hai, phir corridor match, phir actual stop insertion/detour verify, phir per-segment fare quote, Rider approval, Driver accept, seats lock, lifecycle actions, live GPS/ETA, final settlement aur rating tak ka flow chalata hai.
+
+
+01 | Road routing and OSRM
+Routing ka kaam selected places ke beech real road-network path nikalna hai. Flutter ka OpenStreetMap bas map tiles draw karta hai; backend OSRM route engine se geometry (road points), distance aur time leta hai. Geocoding location ka naam -> latitude/longitude banata hai; routing un coordinates ke beech actual raasta banati hai. Longitude/latitude order OSRM URL mein important hai.
+
+1. OsrmRoutingService.PreviewAsync
+Source: Services/Routing/OsrmRoutingService.cs
+
+2. OsrmRoutingService.Normalize
+Source: Services/Routing/OsrmRoutingService.cs
+
+3. OsrmRoutingService.FormatPoint
+Source: Services/Routing/OsrmRoutingService.cs
+
+
+02 | Publish a ride
+Driver jo journey waise bhi kar raha hai usay ride offer banata hai. Yeh booking nahi, sirf advertised seat inventory hai. Verified Driver + verified owned vehicle prerequisite hai. Server client ki route distance/geometry par blind trust nahi karta.
+
+1. DriverRideService.IsValid
+Source: Services/RideManagement/DriverRide/DriverRideService.cs
+
+2. DriverRideService.PublishAsync
+Source: Services/RideManagement/DriverRide/DriverRideService.cs
+
+3. DriverRideService.BuildRide
+Source: Services/RideManagement/DriverRide/DriverRideService.cs
+
+4. DriverRideService.GetAsync
+Source: Services/RideManagement/DriverRide/DriverRideService.cs
+
+
+03 | Rider discovery and route matching
+Matching do levels ka hai. (A) Fast spatial candidate search: Rider pickup/drop-off proposed route ke 1 km corridor mein aur correct travel order mein hon. (B) Booking-time feasibility: actual OSRM detour/arrival deadlines. Corridor match automatically confirmed booking nahi hota.
+
+1. RideMatchingService.SearchAsync
+Source: Services/Matching/RideMatching/RideMatchingService.cs
+
+2. RouteMatchingService.Match
+Source: Services/Matching/RouteMatching/RouteMatchingService.cs
+
+3. RouteMatchingService.FindSlots
+Source: Services/Matching/RouteMatching/RouteMatchingService.cs
+
+4. RouteMatchingService.Parse
+Source: Services/Matching/RouteMatching/RouteMatchingService.cs
+
+5. RouteMatchingService.Project
+Source: Services/Matching/RouteMatching/RouteMatchingService.cs
+
+6. RouteMatchingService.HasUsableGeometry
+Source: Services/Matching/RouteMatching/RouteMatchingService.cs
+
+
+04 | Join requests, withdrawal and inbox
+Join request aur Booking two different concepts hain. Request = Rider ki interest/intent. Accepted Booking = SQL-confirmed seats. Pending requests seats lock nahi kartin; ek ride par bohat requests aa sakti hain.
+
+1. RideRequestService.SubmitAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+2. RideRequestService.ClaimRideAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+3. RideRequestService.CountFreeSeatsAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+4. RideRequestService.ListPendingAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+5. RideRequestService.GetMineAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+6. RideRequestService.CloseAsync
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+7. RideRequestService.ToDto
+Source: Services/Booking/RideRequest/RideRequestService.cs
+
+
+05 | Real-road insertion, detour and commitments
+Initial matching yeh nahi batata ke gaari Rider ke doorstep ja sakti hai ya nahi. Booking preview existing itinerary mein Rider pickup/dropoff stops fit karke OSRM se reroute karta hai. Existing riders ki saved arrival deadlines protect hoti hain.
+
+1. RequestItineraryPreviewService.PreviewAsync
+Source: Services/Routing/RequestItineraryPreviewService.cs
+
+2. RequestItineraryPreviewService.PreviewCoreAsync
+Source: Services/Routing/RequestItineraryPreviewService.cs
+
+3. BookingItineraryService.EvaluateAsync
+Source: Services/Routing/BookingItineraryService.cs
+
+
+06 | Fare quote and cost sharing
+Driver initial JourneyCost provide karta hai, e.g. Rs 900. HumRah automatically petrol price estimate karke budget set nahi karta. Backend route segments ko distance proportion mein cost assign karta hai, phir us segment ke active passenger seats plus driver mein divide karta hai. Rider ke approved cap se zyada final charge allowed nahi.
+
+1. ItineraryFareCalculator.Calculate
+Source: Services/CostSharing/CostEstimation/ItineraryFareCalculator.cs
+
+2. CostAllocationService.Allocate
+Source: Services/CostSharing/CostAllocation/CostAllocationService.cs
+
+3. RideQuoteService.PreviewAsync
+Source: Services/CostSharing/CostEstimation/RideQuoteService.cs
+
+4. RideQuoteService.ApproveAsync
+Source: Services/CostSharing/CostEstimation/RideQuoteService.cs
+
+5. RideQuoteService.ToQuote
+Source: Services/CostSharing/CostEstimation/RideQuoteService.cs
+
+
+07 | Transactional acceptance and seat locking
+Fare approval = rider consent; Driver acceptance = actual booking. Is stage mein seats and fare simultaneously save hote hain. SQL rowversion + parent RideShare lock race conditions protect karte hain; pending requests ko guaranteed seats nahi milti.
+
+1. BookingService.AcceptAsync
+Source: Services/Booking/BookingManagement/BookingService.cs
+
+2. SeatAllocationService.SelectSeats
+Source: Services/Booking/SeatAllocation/SeatAllocationService.cs
+
+3. BookingService.ReadAcceptedAsync
+Source: Services/Booking/BookingManagement/BookingService.cs
+
+4. BookingService.MatchesApprovedRoute
+Source: Services/Booking/BookingManagement/BookingService.cs
+
+
+08 | Cancellation and lifecycle state machine
+RideStatus aur BookingStatus alag hain. Ride Published -> InProgress -> Completed; individual booking Confirmed -> PickupArrived -> Onboard -> Completed. Pre-departure confirmed cancellation seats return karti hai; ride start ke baad rule restrict karta hai.
+
+1. BookingService.CancelAsync
+Source: Services/Booking/BookingManagement/BookingService.cs
+
+2. RideLifecyclePolicy.EventType
+Source: Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs
+
+3. RideLifecyclePolicy.RequiresBooking
+Source: Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs
+
+4. RideLifecyclePolicy.BookingConflict
+Source: Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs
+
+5. RideLifecyclePolicy.IsTerminal
+Source: Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs
+
+6. RideLifecycleService.ApplyAsync
+Source: Services/RideManagement/RideLifecycle/RideLifecycleService.cs
+
+7. RideLifecycleService.RideConflictAsync
+Source: Services/RideManagement/RideLifecycle/RideLifecycleService.cs
+
+
+09 | Driver GPS, freshness, route progress
+Routing planned geometry batata hai; GPS actual reported position. Backend active ride ke Driver se hi samples accept karta hai; speed, accuracy aur timestamp guard hote hain. HTTP tracking hai, automated SignalR push is ZIP mein nahi.
+
+1. RideTrackingService.Valid
+Source: Services/Common/RideTracking/RideTrackingService.cs
+
+2. RideTrackingService.IsJump
+Source: Services/Common/RideTracking/RideTrackingService.cs
+
+3. RideTrackingService.UpdateAsync
+Source: Services/Common/RideTracking/RideTrackingService.cs
+
+4. RideTrackingService.ReadAsync
+Source: Services/Common/RideTracking/RideTrackingService.cs
+
+5. RideTrackingService.SnapshotAsync
+Source: Services/Common/RideTracking/RideTrackingService.cs
+
+6. RouteProgressService.Project
+Source: Services/Common/RideTracking/RouteProgressService.cs
+
+7. RouteProgressService.RemainingStops
+Source: Services/Common/RideTracking/RouteProgressService.cs
+
+8. RouteProgressService.DistanceMeters
+Source: Services/Common/RideTracking/RouteProgressService.cs
+
+
+10 | Dynamic ETA / arrival estimates
+ETA current fresh GPS fix se *remaining* stops tak OSRM road leg durations calculate karta hai. Traffic-aware Google-style prediction nahi. Stale GPS, OSRM failure ya off-route progress par real estimate absent hota hai.
+
+1. EtaService.GetAsync
+Source: Services/Common/RideTracking/EtaService.cs
+
+2. EtaService.CalculateAsync
+Source: Services/Common/RideTracking/EtaService.cs
+
+3. EtaService.ArrivalTimes
+Source: Services/Common/RideTracking/EtaService.cs
+
+
+11 | Final cost settlement and audit trail
+Locked fare booking acceptance par save hota hai; Finalized fare completed travel ke baad. Amount cannot exceed locked rider cap. Driver residual = JourneyCost - all finalized Rider contributions. Is part mein koi online payment transfer nahi hoti.
+
+1. SettlementAllocation.Build
+Source: Services/CostSharing/CostFinalization/SettlementAllocation.cs
+
+2. CostFinalizationService.FindTargetAsync
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+3. CostFinalizationService.GetAsync
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+4. CostFinalizationService.FinalizeAsync
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+5. CostFinalizationService.SettleBookingAsync
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+6. CostFinalizationService.HasApprovedQuote
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+7. CostFinalizationService.ReadSnapshotAsync
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+8. CostFinalizationService.Record
+Source: Services/CostSharing/CostFinalization/CostFinalizationService.cs
+
+
+12 | Ratings and post-ride behavior
+Review and rating booking-based permission se tied hain. Rider apne dropoff ke baad Driver ko rate kar sakta hai; Driver completed overall journey ke baad Rider ko. Duplicate rating DB unique index se bhi prevent hoti hai.
+
+1. RideRatingService.GetMyRatingStatusAsync
+Source: Services/Common/Ratings/RatingService.cs
+
+2. RideRatingService.SubmitRatingAsync
+Source: Services/Common/Ratings/RatingService.cs
+
+
+13 | History, persistence and later checkpoint additions
+Latest integration checkpoint (22 Nov 2026) ke mutabiq RideHistoryController source mein add hua aur updated IIS par deploy bhi hua. Lekin user-uploaded backend ZIP source snapshot mein ye controller exist nahi karta. Isliye neeche endpoint behavior checkpoint-supported hai; exact method names, internal SQL projection ya new SavedRoute implementation is ZIP se verify nahi ki ja sakti.
+
+
+14 | Complete worked example: two riders, full journey
+Illustrative numbers to understand mechanics�not a claim that OSRM returned these exact kilometres or prices.
+Cost-sharing numeric proof
+Three 10-km road legs; JourneyCost=Rs900 => each leg Rs300. Leg1 occupancy Driver+A (Rs150 each). Leg2 Driver+A+B (Rs100 each). Leg3 Driver+B (Rs150 each). So A=250, B=250, Driver=400. The sum exactly equals Rs900. When locked fare cap is lower than recalculated amount, cap difference stays with Driver residual; this is cost accounting, not money transfer.
+
+15 | Database relationships and transactions
+
+Why parent-row locking matters
+Booking.AcceptAsync, RideRequest.ClaimRideAsync, Lifecycle.ApplyAsync, Tracking.UpdateAsync aur Settlement.FinalizeAsync ke critical mutations same RideShare parent row ko transaction mein claim karte hain. Isse concurrent bookings/seat allocation aur lifecycle updates ko safely serialize karna easier hota hai. RowVersion stale preview ko identify karta hai. EF/SQL transactions ensure karte hain ke agar SaveChanges fail ho, connected writes partial persist na hon.
+Quote vs booking vs settlement
+
+16 | Failure recovery and testing matrix
+Three levels of tests
+Unit test: algorithm deterministic logic, e.g., Match offset and CostAllocation share. Integration test: EF Core+SQL transaction plus rollback/rowversion. E2E test: two valid JWTs against published IIS, driver publishes, rider requests, fare approved, booking read-back, journey and history. A successful 401 unauthorized smoke test only confirms route protection�not authenticated business behavior.
+17 | Viva preparation, complexity and known limitations
+Q1. OSM aur OSRM same hain?
+Nahi. OSM geodata/map; OSRM real-road routing engine. Flutter flutter_map map draw karta hai.
+Q2. Straight line vs road route?
+Straight line geometric separation hai; OSRM actual road distance/time. Detour acceptance OSRM-based hai.
+Q3. Matching 1km ka matlab guaranteed pickup?
+Nahi; 1km corridor ek prefilter. OSRM detour and time commitments separate feasibility test.
+Q4. Pending request seat book karti hai?
+Nahi. Booking.AcceptAsync transactional successful hone par seat allocate hoti hai.
+Q5. Fare route change par kya hota hai?
+RideVersion/RouteId compare; old quote rejection and re-preview.
+Q6. Driver fare kitna charge kar sakta hai?
+Driver JourneyCost sets; backend cost allocation and locked cap govern Rider contribution.
+Q7. Can Rider final cost exceed quote?
+FinalAmount cannot exceed locked fare; locked is capped by Rider-approved max.
+Q8. SQL concurrency kaise handle hoti hai?
+Parent RideShare row claim, rowversion, transaction, reread inventory.
+Q9. GPS tracking SignalR hai?
+In uploaded ZIP it is authenticated HTTP location updates/reads. SignalR can be future extension.
+Q10. ETA traffic aware hai?
+Nahi. OSRM nominal road leg travel time, fresh GPS, cached briefly; no live traffic model.
+Q11. Can same seat be reused later along ride?
+Current seat allocation treats booking as whole-ride reservation; segment-wise reuse deferred.
+Q12. Why event history?
+Business transitions and settlement snapshots record, idempotent retries and audit support.
+Q13. What if OSRM down?
+Return 503/504 or ETA Unavailable; do not fabricate route.
+Q14. Is payment collected?
+No. Cost sharing computes accounting amounts; gateway/settlement transfer is separate.
+Complexity: intuition, not claimed benchmark
+RouteMatchingService.Project loops through all polyline segments: roughly O(P) for P geometry points. SearchAsync projects each returned candidate pickup and dropoff, roughly O(R * P) after SQL filters for R candidate rides with P points each. SeatAllocation.SelectSeats sorts remaining IDs, roughly O(S log S), with S offered seats (at most 20). GPS IsJump and haversine are O(1); RouteProgress.Project is O(P). Provider network latency, EF queries, transactions, and OSRM routing cost are separate; these are illustrative code-level estimates, not measured end-to-end performance.
+Known limitations from ZIP snapshot / checkpoint
+� OSRM routing requires network/provider availability; public demo instance may have usage limits.
+� Initial corridor matching is geometry-based (1km), not a promise of traffic-safe curb pickup.
+� Road insertion uses ordered slots and protects existing commitments, not global route optimization.
+� JourneyCost is provided by Driver; no live fuel price model.
+� No actual payment capture/settlement gateway in cost calculator.
+� Assigned seats reserved for full ride; no automatic segment reuse.
+� GPS is HTTP-based; no SignalR GPS push in uploaded snapshot.
+� ETA does not include live traffic or dwell time.
+� Uploaded ZIP predates later RideHistoryController/saved-route implementation; exact newer method bodies require updated source.
+� Live device/two-user integration status must be taken from newest test checkpoint; no claim made from this document that all flows passed live.
+18 | Source index and essential glossary
+Source file paths reviewed
+� fyp_Humrah/Services/Booking/BookingManagement/BookingService.cs
+� fyp_Humrah/Services/Booking/RideRequest/RideRequestService.cs
+� fyp_Humrah/Services/Booking/SeatAllocation/SeatAllocationService.cs
+� fyp_Humrah/Services/Common/Ratings/RatingService.cs
+� fyp_Humrah/Services/Common/RideTracking/EtaService.cs
+� fyp_Humrah/Services/Common/RideTracking/RideTrackingService.cs
+� fyp_Humrah/Services/Common/RideTracking/RouteProgressService.cs
+� fyp_Humrah/Services/CostSharing/CostAllocation/CostAllocationService.cs
+� fyp_Humrah/Services/CostSharing/CostEstimation/ItineraryFareCalculator.cs
+� fyp_Humrah/Services/CostSharing/CostEstimation/RideQuoteService.cs
+� fyp_Humrah/Services/CostSharing/CostFinalization/CostFinalizationService.cs
+� fyp_Humrah/Services/CostSharing/CostFinalization/SettlementAllocation.cs
+� fyp_Humrah/Services/Matching/RideMatching/RideMatchingService.cs
+� fyp_Humrah/Services/Matching/RouteMatching/RouteMatchingService.cs
+� fyp_Humrah/Services/RideManagement/DriverRide/DriverRideService.cs
+� fyp_Humrah/Services/RideManagement/RideLifecycle/RideLifecyclePolicy.cs
+� fyp_Humrah/Services/RideManagement/RideLifecycle/RideLifecycleService.cs
+� fyp_Humrah/Services/Routing/BookingItineraryService.cs
+� fyp_Humrah/Services/Routing/OsrmRoutingService.cs
+� fyp_Humrah/Services/Routing/RequestItineraryPreviewService.cs
+Documentation also checked
+� docs/03-api-contracts.md
+� docs/flows/02-geocoding-and-routing.md
+� docs/flows/04-rider-search-and-matching.md
+� docs/flows/05-join-request.md
+� docs/flows/06-accept-booking-seats.md
+� docs/flows/07-reject-withdraw-cancel.md
+� docs/flows/08-ride-lifecycle.md
+� docs/flows/09-live-tracking-and-eta.md
+� docs/flows/10-final-cost-settlement.md
+� docs/testing/FLUTTER-BACKEND-INTEGRATION.md
+Glossary
+
+

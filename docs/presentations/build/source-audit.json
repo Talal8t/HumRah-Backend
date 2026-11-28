@@ -1,0 +1,3720 @@
+{
+  "original": {
+    "source": "C:/Users/UC/Downloads/VehicleRideSharing(Final).pptx",
+    "size": {
+      "cx": "12192000",
+      "cy": "6858000"
+    },
+    "slides": [
+      {
+        "slide": 1,
+        "part": "ppt/slides/slide1.xml",
+        "texts": [
+          "01",
+          "FINAL YEAR PROJECT",
+          "HumRah",
+          "Smart Ride-Sharing",
+          "& Carpooling",
+          "A walkthrough of the HumRah experience"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s1-image1.png",
+            "size": [
+              323,
+              700
+            ],
+            "name": "Picture 50"
+          }
+        ]
+      },
+      {
+        "slide": 2,
+        "part": "ppt/slides/slide2.xml",
+        "texts": [
+          "HumRah",
+          "Ride Sharing",
+          "Participants",
+          "Talal Tariq",
+          "2023-Arid-3935",
+          "Ahtisam Ali",
+          "2023-Arid-3598",
+          "Tayyab Ahmed",
+          "2023-Arid-3937",
+          "Hamid Tahir",
+          "2023-Arid-3666",
+          "Supervised by",
+          "Sir Azhar",
+          "02"
+        ],
+        "images": []
+      },
+      {
+        "slide": 3,
+        "part": "ppt/slides/slide3.xml",
+        "texts": [
+          "Sign-Up: Account Creation",
+          "Alternative email or phone signup paths",
+          ".",
+          "0",
+          "4",
+          "Choose method",
+          "Email signup",
+          "Phone signup",
+          "Create password",
+          "Email and phone are alternative registration methods. Both paths lead to password creation, then profile setup."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image2.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image3.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image4.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image5.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 11"
+          }
+        ]
+      },
+      {
+        "slide": 4,
+        "part": "ppt/slides/slide4.xml",
+        "texts": [
+          "Profile & Mode Selection",
+          "Rider profile state before choosing how to use HumRah.",
+          "0",
+          "4",
+          "Common ",
+          "Profile",
+          "Choose Mode",
+          "\u2022 HumRah uses one account with separate Rider and Driver experiences.",
+          "\u2022 Driver mode clearly communicates that verification is required before offering rides."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image6.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image7.png",
+            "size": [
+              786,
+              1704
+            ],
+            "name": "Picture 11"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image8.png",
+            "size": [
+              752,
+              1647
+            ],
+            "name": "Picture 13"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image9.png",
+            "size": [
+              786,
+              1704
+            ],
+            "name": "Picture 5"
+          }
+        ]
+      },
+      {
+        "slide": 5,
+        "part": "ppt/slides/slide5.xml",
+        "texts": [
+          "Login & Account Access",
+          "Email login, phone login, and password recovery.",
+          "06",
+          "Email login",
+          "Phone login",
+          "Forgot password"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image10.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image11.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image12.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          }
+        ]
+      },
+      {
+        "slide": 6,
+        "part": "ppt/slides/slide6.xml",
+        "texts": [
+          "Rider: ",
+          "Search to Publish Request",
+          "0",
+          "Rider Home",
+          "Destination Selection",
+          "Seat Selection",
+          "Finding a Ride",
+          "Preferances"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image13.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image14.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image15.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 16"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image16.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 20"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image17.png",
+            "size": [
+              757,
+              1650
+            ],
+            "name": "Picture 24"
+          }
+        ]
+      },
+      {
+        "slide": 7,
+        "part": "ppt/slides/slide7.xml",
+        "texts": [
+          "Rider: ",
+          "Matching Rides to",
+          " ",
+          "Request Pending ",
+          "The rider reviews the ride before sending the request.",
+          "08",
+          "Ride Details",
+          "Confirm Join Request",
+          "Ride Details is scrollable in Figma; lower content includes contribution and supporting ride information.",
+          "Matching Rides",
+          "Request Pending"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image18.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image19.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image20.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 11"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image21.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 15"
+          }
+        ]
+      },
+      {
+        "slide": 8,
+        "part": "ppt/slides/slide8.xml",
+        "texts": [
+          "Rider\u2192 Driver A",
+          "rrival",
+          "The rider waits for driver ",
+          "arrival",
+          ".",
+          "09",
+          "Waiting for Driver",
+          "Driver approaching",
+          "Driver arrived",
+          "Verify vehicle"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image22.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image23.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 11"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image24.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 15"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image25.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 19"
+          }
+        ]
+      },
+      {
+        "slide": 9,
+        "part": "ppt/slides/slide9.xml",
+        "texts": [
+          "Rider: ",
+          "Journey",
+          "The rider verifies the driver and vehicle before boarding.",
+          "10",
+          "Rider onboard",
+          "Active ride",
+          "Approaching drop-off",
+          "Arrived at stop",
+          "Dropped off"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image26.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 11"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image27.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 14"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image28.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 18"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image29.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 22"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image30.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 26"
+          }
+        ]
+      },
+      {
+        "slide": 10,
+        "part": "ppt/slides/slide10.xml",
+        "texts": [
+          "Rider: Trip Summary & Rating",
+          "The rider reviews final contribution and rates the driver.",
+          "11",
+          "Dropped Off",
+          "Trip Summary + Rating",
+          "Trip Summary is a scrollable sheet containing contribution breakdown, rating stars, tags, comment field and Submit Rating action."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s10-image30.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s10-image31.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 11,
+        "part": "ppt/slides/slide11.xml",
+        "texts": [
+          "Rider: Safety, Sharing & Support",
+          "Safety tools remain accessible during active rides.",
+          "12",
+          "Ride chat",
+          "Safety menu",
+          "Share ride",
+          "Report problem",
+          "Emergency SOS is available from the safety menu and is also shown in the alternatives section."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image32.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image33.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image34.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image35.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 11"
+          }
+        ]
+      },
+      {
+        "slide": 12,
+        "part": "ppt/slides/slide12.xml",
+        "texts": [
+          "Mode Switching",
+          "Allows the concerned ",
+          "users to switch mode easily",
+          "03",
+          "Rider Sidebar",
+          "Driver Home",
+          "Driver Sidebar",
+          "Rider Home"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image36.png",
+            "size": [
+              786,
+              1704
+            ],
+            "name": "Picture 18"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image37.png",
+            "size": [
+              780,
+              1704
+            ],
+            "name": "Picture 20"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image13.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 22"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image38.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 24"
+          }
+        ]
+      },
+      {
+        "slide": 13,
+        "part": "ppt/slides/slide13.xml",
+        "texts": [
+          "Driver Verification: Three-Step Flow",
+          "Driver verification appears before driver ride-offering flows.",
+          "05",
+          "Step 1 \u00b7 Identity",
+          "Step 2 \u00b7 Documents",
+          "Step 3 \u00b7 Vehicle",
+          "Identity captures CNIC and driver photo; Documents captures licence details; Vehicle captures vehicle data, documents, and submit-for-verification state."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image39.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image40.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image41.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          }
+        ]
+      },
+      {
+        "slide": 14,
+        "part": "ppt/slides/slide14.xml",
+        "texts": [
+          "Driver: Home, Route & Vehicle Setup",
+          "The driver opens Offer a Ride, confirms route, then selects vehicle seats.",
+          "13",
+          "Driver Home",
+          "Route & Stopovers",
+          "Vehicle ",
+          "Selection",
+          "Seat Selection "
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image38.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image42.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image43.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image44.png",
+            "size": [
+              546,
+              1090
+            ],
+            "name": "Picture 11"
+          }
+        ]
+      },
+      {
+        "slide": 15,
+        "part": "ppt/slides/slide15.xml",
+        "texts": [
+          "Driver: Ride Details, Review & Publish",
+          "Journey cost, visibility and ride preferences are reviewed before publishing.",
+          "14",
+          "Ride Details",
+          "Review & Publish",
+          "Published / Waiting",
+          "Journey Cost and Visibility rows open bottom sheets; Ride Details is scrollable in Figma.",
+          "Price Adjustment"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image45.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image46.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image47.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image48.png",
+            "size": [
+              786,
+              1704
+            ],
+            "name": "Picture 13"
+          }
+        ]
+      },
+      {
+        "slide": 16,
+        "part": "ppt/slides/slide16.xml",
+        "texts": [
+          "Driver: Request Management & Pickup Prep",
+          "The driver reviews incoming requests and moves toward accepted rider pickup.",
+          "15",
+          "Ride Requests",
+          "Accepted / Pre-Pickup",
+          "Pickup Waiting"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image49.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image50.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image51.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          }
+        ]
+      },
+      {
+        "slide": 17,
+        "part": "ppt/slides/slide17.xml",
+        "texts": [
+          "Driver: Confirm Rider Onboard",
+          "Boarding is confirmed only after the rider has entered the vehicle.",
+          "16",
+          "Confirm overlay",
+          "Rider onboard",
+          "The confirmation overlay prevents accidental boarding state changes before the rider is actually inside the vehicle."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s17-image52.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s17-image53.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 18,
+        "part": "ppt/slides/slide18.xml",
+        "texts": [
+          "Driver: Active Ride to Individual Drop-off",
+          "Individual rider drop-off is not the same as driver journey completion.",
+          "17",
+          "Active ride",
+          "Arrived at drop-off",
+          "Drop-off summary",
+          "Group invitations are intentionally removed from individual drop-off summary; they appear after the driver completes the entire journey."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image54.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image55.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image56.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          }
+        ]
+      },
+      {
+        "slide": 19,
+        "part": "ppt/slides/slide19.xml",
+        "texts": [
+          "Driver: Final Destination & Completion Receipt",
+          "After all riders are dropped off, the driver continues to their own destination.",
+          "18",
+          "Final Destination",
+          "Ride Completed",
+          "Ride Completed now acts as a compact receipt: route, duration, final journey cost, rider contributions and driver share."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s19-image57.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s19-image58.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 20,
+        "part": "ppt/slides/slide20.xml",
+        "texts": [
+          "Driver: Ride Together Again",
+          "Optional group invitation from the final completed ride screen.",
+          "19",
+          "Ride Completed",
+          "Invite riders",
+          "Select ",
+          "passengers &",
+          " group",
+          "Invitations sent",
+          "The driver can invite one, multiple, or all eligible completed passengers after the full journey ends."
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image58.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image59.png",
+            "size": [
+              755,
+              1637
+            ],
+            "name": "Picture 15"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image60.png",
+            "size": [
+              760,
+              1640
+            ],
+            "name": "Picture 17"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image61.png",
+            "size": [
+              750,
+              1635
+            ],
+            "name": "Picture 19"
+          }
+        ]
+      },
+      {
+        "slide": 21,
+        "part": "ppt/slides/slide21.xml",
+        "texts": [
+          "Average Case: No Match ",
+          "The rider can adjust preferences or schedule a ride when no current match exists.",
+          "20",
+          "No Matching Rides",
+          "Finding a Ride"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s21-image62.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s21-image16.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 10"
+          }
+        ]
+      },
+      {
+        "slide": 22,
+        "part": "ppt/slides/slide22.xml",
+        "texts": [
+          "Worst Case: Request Declined or Expired",
+          "The rider can return to matching rides or modify the search.",
+          "21",
+          "Request Declined",
+          "Request Expired"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s22-image63.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s22-image64.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 23,
+        "part": "ppt/slides/slide23.xml",
+        "texts": [
+          "Worst Case: Rider Cancellation",
+          "Confirmed ride cancellation shows policy impact before completion.",
+          "22",
+          "Cancel this ride?",
+          "Ride Cancelled"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s23-image65.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s23-image66.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 24,
+        "part": "ppt/slides/slide24.xml",
+        "texts": [
+          "Safety Exceptions: Report & Emergency SOS",
+          "Safety reporting and emergency assistance are separated from normal journey flow.",
+          "23",
+          "Report a Problem",
+          "Emergency Assistance"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s24-image35.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s24-image67.png",
+            "size": [
+              390,
+              852
+            ],
+            "name": "Picture 7"
+          }
+        ]
+      },
+      {
+        "slide": 25,
+        "part": "ppt/slides/slide25.xml",
+        "texts": [
+          "Driver Exception: Published Ride Cancellation",
+          "Driver cancellation remains a historical state, not a reactivation flow.",
+          "24",
+          "Published Ride",
+          "Cancel Ride overlay",
+          "Ride Cancelled"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image68.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image69.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image70.png",
+            "size": [
+              507,
+              1090
+            ],
+            "name": "Picture 11"
+          }
+        ]
+      },
+      {
+        "slide": 26,
+        "part": "ppt/slides/slide26.xml",
+        "texts": [
+          "Groups: Create a Regular Group",
+          "Regular commute groups support repeat carpool coordination.",
+          "25",
+          "Regular Groups",
+          "Create Group",
+          "Group Details"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image71.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image72.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image73.png",
+            "size": [
+              489,
+              1089
+            ],
+            "name": "Picture 11"
+          }
+        ]
+      },
+      {
+        "slide": 27,
+        "part": "ppt/slides/slide27.xml",
+        "texts": [
+          "Groups: Invite Contacts",
+          "The group owner can invite known HumRah contacts.",
+          "26",
+          "Group Details",
+          "Permission",
+          "Select contacts",
+          "Invitation sent"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image72.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image74.png",
+            "size": [
+              565,
+              1055
+            ],
+            "name": "Picture 13"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image75.png",
+            "size": [
+              786,
+              1704
+            ],
+            "name": "Picture 17"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image76.png",
+            "size": [
+              816,
+              1782
+            ],
+            "name": "Picture 19"
+          }
+        ]
+      },
+      {
+        "slide": 28,
+        "part": "ppt/slides/slide28.xml",
+        "texts": [
+          "Groups: Invitation Response & Membership",
+          "Recipients accept or decline without automatically reserving seats.",
+          "2",
+          "7",
+          "Invitation",
+          "Regular Groups",
+          "Group Details"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image77.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 5"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image78.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 7"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image72.png",
+            "size": [
+              393,
+              852
+            ],
+            "name": "Picture 9"
+          }
+        ]
+      },
+      {
+        "slide": 29,
+        "part": "ppt/slides/slide29.xml",
+        "texts": [
+          "Complete HumRah ERD",
+          "28"
+        ],
+        "images": []
+      }
+    ]
+  },
+  "rn": {
+    "source": "C:/Users/UC/Desktop/reactnative.pptx",
+    "size": {
+      "cx": "12191695",
+      "cy": "6858000",
+      "type": "screen4x3"
+    },
+    "slides": [
+      {
+        "slide": 1,
+        "part": "ppt/slides/slide1.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image1.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image2.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image3.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 2,
+        "part": "ppt/slides/slide2.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image4.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image5.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image6.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 3,
+        "part": "ppt/slides/slide3.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image7.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image8.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image9.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 4,
+        "part": "ppt/slides/slide4.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image10.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image11.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image12.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 5,
+        "part": "ppt/slides/slide5.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image13.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image14.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image15.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 6,
+        "part": "ppt/slides/slide6.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image16.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image17.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image18.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 7,
+        "part": "ppt/slides/slide7.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image19.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image20.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image21.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 8,
+        "part": "ppt/slides/slide8.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image22.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image23.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image24.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 9,
+        "part": "ppt/slides/slide9.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image25.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image26.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image27.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 10,
+        "part": "ppt/slides/slide10.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image28.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image29.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image30.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 11,
+        "part": "ppt/slides/slide11.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image31.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image32.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image33.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 12,
+        "part": "ppt/slides/slide12.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image34.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image35.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image36.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 13,
+        "part": "ppt/slides/slide13.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image37.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image38.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image39.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 14,
+        "part": "ppt/slides/slide14.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image40.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image41.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image42.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 15,
+        "part": "ppt/slides/slide15.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image43.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image44.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image45.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 16,
+        "part": "ppt/slides/slide16.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image46.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image47.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image48.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 17,
+        "part": "ppt/slides/slide17.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image49.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image50.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image51.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 18,
+        "part": "ppt/slides/slide18.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image52.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image53.png",
+            "size": [
+              467,
+              864
+            ],
+            "name": "Picture 4"
+          }
+        ]
+      }
+    ]
+  },
+  "react": {
+    "source": "C:/Users/UC/Desktop/HumRah_ReactJS.pptx",
+    "size": {
+      "cx": "12191695",
+      "cy": "6858000",
+      "type": "screen4x3"
+    },
+    "slides": [
+      {
+        "slide": 1,
+        "part": "ppt/slides/slide1.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image54.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image55.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image56.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 2,
+        "part": "ppt/slides/slide2.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image57.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image58.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image59.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 3,
+        "part": "ppt/slides/slide3.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image60.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image60.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image61.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 4,
+        "part": "ppt/slides/slide4.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image62.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image63.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image64.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 5,
+        "part": "ppt/slides/slide5.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image65.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image66.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image67.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 6,
+        "part": "ppt/slides/slide6.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image68.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image69.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image70.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 7,
+        "part": "ppt/slides/slide7.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image71.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image72.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image73.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 8,
+        "part": "ppt/slides/slide8.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image74.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image75.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image76.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 9,
+        "part": "ppt/slides/slide9.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image77.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image78.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image79.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 10,
+        "part": "ppt/slides/slide10.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image80.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image81.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image82.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 11,
+        "part": "ppt/slides/slide11.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image83.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image84.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image85.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 12,
+        "part": "ppt/slides/slide12.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image86.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image87.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image88.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 13,
+        "part": "ppt/slides/slide13.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image89.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image90.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image91.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 14,
+        "part": "ppt/slides/slide14.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image92.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image93.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image94.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 15,
+        "part": "ppt/slides/slide15.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image95.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image96.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image97.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 16,
+        "part": "ppt/slides/slide16.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image98.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image99.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image100.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 17,
+        "part": "ppt/slides/slide17.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image101.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image102.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image103.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      },
+      {
+        "slide": 18,
+        "part": "ppt/slides/slide18.xml",
+        "texts": [],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image104.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 2"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image105.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 4"
+          },
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image106.png",
+            "size": [
+              408,
+              864
+            ],
+            "name": "Picture 6"
+          }
+        ]
+      }
+    ]
+  },
+  "desktop": {
+    "source": "C:/Users/UC/Desktop/HumRah_FYP_Complete.pptx",
+    "size": {
+      "cx": "12192000",
+      "cy": "6858000"
+    },
+    "slides": [
+      {
+        "slide": 1,
+        "part": "ppt/slides/preserved-slide1.xml",
+        "texts": [
+          "",
+          "01",
+          "FINAL YEAR PROJECT",
+          "HumRah",
+          "Smart Ride-Sharing",
+          "& Carpooling",
+          "A walkthrough of the HumRah experience"
+        ],
+        "images": [
+          {
+            "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\desktop-s1-preserved-image.png",
+            "size": [
+              323,
+              700
+            ],
+            "name": ""
+          }
+        ]
+      },
+      {
+        "slide": 2,
+        "part": "ppt/slides/preserved-slide2.xml",
+        "texts": [
+          "HumRah",
+          "Ride Sharing",
+          "Participants",
+          "Talal Tariq",
+          "2023-Arid-3935",
+          "Ahtisam Ali",
+          "2023-Arid-3598",
+          "Tayyab Ahmed",
+          "2023-Arid-3937",
+          "Hamid Tahir",
+          "2023-Arid-3666",
+          "Supervised by",
+          "Sir Azhar",
+          "02"
+        ],
+        "images": []
+      },
+      {
+        "slide": 3,
+        "part": "ppt/slides/slide3.xml",
+        "texts": [
+          "Sign-Up \u2014 Method Selection",
+          "Sign-Up",
+          "03"
+        ],
+        "images": []
+      },
+      {
+        "slide": 4,
+        "part": "ppt/slides/slide4.xml",
+        "texts": [
+          "Sign-Up \u2014 Email",
+          "Sign-Up",
+          "04"
+        ],
+        "images": []
+      },
+      {
+        "slide": 5,
+        "part": "ppt/slides/slide5.xml",
+        "texts": [
+          "Sign-Up \u2014 Phone",
+          "Sign-Up",
+          "05"
+        ],
+        "images": []
+      },
+      {
+        "slide": 6,
+        "part": "ppt/slides/slide6.xml",
+        "texts": [
+          "Sign-Up \u2014 Create Password",
+          "Sign-Up",
+          "06"
+        ],
+        "images": []
+      },
+      {
+        "slide": 7,
+        "part": "ppt/slides/slide7.xml",
+        "texts": [
+          "Sign-Up \u2014 Choose Your Mode",
+          "Sign-Up",
+          "07"
+        ],
+        "images": []
+      },
+      {
+        "slide": 8,
+        "part": "ppt/slides/slide8.xml",
+        "texts": [
+          "Login \u2014 Email",
+          "Login",
+          "08"
+        ],
+        "images": []
+      },
+      {
+        "slide": 9,
+        "part": "ppt/slides/slide9.xml",
+        "texts": [
+          "Login \u2014 Phone",
+          "Login",
+          "09"
+        ],
+        "images": []
+      },
+      {
+        "slide": 10,
+        "part": "ppt/slides/slide10.xml",
+        "texts": [
+          "Login \u2014 Forgot Password",
+          "Login",
+          "10"
+        ],
+        "images": []
+      },
+      {
+        "slide": 11,
+        "part": "ppt/slides/slide11.xml",
+        "texts": [
+          "Rider \u2014 Home",
+          "Rider Journey",
+          "11"
+        ],
+        "images": []
+      },
+      {
+        "slide": 12,
+        "part": "ppt/slides/slide12.xml",
+        "texts": [
+          "Common \u2014 Search Destination \u2014 Rider & Driver",
+          "Rider Journey",
+          "12"
+        ],
+        "images": []
+      },
+      {
+        "slide": 13,
+        "part": "ppt/slides/slide13.xml",
+        "texts": [
+          "Rider \u2014 Finding a Ride",
+          "Rider Journey",
+          "13"
+        ],
+        "images": []
+      },
+      {
+        "slide": 14,
+        "part": "ppt/slides/slide14.xml",
+        "texts": [
+          "Rider \u2014 Matching Rides",
+          "Rider Journey",
+          "14"
+        ],
+        "images": []
+      },
+      {
+        "slide": 15,
+        "part": "ppt/slides/slide15.xml",
+        "texts": [
+          "Rider \u2014 Ride Details",
+          "Rider Journey",
+          "15"
+        ],
+        "images": []
+      },
+      {
+        "slide": 16,
+        "part": "ppt/slides/slide16.xml",
+        "texts": [
+          "Rider \u2014 Seat Selection",
+          "Rider Journey",
+          "16"
+        ],
+        "images": []
+      },
+      {
+        "slide": 17,
+        "part": "ppt/slides/slide17.xml",
+        "texts": [
+          "Rider \u2014 Selected Seat",
+          "Rider Journey",
+          "17"
+        ],
+        "images": []
+      },
+      {
+        "slide": 18,
+        "part": "ppt/slides/slide18.xml",
+        "texts": [
+          "Rider \u2014 Confirm Join Request",
+          "Rider Journey",
+          "18"
+        ],
+        "images": []
+      },
+      {
+        "slide": 19,
+        "part": "ppt/slides/slide19.xml",
+        "texts": [
+          "Rider \u2014 Request Pending",
+          "Rider Journey",
+          "19"
+        ],
+        "images": []
+      },
+      {
+        "slide": 20,
+        "part": "ppt/slides/slide20.xml",
+        "texts": [
+          "Rider \u2014 Waiting for Driver",
+          "Rider Journey",
+          "20"
+        ],
+        "images": []
+      },
+      {
+        "slide": 21,
+        "part": "ppt/slides/slide21.xml",
+        "texts": [
+          "Rider \u2014 Driver Approaching",
+          "Rider Journey",
+          "21"
+        ],
+        "images": []
+      },
+      {
+        "slide": 22,
+        "part": "ppt/slides/slide22.xml",
+        "texts": [
+          "Rider \u2014 Driver Arrived at Pickup",
+          "Rider Journey",
+          "22"
+        ],
+        "images": []
+      },
+      {
+        "slide": 23,
+        "part": "ppt/slides/slide23.xml",
+        "texts": [
+          "Rider \u2014 Vehicle Verification",
+          "Rider Journey",
+          "23"
+        ],
+        "images": []
+      },
+      {
+        "slide": 24,
+        "part": "ppt/slides/slide24.xml",
+        "texts": [
+          "Rider \u2014 Rider Onboard",
+          "Rider Journey",
+          "24"
+        ],
+        "images": []
+      },
+      {
+        "slide": 25,
+        "part": "ppt/slides/slide25.xml",
+        "texts": [
+          "Rider \u2014 Active Ride",
+          "Rider Journey",
+          "25"
+        ],
+        "images": []
+      },
+      {
+        "slide": 26,
+        "part": "ppt/slides/slide26.xml",
+        "texts": [
+          "Rider \u2014 Approaching Drop-off",
+          "Rider Journey",
+          "26"
+        ],
+        "images": []
+      },
+      {
+        "slide": 27,
+        "part": "ppt/slides/slide27.xml",
+        "texts": [
+          "Rider \u2014 Arrived at Drop-off",
+          "Rider Journey",
+          "27"
+        ],
+        "images": []
+      },
+      {
+        "slide": 28,
+        "part": "ppt/slides/slide28.xml",
+        "texts": [
+          "Rider \u2014 Dropped Off",
+          "Rider Journey",
+          "28"
+        ],
+        "images": []
+      },
+      {
+        "slide": 29,
+        "part": "ppt/slides/slide29.xml",
+        "texts": [
+          "Rider \u2014 Trip Summary + Rate Driver",
+          "Rider Journey",
+          "29"
+        ],
+        "images": []
+      },
+      {
+        "slide": 30,
+        "part": "ppt/slides/slide30.xml",
+        "texts": [
+          "Rider \u2014 Filter Rides",
+          "Rider Interactions",
+          "30"
+        ],
+        "images": []
+      },
+      {
+        "slide": 31,
+        "part": "ppt/slides/slide31.xml",
+        "texts": [
+          "Rider \u2014 Seat Preferences Sheet",
+          "Rider Interactions",
+          "31"
+        ],
+        "images": []
+      },
+      {
+        "slide": 32,
+        "part": "ppt/slides/slide32.xml",
+        "texts": [
+          "Rider \u2014 Travel Preferences",
+          "Rider Interactions",
+          "32"
+        ],
+        "images": []
+      },
+      {
+        "slide": 33,
+        "part": "ppt/slides/slide33.xml",
+        "texts": [
+          "Rider \u2014 No Matching Rides",
+          "Rider Interactions",
+          "33"
+        ],
+        "images": []
+      },
+      {
+        "slide": 34,
+        "part": "ppt/slides/slide34.xml",
+        "texts": [
+          "Rider \u2014 Schedule Ride",
+          "Rider Interactions",
+          "34"
+        ],
+        "images": []
+      },
+      {
+        "slide": 35,
+        "part": "ppt/slides/slide35.xml",
+        "texts": [
+          "Rider \u2014 Request Declined",
+          "Rider Interactions",
+          "35"
+        ],
+        "images": []
+      },
+      {
+        "slide": 36,
+        "part": "ppt/slides/slide36.xml",
+        "texts": [
+          "Rider \u2014 Request Expired",
+          "Rider Interactions",
+          "36"
+        ],
+        "images": []
+      },
+      {
+        "slide": 37,
+        "part": "ppt/slides/slide37.xml",
+        "texts": [
+          "Rider \u2014 Cancel Pending Request",
+          "Rider Interactions",
+          "37"
+        ],
+        "images": []
+      },
+      {
+        "slide": 38,
+        "part": "ppt/slides/slide38.xml",
+        "texts": [
+          "Rider \u2014 Cancel Accepted",
+          "Rider Interactions",
+          "38"
+        ],
+        "images": []
+      },
+      {
+        "slide": 39,
+        "part": "ppt/slides/slide39.xml",
+        "texts": [
+          "Rider \u2014 Rider Cancelled",
+          "Rider Interactions",
+          "39"
+        ],
+        "images": []
+      },
+      {
+        "slide": 40,
+        "part": "ppt/slides/slide40.xml",
+        "texts": [
+          "Rider \u2014 Driver Cancelled",
+          "Rider Interactions",
+          "40"
+        ],
+        "images": []
+      },
+      {
+        "slide": 41,
+        "part": "ppt/slides/slide41.xml",
+        "texts": [
+          "Rider \u2014 Pickup Missed",
+          "Rider Interactions",
+          "41"
+        ],
+        "images": []
+      },
+      {
+        "slide": 42,
+        "part": "ppt/slides/slide42.xml",
+        "texts": [
+          "Rider \u2014 Penalty Details",
+          "Rider Interactions",
+          "42"
+        ],
+        "images": []
+      },
+      {
+        "slide": 43,
+        "part": "ppt/slides/slide43.xml",
+        "texts": [
+          "Common \u2014 Ride Chat",
+          "Rider Interactions",
+          "43"
+        ],
+        "images": []
+      },
+      {
+        "slide": 44,
+        "part": "ppt/slides/slide44.xml",
+        "texts": [
+          "Rider \u2014 Active Ride Safety",
+          "Rider Interactions",
+          "44"
+        ],
+        "images": []
+      },
+      {
+        "slide": 45,
+        "part": "ppt/slides/slide45.xml",
+        "texts": [
+          "Rider \u2014 Share Ride",
+          "Rider Interactions",
+          "45"
+        ],
+        "images": []
+      },
+      {
+        "slide": 46,
+        "part": "ppt/slides/slide46.xml",
+        "texts": [
+          "Rider \u2014 Report Problem",
+          "Rider Interactions",
+          "46"
+        ],
+        "images": []
+      },
+      {
+        "slide": 47,
+        "part": "ppt/slides/slide47.xml",
+        "texts": [
+          "Common \u2014 Emergency SOS",
+          "Rider Interactions",
+          "47"
+        ],
+        "images": []
+      },
+      {
+        "slide": 48,
+        "part": "ppt/slides/slide48.xml",
+        "texts": [
+          "Rider \u2014 Navigation Drawer",
+          "Rider Interactions",
+          "48"
+        ],
+        "images": []
+      },
+      {
+        "slide": 49,
+        "part": "ppt/slides/slide49.xml",
+        "texts": [
+          "Rider \u2014 Profile",
+          "Rider Interactions",
+          "49"
+        ],
+        "images": []
+      },
+      {
+        "slide": 50,
+        "part": "ppt/slides/slide50.xml",
+        "texts": [
+          "Rider \u2014 My Rides",
+          "Rider Interactions",
+          "50"
+        ],
+        "images": []
+      },
+      {
+        "slide": 51,
+        "part": "ppt/slides/slide51.xml",
+        "texts": [
+          "Rider \u2014 Historical Ride Details",
+          "Rider Interactions",
+          "51"
+        ],
+        "images": []
+      },
+      {
+        "slide": 52,
+        "part": "ppt/slides/slide52.xml",
+        "texts": [
+          "Rider \u2014 Saved Routes",
+          "Rider Interactions",
+          "52"
+        ],
+        "images": []
+      },
+      {
+        "slide": 53,
+        "part": "ppt/slides/slide53.xml",
+        "texts": [
+          "Rider \u2014 Save Route",
+          "Rider Interactions",
+          "53"
+        ],
+        "images": []
+      },
+      {
+        "slide": 54,
+        "part": "ppt/slides/slide54.xml",
+        "texts": [
+          "Rider \u2014 Edit Saved Route",
+          "Rider Interactions",
+          "54"
+        ],
+        "images": []
+      },
+      {
+        "slide": 55,
+        "part": "ppt/slides/slide55.xml",
+        "texts": [
+          "Rider \u2014 Switch Mode Blocked",
+          "Rider Interactions",
+          "55"
+        ],
+        "images": []
+      },
+      {
+        "slide": 56,
+        "part": "ppt/slides/slide56.xml",
+        "texts": [
+          "Common \u2014 Customer Support \u2014 Rider & Driver",
+          "Rider Interactions",
+          "56"
+        ],
+        "images": []
+      },
+      {
+        "slide": 57,
+        "part": "ppt/slides/slide57.xml",
+        "texts": [
+          "Common \u2014 General Error",
+          "Rider Interactions",
+          "57"
+        ],
+        "images": []
+      },
+      {
+        "slide": 58,
+        "part": "ppt/slides/slide58.xml",
+        "texts": [
+          "Driver \u2014 Home",
+          "Driver Journey",
+          "58"
+        ],
+        "images": []
+      },
+      {
+        "slide": 59,
+        "part": "ppt/slides/slide59.xml",
+        "texts": [
+          "Driver \u2014 Route & Stopovers",
+          "Driver Journey",
+          "59"
+        ],
+        "images": []
+      },
+      {
+        "slide": 60,
+        "part": "ppt/slides/slide60.xml",
+        "texts": [
+          "Driver \u2014 Vehicle & Seats",
+          "Driver Journey",
+          "60"
+        ],
+        "images": []
+      },
+      {
+        "slide": 61,
+        "part": "ppt/slides/slide61.xml",
+        "texts": [
+          "Driver \u2014 Ride Details",
+          "Driver Journey",
+          "61"
+        ],
+        "images": []
+      },
+      {
+        "slide": 62,
+        "part": "ppt/slides/slide62.xml",
+        "texts": [
+          "Driver \u2014 Review & Publish",
+          "Driver Journey",
+          "62"
+        ],
+        "images": []
+      },
+      {
+        "slide": 63,
+        "part": "ppt/slides/slide63.xml",
+        "texts": [
+          "Driver \u2014 Ride Published / Waiting",
+          "Driver Journey",
+          "63"
+        ],
+        "images": []
+      },
+      {
+        "slide": 64,
+        "part": "ppt/slides/slide64.xml",
+        "texts": [
+          "Driver \u2014 Ride Requests",
+          "Driver Journey",
+          "64"
+        ],
+        "images": []
+      },
+      {
+        "slide": 65,
+        "part": "ppt/slides/slide65.xml",
+        "texts": [
+          "Driver \u2014 Accepted Riders / Pre-Pickup",
+          "Driver Journey",
+          "65"
+        ],
+        "images": []
+      },
+      {
+        "slide": 66,
+        "part": "ppt/slides/slide66.xml",
+        "texts": [
+          "Driver \u2014 Pickup Waiting",
+          "Driver Journey",
+          "66"
+        ],
+        "images": []
+      },
+      {
+        "slide": 67,
+        "part": "ppt/slides/slide67.xml",
+        "texts": [
+          "Driver \u2014 Confirm Rider Onboard",
+          "Driver Journey",
+          "67"
+        ],
+        "images": []
+      },
+      {
+        "slide": 68,
+        "part": "ppt/slides/slide68.xml",
+        "texts": [
+          "Driver \u2014 Rider Onboard",
+          "Driver Journey",
+          "68"
+        ],
+        "images": []
+      },
+      {
+        "slide": 69,
+        "part": "ppt/slides/slide69.xml",
+        "texts": [
+          "Driver \u2014 Active Ride",
+          "Driver Journey",
+          "69"
+        ],
+        "images": []
+      },
+      {
+        "slide": 70,
+        "part": "ppt/slides/slide70.xml",
+        "texts": [
+          "Driver \u2014 Arrived at Drop-off",
+          "Driver Journey",
+          "70"
+        ],
+        "images": []
+      },
+      {
+        "slide": 71,
+        "part": "ppt/slides/slide71.xml",
+        "texts": [
+          "Driver \u2014 Rider Drop-off Summary",
+          "Driver Journey",
+          "71",
+          "Passenger drop-off is complete. Continue Ride returns to the remaining journey."
+        ],
+        "images": []
+      },
+      {
+        "slide": 72,
+        "part": "ppt/slides/slide72.xml",
+        "texts": [
+          "Driver \u2014 Final Destination",
+          "Driver Journey",
+          "72"
+        ],
+        "images": []
+      },
+      {
+        "slide": 73,
+        "part": "ppt/slides/slide73.xml",
+        "texts": [
+          "Driver \u2014 Ride Completed",
+          "Driver Journey",
+          "73",
+          "The driver reaches the final destination and completes the whole journey."
+        ],
+        "images": []
+      },
+      {
+        "slide": 74,
+        "part": "ppt/slides/slide74.xml",
+        "texts": [
+          "Driver Interaction \u2014 Add Stopover",
+          "Driver Interactions",
+          "74"
+        ],
+        "images": []
+      },
+      {
+        "slide": 75,
+        "part": "ppt/slides/slide75.xml",
+        "texts": [
+          "Driver Interaction \u2014 Seats & Luggage",
+          "Driver Interactions",
+          "75"
+        ],
+        "images": []
+      },
+      {
+        "slide": 76,
+        "part": "ppt/slides/slide76.xml",
+        "texts": [
+          "Driver \u2014 Adjust Journey Cost",
+          "Driver Interactions",
+          "76"
+        ],
+        "images": []
+      },
+      {
+        "slide": 77,
+        "part": "ppt/slides/slide77.xml",
+        "texts": [
+          "Driver \u2014 Ride Visibility",
+          "Driver Interactions",
+          "77"
+        ],
+        "images": []
+      },
+      {
+        "slide": 78,
+        "part": "ppt/slides/slide78.xml",
+        "texts": [
+          "Driver \u2014 Published Ride Details",
+          "Driver Interactions",
+          "78"
+        ],
+        "images": []
+      },
+      {
+        "slide": 79,
+        "part": "ppt/slides/slide79.xml",
+        "texts": [
+          "Driver \u2014 Match Details",
+          "Driver Interactions",
+          "79"
+        ],
+        "images": []
+      },
+      {
+        "slide": 80,
+        "part": "ppt/slides/slide80.xml",
+        "texts": [
+          "Driver \u2014 Decline Rider Request",
+          "Driver Interactions",
+          "80"
+        ],
+        "images": []
+      },
+      {
+        "slide": 81,
+        "part": "ppt/slides/slide81.xml",
+        "texts": [
+          "Driver \u2014 Rider Details \u2014 Ali Raza",
+          "Driver Interactions",
+          "81"
+        ],
+        "images": []
+      },
+      {
+        "slide": 82,
+        "part": "ppt/slides/slide82.xml",
+        "texts": [
+          "Driver \u2014 Rider Details \u2014 Sara Khan",
+          "Driver Interactions",
+          "82"
+        ],
+        "images": []
+      },
+      {
+        "slide": 83,
+        "part": "ppt/slides/slide83.xml",
+        "texts": [
+          "Driver \u2014 All Pickups",
+          "Driver Interactions",
+          "83"
+        ],
+        "images": []
+      },
+      {
+        "slide": 84,
+        "part": "ppt/slides/slide84.xml",
+        "texts": [
+          "Driver \u2014 Rider No-Show",
+          "Driver Interactions",
+          "84"
+        ],
+        "images": []
+      },
+      {
+        "slide": 85,
+        "part": "ppt/slides/slide85.xml",
+        "texts": [
+          "Driver \u2014 All Drop-offs",
+          "Driver Interactions",
+          "85"
+        ],
+        "images": []
+      },
+      {
+        "slide": 86,
+        "part": "ppt/slides/slide86.xml",
+        "texts": [
+          "Driver \u2014 All Riders",
+          "Driver Interactions",
+          "86"
+        ],
+        "images": []
+      },
+      {
+        "slide": 87,
+        "part": "ppt/slides/slide87.xml",
+        "texts": [
+          "Driver \u2014 Cancel Ride",
+          "Driver Interactions",
+          "87"
+        ],
+        "images": []
+      },
+      {
+        "slide": 88,
+        "part": "ppt/slides/slide88.xml",
+        "texts": [
+          "Driver \u2014 Ride Cancelled",
+          "Driver Interactions",
+          "88"
+        ],
+        "images": []
+      },
+      {
+        "slide": 89,
+        "part": "ppt/slides/slide89.xml",
+        "texts": [
+          "Driver \u2014 Rider Cancelled",
+          "Driver Interactions",
+          "89"
+        ],
+        "images": []
+      },
+      {
+        "slide": 90,
+        "part": "ppt/slides/slide90.xml",
+        "texts": [
+          "Driver \u2014 My Rides",
+          "Driver Interactions",
+          "90"
+        ],
+        "images": []
+      },
+      {
+        "slide": 91,
+        "part": "ppt/slides/slide91.xml",
+        "texts": [
+          "Driver \u2014 Navigation Drawer",
+          "Driver Interactions",
+          "91"
+        ],
+        "images": []
+      },
+      {
+        "slide": 92,
+        "part": "ppt/slides/slide92.xml",
+        "texts": [
+          "Driver \u2014 Switch Mode Blocked",
+          "Driver Interactions",
+          "92"
+        ],
+        "images": []
+      },
+      {
+        "slide": 93,
+        "part": "ppt/slides/slide93.xml",
+        "texts": [
+          "Driver Verification \u2014 Identity",
+          "Driver Interactions",
+          "93"
+        ],
+        "images": []
+      },
+      {
+        "slide": 94,
+        "part": "ppt/slides/slide94.xml",
+        "texts": [
+          "Driver Verification \u2014 Documents",
+          "Driver Interactions",
+          "94"
+        ],
+        "images": []
+      },
+      {
+        "slide": 95,
+        "part": "ppt/slides/slide95.xml",
+        "texts": [
+          "Driver Verification \u2014 Vehicle",
+          "Driver Interactions",
+          "95"
+        ],
+        "images": []
+      },
+      {
+        "slide": 96,
+        "part": "ppt/slides/slide96.xml",
+        "texts": [
+          "Groups \u2014 Regular Groups",
+          "Carpool Groups",
+          "96"
+        ],
+        "images": []
+      },
+      {
+        "slide": 97,
+        "part": "ppt/slides/slide97.xml",
+        "texts": [
+          "Groups \u2014 Create Group",
+          "Carpool Groups",
+          "97"
+        ],
+        "images": []
+      },
+      {
+        "slide": 98,
+        "part": "ppt/slides/slide98.xml",
+        "texts": [
+          "Groups \u2014 Details & Members",
+          "Carpool Groups",
+          "98"
+        ],
+        "images": []
+      },
+      {
+        "slide": 99,
+        "part": "ppt/slides/slide99.xml",
+        "texts": [
+          "Groups \u2014 Invite Members",
+          "Carpool Groups",
+          "99"
+        ],
+        "images": []
+      },
+      {
+        "slide": 100,
+        "part": "ppt/slides/slide100.xml",
+        "texts": [
+          "Groups \u2014 Contacts Permission",
+          "Carpool Groups",
+          "100"
+        ],
+        "images": []
+      },
+      {
+        "slide": 101,
+        "part": "ppt/slides/slide101.xml",
+        "texts": [
+          "Groups \u2014 Select Contacts",
+          "Carpool Groups",
+          "101"
+        ],
+        "images": []
+      },
+      {
+        "slide": 102,
+        "part": "ppt/slides/slide102.xml",
+        "texts": [
+          "Groups \u2014 Contact Selected",
+          "Carpool Groups",
+          "102"
+        ],
+        "images": []
+      },
+      {
+        "slide": 103,
+        "part": "ppt/slides/slide103.xml",
+        "texts": [
+          "Groups \u2014 Contact Invitation Sent",
+          "Carpool Groups",
+          "103"
+        ],
+        "images": []
+      },
+      {
+        "slide": 104,
+        "part": "ppt/slides/slide104.xml",
+        "texts": [
+          "Groups \u2014 Invite Completed Riders",
+          "Carpool Groups",
+          "104"
+        ],
+        "images": []
+      },
+      {
+        "slide": 105,
+        "part": "ppt/slides/slide105.xml",
+        "texts": [
+          "Groups \u2014 Select One Rider",
+          "Carpool Groups",
+          "105"
+        ],
+        "images": []
+      },
+      {
+        "slide": 106,
+        "part": "ppt/slides/slide106.xml",
+        "texts": [
+          "Groups \u2014 Select Multiple Riders",
+          "Carpool Groups",
+          "106"
+        ],
+        "images": []
+      },
+      {
+        "slide": 107,
+        "part": "ppt/slides/slide107.xml",
+        "texts": [
+          "Groups \u2014 Select All Riders",
+          "Carpool Groups",
+          "107"
+        ],
+        "images": []
+      },
+      {
+        "slide": 108,
+        "part": "ppt/slides/slide108.xml",
+        "texts": [
+          "Groups \u2014 Create a Group After a Ride",
+          "Carpool Groups",
+          "108"
+        ],
+        "images": []
+      },
+      {
+        "slide": 109,
+        "part": "ppt/slides/slide109.xml",
+        "texts": [
+          "Groups \u2014 Invitations Sent",
+          "Carpool Groups",
+          "109"
+        ],
+        "images": []
+      },
+      {
+        "slide": 110,
+        "part": "ppt/slides/slide110.xml",
+        "texts": [
+          "Groups \u2014 Invitation Received",
+          "Carpool Groups",
+          "110"
+        ],
+        "images": []
+      },
+      {
+        "slide": 111,
+        "part": "ppt/slides/slide111.xml",
+        "texts": [
+          "Groups \u2014 After Accept or Decline",
+          "Carpool Groups",
+          "111",
+          "Both prototype actions dismiss the invitation and return to Regular Groups."
+        ],
+        "images": []
+      },
+      {
+        "slide": 112,
+        "part": "ppt/slides/slide112.xml",
+        "texts": [
+          "Complete HumRah ERD",
+          "HumRah \u2014 Database Design",
+          "112"
+        ],
+        "images": []
+      },
+      {
+        "slide": 113,
+        "part": "ppt/slides/slide113.xml",
+        "texts": [
+          "ERD \u2014 Accounts & Groups",
+          "HumRah \u2014 Database Design",
+          "113"
+        ],
+        "images": []
+      },
+      {
+        "slide": 114,
+        "part": "ppt/slides/slide114.xml",
+        "texts": [
+          "ERD \u2014 Journey & Allocation",
+          "HumRah \u2014 Database Design",
+          "114"
+        ],
+        "images": []
+      },
+      {
+        "slide": 115,
+        "part": "ppt/slides/slide115.xml",
+        "texts": [
+          "ERD \u2014 Reports & Events",
+          "HumRah \u2014 Database Design",
+          "115"
+        ],
+        "images": []
+      },
+      {
+        "slide": 116,
+        "part": "ppt/slides/slide116.xml",
+        "texts": [
+          "ERD \u2014 Booking Relationships",
+          "HumRah \u2014 Database Design",
+          "116"
+        ],
+        "images": []
+      },
+      {
+        "slide": 117,
+        "part": "ppt/slides/slide117.xml",
+        "texts": [
+          "Accounts & Vehicles Relationships",
+          "HumRah \u2014 Database Relationships",
+          "117",
+          "User \u2014 EmergencyContact",
+          "One User may have zero or many EmergencyContact records, while each EmergencyContact belongs to exactly one User.",
+          "User \u2014 DriverVerification",
+          "One User may have zero or one DriverVerification record, while each DriverVerification belongs to exactly one User.",
+          "User \u2014 Vehicle",
+          "One User may own zero or many Vehicles, while each Vehicle has exactly one User owner.",
+          "Vehicle \u2014 Ride",
+          "One Vehicle may serve zero or many Rides, while each Ride references zero or one Vehicle."
+        ],
+        "images": []
+      },
+      {
+        "slide": 118,
+        "part": "ppt/slides/slide118.xml",
+        "texts": [
+          "Journey & Planning Relationships",
+          "HumRah \u2014 Database Relationships",
+          "118",
+          "User \u2014 Ride*",
+          "One User offers one or many Rides, while each Ride has exactly one User driver, as drawn.",
+          "User \u2014 PlannedTrip",
+          "One User may create zero or many PlannedTrip records, while each PlannedTrip belongs to exactly one User.",
+          "Ride \u2014 RideStop",
+          "One Ride may contain zero or many RideStops, while each RideStop belongs to exactly one Ride.",
+          "Ride \u2014 RideRequest",
+          "One Ride may receive zero or many RideRequests, while each RideRequest belongs to exactly one Ride.",
+          "* Cardinality differs from the written specification. See the discrepancy slide."
+        ],
+        "images": []
+      },
+      {
+        "slide": 119,
+        "part": "ppt/slides/slide119.xml",
+        "texts": [
+          "Requests & Bookings Relationships",
+          "HumRah \u2014 Database Relationships",
+          "119",
+          "User \u2014 RideRequest",
+          "One User may submit zero or many RideRequests, while each RideRequest has exactly one submitting User.",
+          "PlannedTrip \u2014 RideRequest",
+          "One PlannedTrip may generate zero or many RideRequests, while each RideRequest references zero or one PlannedTrip.",
+          "RideRequest \u2014 RideBooking",
+          "One RideRequest may result in zero or one RideBooking, while each RideBooking originates from exactly one RideRequest.",
+          "RideBooking \u2014 RideStop",
+          "One RideBooking may have zero or many RideStops, while each RideStop references zero or one RideBooking."
+        ],
+        "images": []
+      },
+      {
+        "slide": 120,
+        "part": "ppt/slides/slide120.xml",
+        "texts": [
+          "Seat Allocation Relationships",
+          "HumRah \u2014 Database Relationships",
+          "120",
+          "Ride \u2014 RideSeat*",
+          "One Ride offers one or many RideSeats, while each RideSeat belongs to exactly one Ride, as drawn.",
+          "RideBooking \u2014 RideSeat*",
+          "One RideBooking references zero or one RideSeat, while one RideSeat may relate to zero or many RideBookings, as drawn.",
+          "* Cardinality differs from the written specification. See the discrepancy slide."
+        ],
+        "images": []
+      },
+      {
+        "slide": 121,
+        "part": "ppt/slides/slide121.xml",
+        "texts": [
+          "Groups & Membership Relationships",
+          "HumRah \u2014 Database Relationships",
+          "121",
+          "User \u2014 RideGroup",
+          "One User may create zero or many RideGroups, while each RideGroup has exactly one User creator.",
+          "User \u2014 GroupMembers",
+          "One User may have zero or many GroupMembers records, while each GroupMembers record belongs to exactly one User.",
+          "RideGroup \u2014 GroupMembers",
+          "One RideGroup may contain zero or many GroupMembers records, while each GroupMembers record belongs to exactly one RideGroup.",
+          "GroupMembers \u2014 GroupInvitaion",
+          "One GroupMembers record may send zero or many GroupInvitaion records, while each GroupInvitaion has exactly one sender membership."
+        ],
+        "images": []
+      },
+      {
+        "slide": 122,
+        "part": "ppt/slides/slide122.xml",
+        "texts": [
+          "Sharing & Notifications Relationships",
+          "HumRah \u2014 Database Relationships",
+          "122",
+          "User \u2014 GroupInvitaion",
+          "One User may receive zero or many GroupInvitaion records, while each GroupInvitaion has exactly one recipient User.",
+          "User \u2014 Notification",
+          "One User may receive zero or many Notifications, while each Notification has exactly one recipient User.",
+          "User \u2014 RideShare",
+          "One User may create zero or many RideShares, while each RideShare has exactly one creating User.",
+          "Ride \u2014 RideShare",
+          "One Ride may have zero or many RideShares, while each RideShare belongs to exactly one Ride."
+        ],
+        "images": []
+      },
+      {
+        "slide": 123,
+        "part": "ppt/slides/slide123.xml",
+        "texts": [
+          "Journey Events Relationships",
+          "HumRah \u2014 Database Relationships",
+          "123",
+          "Ride \u2014 RideEvent",
+          "One Ride may record zero or many RideEvents, while each RideEvent belongs to exactly one Ride.",
+          "User \u2014 RideEvent",
+          "One User may perform zero or many RideEvents, while each RideEvent has zero or one User actor.",
+          "RideBooking \u2014 RideEvent",
+          "One RideBooking may have zero or many RideEvents, while each RideEvent references zero or one RideBooking."
+        ],
+        "images": []
+      },
+      {
+        "slide": 124,
+        "part": "ppt/slides/slide124.xml",
+        "texts": [
+          "Issue Reports Relationships",
+          "HumRah \u2014 Database Relationships",
+          "124",
+          "User \u2014 IssueReport (reporter)",
+          "One User may submit zero or many IssueReports, while each IssueReport has exactly one reporting User.",
+          "User \u2014 IssueReport (subject)",
+          "One User may be named in zero or many IssueReports, while each IssueReport references zero or one reported User.",
+          "RideEvent \u2014 IssueReport",
+          "One RideEvent may have zero or many IssueReports, while each IssueReport references zero or one RideEvent.",
+          "Ride \u2014 IssueReport*",
+          "One Ride has exactly one IssueReport, while each IssueReport references zero or one Ride, as drawn.",
+          "RideBooking \u2014 IssueReport*",
+          "One IssueReport may relate to zero or many RideBookings, while each RideBooking references zero or one IssueReport, as drawn.",
+          "* Cardinality differs from the written specification. See the discrepancy slide."
+        ],
+        "images": []
+      },
+      {
+        "slide": 125,
+        "part": "ppt/slides/slide125.xml",
+        "texts": [
+          "Ratings Relationships",
+          "HumRah \u2014 Database Relationships",
+          "125",
+          "RideBooking \u2014 Rating",
+          "One RideBooking may have zero or many Ratings, while each Rating belongs to exactly one RideBooking.",
+          "User \u2014 Rating (reviewer)",
+          "One User may give zero or many Ratings, while each Rating has exactly one reviewer User.",
+          "User \u2014 Rating (recipient)",
+          "One User may receive zero or many Ratings, while each Rating has exactly one recipient User."
+        ],
+        "images": []
+      },
+      {
+        "slide": 126,
+        "part": "ppt/slides/slide126.xml",
+        "texts": [
+          "ERD & Written Specification Differences",
+          "HumRah \u2014 Database Relationships",
+          "126",
+          "Inventory",
+          "18 entity boxes and 33 visible relationship diamonds. The reference lists 36 relationships.",
+          "Names",
+          "The image uses RideGroup, GroupMembers, PlannedTrip and GroupInvitaion. Their spelling is retained.",
+          "Absent links",
+          "No separate RideGroup\u2013GroupInvitaion, RideRequest\u2013RideEvent or RideBooking\u2013RideShare connector is visible.",
+          "Endpoint differences",
+          "User\u2013Ride and Ride\u2013RideSeat show one-or-many. Booking\u2013seat and some IssueReport endpoint markers differ from the reference."
+        ],
+        "images": []
+      },
+      {
+        "slide": 127,
+        "part": "ppt/slides/slide127.xml",
+        "texts": [
+          "Available Prototype Coverage",
+          "Source limitations",
+          "127",
+          "Profile Setup is referenced by prototype labels but no corresponding screen was found in the linked canvas.",
+          "Accept and Decline return to the same group-list state. Separate membership-success, expired-invitation and alternating-driver screens were not found.",
+          "Manage Group and Leave Group labels appear in Group Details without linked interaction screens. No separate driver feedback screen was found.",
+          "Signup OTP screens are intentionally excluded. All standalone Rider and Driver frames in the inspected canvas are represented."
+        ],
+        "images": []
+      }
+    ]
+  },
+  "flutter": {
+    "source": "D:/fyp_Humrah/docs/guides/Flutter.docx",
+    "images": [
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image1.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image2.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image3.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image4.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image5.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image6.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image7.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image8.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image9.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image10.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image11.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image12.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image13.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image14.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image15.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image16.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image17.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image18.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image19.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image20.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image21.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image22.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image23.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image24.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image25.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image26.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image27.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image28.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image29.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image30.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image31.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image32.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image33.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image34.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image35.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image36.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image37.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image38.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image39.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image40.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image41.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image42.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image43.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image44.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image45.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image46.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image47.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image48.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image49.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image50.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image51.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image52.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image53.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image54.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image55.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image56.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image57.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image58.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image59.png",
+      "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image60.png"
+    ]
+  }
+}

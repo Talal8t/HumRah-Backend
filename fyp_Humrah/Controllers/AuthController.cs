@@ -17,16 +17,19 @@ namespace fyp_Humrah.Controllers
         private readonly ISignupService _signupService;
         private readonly IJwtTokenService _jwtTokenService;
         private readonly ILoginService _loginService;
+        private readonly fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? _sessions;
 
 
         public AuthController(
             ISignupService signupService,
             IJwtTokenService jwtTokenService,
-            ILoginService loginService)
+            ILoginService loginService,
+            fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? sessions=null)
         {
             _signupService = signupService;
             _jwtTokenService = jwtTokenService;
             _loginService = loginService;
+            _sessions=sessions;
         }
 
 
@@ -77,6 +80,18 @@ namespace fyp_Humrah.Controllers
                 });
             }
 
+            Response.Headers.CacheControl="no-store";
+            if(_sessions?.Enabled==true)
+            {
+                try {return Ok(await _sessions.IssueAsync(userId,request.Password));}
+                catch(Exception)
+                {
+                    // Account aur contacts commit ho chukay hain: ambiguous signup failure nahi bhejna.
+                    HttpContext.RequestServices.GetService<ILogger<AuthController>>()?.LogWarning(
+                        "Account {UserId} created; session unavailable. TraceId {TraceId}",userId,HttpContext.TraceIdentifier);
+                    return StatusCode(201,new{message="Account created. Sign in to start a session.",userId,accountCreated=true,requiresLogin=true,code="session_unavailable"});
+                }
+            }
             string token = _jwtTokenService.GenerateToken(userId);
 
             return Ok(new
@@ -125,6 +140,8 @@ namespace fyp_Humrah.Controllers
                 });
             }
 
+            Response.Headers.CacheControl="no-store";
+            if(_sessions?.Enabled==true)return Ok(await _sessions.IssueAsync(userId,request.Password,request.DeviceLabel));
             string token = _jwtTokenService.GenerateToken(userId);
 
             return Ok(new

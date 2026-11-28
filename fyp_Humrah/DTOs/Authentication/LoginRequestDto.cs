@@ -5,6 +5,7 @@ namespace fyp_Humrah.DTOs.Authentication;
 
 public class LoginRequestDto
 {
+        [System.ComponentModel.DataAnnotations.MaxLength(100)] public string? DeviceLabel { get; set; }
     [Required]
     public string Identifier { get; set; } = string.Empty;
 

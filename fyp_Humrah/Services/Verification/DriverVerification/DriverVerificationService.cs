@@ -27,6 +27,7 @@ public class DriverVerificationService: IDriverVerificationService
         var vehicle = new Vehicle
         {
             UserId = userId,
+            VehicleType = request.VehicleType,
             Make = request.Make,
             Model = request.Model,
             ModelYear = checked((short)request.ModelYear),
@@ -152,10 +153,10 @@ public class DriverVerificationService: IDriverVerificationService
 
 
         if (request.PassengerCapacity is null ||
-            request.PassengerCapacity.Value <= 0)
+            request.PassengerCapacity.Value is < 1 or > 20)
         {
             throw new ArgumentException(
-                "Passenger capacity must be greater than zero.");
+                "Passenger capacity must be between 1 and 20.");
         }
 
         if (request.ModelYear is null ||
@@ -174,6 +175,9 @@ public class DriverVerificationService: IDriverVerificationService
             throw new ArgumentException("Required verification details are missing.");
 
 
+        if (string.IsNullOrWhiteSpace(request.RegistrationNumber.Replace("-", "").Replace(" ", "")))
+            throw new ArgumentException("Invalid vehicle registration number.");
+
         if (request.LicenseExpiryDate is null ||
             request.LicenseExpiryDate.Value.Date < DateTime.UtcNow.Date)
         {
@@ -183,6 +187,8 @@ public class DriverVerificationService: IDriverVerificationService
 
 
         // 2. Check user eligibility
+        if(_db.VehicleManagementEnabled && !fyp_Humrah.Services.VehicleManagement.VehicleEligibility.ValidTypeAndCapacity(request.VehicleType,request.PassengerCapacity))
+            throw new fyp_Humrah.Services.RideManagement.DriverRide.RideOperationException(400,"Explicit Car/Motorcycle type and valid passenger capacity required.");
         if (!await CanSubmitAsync(userId))
             throw new InvalidOperationException(
                 "Driver cannot submit verification.");
@@ -198,6 +204,7 @@ public class DriverVerificationService: IDriverVerificationService
                 await _db.Database.BeginTransactionAsync(
                     System.Data.IsolationLevel.Serializable,
                     cancellationToken);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
 
             // Recheck inside transaction
             var user = await _db.Users
@@ -226,6 +233,7 @@ public class DriverVerificationService: IDriverVerificationService
             vehicle.IsVerified = true;
 
             _db.Vehicles.Add(vehicle);
+            if(_db.VehicleManagementEnabled) await _db.SaveChangesAsync(cancellationToken);
 
             // 6. Add all eight document records
             foreach (var item in savedFiles)
@@ -237,6 +245,7 @@ public class DriverVerificationService: IDriverVerificationService
                 {
                     UserId = userId,
                     DocumentType = type,
+                    VehicleId = _db.VehicleManagementEnabled && type.StartsWith("VEHICLE_",StringComparison.Ordinal) ? vehicle.VehicleId : null,
                     DocumentPath = fileName,
 
                     DocumentNumber = type switch

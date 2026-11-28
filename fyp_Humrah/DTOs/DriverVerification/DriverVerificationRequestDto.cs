@@ -5,6 +5,7 @@ namespace fyp_Humrah.DTOs.DriverVerification;
 
 public class DriverVerificationRequestDto
 {
+    public string? VehicleType { get; set; }
 
     [Required]
     public string CnicNumber { get; set; } = string.Empty;

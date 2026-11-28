@@ -1,0 +1,3 @@
+# Restoration instructions for the dedicated test catalog
+
+Before approved execution, make a backup with an authorized provisioning account and verify it can be restored to the approved isolated target. Save the SQL versions and matching API build. Each mutation script uses XACT_ABORT and an explicit transaction. If a committed change requires reversal, obtain restore approval, stop only the verified Testing API, preserve a post-change backup for review and restore the pre-change backup into the approved isolated target. Check restricted login access and use the corresponding API version. No automatic drops, data cleanup or restoration of the original catalog are included.

@@ -13,7 +13,10 @@ namespace fyp_Humrah.Services.Authentication.Jwt
             _configuration = configuration;
         }
 
-        public string GenerateToken(int userId)
+        public string GenerateToken(int userId) => Generate(userId,null);
+        public string GenerateToken(int userId,Guid sessionId)=>Generate(userId,sessionId);
+        public string GenerateToken(int userId,Guid sessionId,DateTime expiresAt)=>Generate(userId,sessionId,expiresAt);
+        private string Generate(int userId,Guid? sessionId,DateTime? maximumExpiry=null)
         {
             string secretKey = _configuration["Jwt:Key"]//dev secret folder me save ki thi wahan se retrv krega
                 ?? throw new InvalidOperationException(
@@ -62,14 +65,14 @@ namespace fyp_Humrah.Services.Authentication.Jwt
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-                Subject = new ClaimsIdentity(claims),
+                Subject = new ClaimsIdentity(sessionId.HasValue ? claims.Append(new Claim("sid",sessionId.Value.ToString())) : claims),
 
                 Issuer = _configuration["Jwt:Issuer"],
                 Audience = _configuration["Jwt:Audience"],
 
                 IssuedAt = now,
                 NotBefore = now,
-                Expires = now.AddMinutes(expiryMinutes),
+                Expires = maximumExpiry.HasValue && maximumExpiry.Value<now.AddMinutes(expiryMinutes) ? maximumExpiry.Value : now.AddMinutes(expiryMinutes),
 
                 SigningCredentials = credentials
             };

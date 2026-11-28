@@ -1,0 +1,9 @@
+HumRah source backend read-only checks in progress
+FAIL - Driver login HTTP 401 or missing JWT/user ID
+PASS - Rider login HTTP 200 with JWT and user ID
+PASS - Rider Profile HTTP 200 (expected 200)
+PASS - Rider Emergency Contacts HTTP 200 (expected 200)
+PASS - Rider Preferences API HTTP 200 (expected 200)
+PASS - Rider History HTTP 200 (expected 200)
+NOT RUN - No existing Rider booking for details or ETA
+Read-only checks finished

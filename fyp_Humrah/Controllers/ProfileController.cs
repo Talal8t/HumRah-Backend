@@ -39,6 +39,31 @@ namespace fyp_Humrah.Controllers
         }
 
 
+        [HttpGet("mode")]
+        public async Task<IActionResult> GetMode()
+        {
+            if (!int.TryParse(User.FindFirst("sub")?.Value, out int userId))
+                return Unauthorized();
+
+            return Ok(new { Mode = await _profileService.GetModeAsync(userId) });
+        }
+
+        [HttpPut("mode")]
+        public async Task<IActionResult> UpdateMode([FromBody] UpdateModeDto request)
+        {
+            if (!int.TryParse(User.FindFirst("sub")?.Value, out int userId))
+                return Unauthorized();
+
+            var result = await _profileService.ChangeModeAsync(userId, request.Mode);
+            return result switch
+            {
+                ModeChangeResult.Updated => NoContent(),
+                ModeChangeResult.InvalidMode => BadRequest(new { Message = "Mode must be Rider or Driver." }),
+                ModeChangeResult.ActiveJourney => Conflict(new { Message = "Finish your active journey before changing mode." }),
+                _ => NotFound()
+            };
+        }
+
         [HttpPut("personal")]
         public async Task<IActionResult> UpdatePersonalInfo([FromBody] UpdatePersonalInfoDto request)
         {

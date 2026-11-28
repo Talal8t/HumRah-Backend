@@ -45,6 +45,14 @@ public class LoginService : ILoginService
 
             user = await _db.Users
                 .SingleOrDefaultAsync(u => u.PhoneNumber == phone);
+
+            // Purane profile updates local format mein save hue thay.
+            if (user == null)
+            {
+                string localPhone = "0" + phone[3..];
+                user = await _db.Users
+                    .SingleOrDefaultAsync(u => u.PhoneNumber == localPhone);
+            }
         }
 
         if (user == null)

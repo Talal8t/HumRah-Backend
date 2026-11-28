@@ -1,0 +1,1987 @@
+{
+  "original": [
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s1-image1.png",
+      "size": [
+        323,
+        700
+      ],
+      "name": "Picture 50",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image2.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image3.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image4.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s3-image5.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 11",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image6.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image7.png",
+      "size": [
+        786,
+        1704
+      ],
+      "name": "Picture 11",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image8.png",
+      "size": [
+        752,
+        1647
+      ],
+      "name": "Picture 13",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s4-image9.png",
+      "size": [
+        786,
+        1704
+      ],
+      "name": "Picture 5",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image10.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image11.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s5-image12.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image13.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image14.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image15.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 16",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image16.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 20",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s6-image17.png",
+      "size": [
+        757,
+        1650
+      ],
+      "name": "Picture 24",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image18.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image19.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image20.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 11",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s7-image21.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 15",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image22.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image23.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 11",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image24.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 15",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s8-image25.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 19",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image26.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 11",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image27.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 14",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image28.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 18",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image29.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 22",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s9-image30.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 26",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s10-image30.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s10-image31.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image32.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image33.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image34.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s11-image35.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 11",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image36.png",
+      "size": [
+        786,
+        1704
+      ],
+      "name": "Picture 18",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image37.png",
+      "size": [
+        780,
+        1704
+      ],
+      "name": "Picture 20",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image13.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 22",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s12-image38.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 24",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image39.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image40.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s13-image41.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image38.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image42.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image43.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s14-image44.png",
+      "size": [
+        546,
+        1090
+      ],
+      "name": "Picture 11",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image45.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image46.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image47.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s15-image48.png",
+      "size": [
+        786,
+        1704
+      ],
+      "name": "Picture 13",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image49.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image50.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s16-image51.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s17-image52.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s17-image53.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image54.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image55.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s18-image56.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s19-image57.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 19
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s19-image58.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 19
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image58.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 20
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image59.png",
+      "size": [
+        755,
+        1637
+      ],
+      "name": "Picture 15",
+      "slide": 20
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image60.png",
+      "size": [
+        760,
+        1640
+      ],
+      "name": "Picture 17",
+      "slide": 20
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s20-image61.png",
+      "size": [
+        750,
+        1635
+      ],
+      "name": "Picture 19",
+      "slide": 20
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s21-image62.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 21
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s21-image16.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 10",
+      "slide": 21
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s22-image63.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 22
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s22-image64.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 22
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s23-image65.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 23
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s23-image66.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 23
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s24-image35.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 24
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s24-image67.png",
+      "size": [
+        390,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 24
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image68.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 25
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image69.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 25
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s25-image70.png",
+      "size": [
+        507,
+        1090
+      ],
+      "name": "Picture 11",
+      "slide": 25
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image71.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 26
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image72.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 26
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s26-image73.png",
+      "size": [
+        489,
+        1089
+      ],
+      "name": "Picture 11",
+      "slide": 26
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image72.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 27
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image74.png",
+      "size": [
+        565,
+        1055
+      ],
+      "name": "Picture 13",
+      "slide": 27
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image75.png",
+      "size": [
+        786,
+        1704
+      ],
+      "name": "Picture 17",
+      "slide": 27
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s27-image76.png",
+      "size": [
+        816,
+        1782
+      ],
+      "name": "Picture 19",
+      "slide": 27
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image77.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 5",
+      "slide": 28
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image78.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 7",
+      "slide": 28
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\original-s28-image72.png",
+      "size": [
+        393,
+        852
+      ],
+      "name": "Picture 9",
+      "slide": 28
+    }
+  ],
+  "rn": [
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image1.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image2.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s1-image3.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image4.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image5.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s2-image6.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image7.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image8.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s3-image9.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image10.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image11.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s4-image12.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image13.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image14.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s5-image15.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image16.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image17.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s6-image18.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image19.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image20.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s7-image21.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image22.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image23.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s8-image24.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image25.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image26.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s9-image27.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image28.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image29.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s10-image30.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image31.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image32.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s11-image33.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image34.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image35.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s12-image36.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image37.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image38.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s13-image39.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image40.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image41.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s14-image42.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image43.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image44.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s15-image45.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image46.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image47.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s16-image48.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image49.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image50.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s17-image51.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image52.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\rn-s18-image53.png",
+      "size": [
+        467,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 18
+    }
+  ],
+  "react": [
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image54.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image55.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s1-image56.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 1
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image57.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image58.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s2-image59.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 2
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image60.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image60.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s3-image61.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 3
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image62.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image63.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s4-image64.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 4
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image65.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image66.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s5-image67.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 5
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image68.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image69.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s6-image70.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 6
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image71.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image72.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s7-image73.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 7
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image74.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image75.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s8-image76.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 8
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image77.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image78.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s9-image79.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 9
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image80.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image81.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s10-image82.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 10
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image83.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image84.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s11-image85.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 11
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image86.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image87.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s12-image88.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 12
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image89.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image90.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s13-image91.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 13
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image92.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image93.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s14-image94.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 14
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image95.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image96.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s15-image97.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 15
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image98.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image99.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s16-image100.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 16
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image101.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image102.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s17-image103.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 17
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image104.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 2",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image105.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 4",
+      "slide": 18
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\react-s18-image106.png",
+      "size": [
+        408,
+        864
+      ],
+      "name": "Picture 6",
+      "slide": 18
+    }
+  ],
+  "flutter": [
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image1.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image2.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image3.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image4.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image5.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image6.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image7.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image8.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image9.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image10.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image11.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image12.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image13.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image14.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image15.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image16.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image17.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image18.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image19.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image20.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image21.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image22.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image23.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image24.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image25.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image26.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image27.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image28.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image29.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image30.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image31.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image32.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image33.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image34.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image35.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image36.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image37.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image38.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image39.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image40.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image41.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image42.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image43.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image44.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image45.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image46.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image47.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image48.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image49.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image50.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image51.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image52.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image53.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image54.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image55.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image56.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image57.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image58.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image59.png",
+      "slide": 0
+    },
+    {
+      "path": "D:\\fyp_Humrah\\docs\\presentations\\build\\assets\\flutter-image60.png",
+      "slide": 0
+    }
+  ]
+}

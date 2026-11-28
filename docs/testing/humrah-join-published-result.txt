@@ -1,0 +1,6 @@
+HumRah source backend read-only checks in progress
+PASS - Driver login HTTP 200 with JWT and user ID
+PASS - Rider login HTTP 200 with JWT and user ID
+PASS - Request 2 persisted for ride 1, status Pending
+PASS - Same request visible in Driver inbox
+Published ride request check finished

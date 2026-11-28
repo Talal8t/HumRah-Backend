@@ -1,0 +1,5 @@
+# HumRah API change log
+
+Signup emergency contacts and POST/PUT /api/profile/emergency-contacts use the same Pakistani mobile validation. Local 03-prefixed and international +923-prefixed numbers compare equally and new values are stored in +92 form. Malformed contacts return 400. Signup rejects more than three contacts or equivalent duplicates with 400. Profile retains its current 409 conflict responses. Existing field names remain. Flutter may receive legacy numbers until the corresponding contacts are edited.
+
+Pending APIs require approved database changes. Signup and login are intended to retain userId, accessToken and tokenType when refresh and session data are added. Flutter will need secure storage, single-flight refresh, rotated token replacement, explicit logout and SignalR reconnection. Offline recovery requires a previously issued code. Planned vehicle endpoints use multipart and owner-safe private documents. Saved location and route APIs remain mode-independent. Future message retries must reuse the same clientMessageId UUID and conflict if the content or booking changes. No pending routes are available yet.

@@ -7,6 +7,10 @@ public partial class ShareRide
 {
     public int ShareRideId { get; set; }
 
+    // Legacy rows NULL booking aur false consent retain karti hain; associations guess nahi karni.
+    public int? BookingId { get; set; }
+    public bool IncludeOwnLocation { get; set; }
+
     public int? RideShareId { get; set; }
 
     public int? SharedByUserId { get; set; }
