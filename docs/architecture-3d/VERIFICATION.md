@@ -1,5 +1,39 @@
 # HumRah 3D Explorer verification
 
+## Ride walkthroughs 09–13 · 29 November 2026
+
+Five lifecycle stories add 17 transfers. All 46 automated tests and 30 headless Edge browser checks passed. The tests cover state at rejected attempts, rewind and sequential navigation through all 13 stories. The production build passed with the existing chunk warning (731.60 kB main JavaScript, 197.38 kB gzip). Verification used synthetic explorer data.
+
+## Eight ride walkthroughs · 29 November 2026
+
+All eight numbered walkthroughs were selected in order in headless Edge. Each final step could be rewound and replayed with identical state. The Next walkthrough button advanced through all eight. The final suite passed 40 unit tests and 25 browser checks. The production build passed with a 727.03 kB main JavaScript chunk (195.87 kB gzip), above the existing 500 kB warning threshold. All scenarios used local fixtures.
+
+## Batch 2 · 29 November 2026
+
+The explorer now contains **53 scenarios and 670 animated transfers**. This adds 47 scenarios and 500 transfers to Batch 1. The existing tile scenario grew from seven to twelve transfers. The 82-step **HumRah — From Raw Map Data to Road Route** joins historical preparation, startup, two place searches, caller selection and a simulated OSRM response. Totals count repeated operations in different scenarios.
+
+| Implemented paths | Evidence and boundaries |
+| --- | --- |
+| OSM, Planetiler and location-index preparation | The local command history records Planetiler 0.10.2, an auxiliary download, the offline build, and the Release index builder. The builder reads named nodes and ways, creates indexes and checks the output. Individual Planetiler processing stages are educational reconstructions. No elapsed-time evidence confirmed the reported 35 minutes. |
+| OSRM preparation and startup | Historical extract, partition, customize and routed commands, car profile, prepared MLD files and an inspected read-only container mount. The observed service was bound to loopback port 5000. Program registers typed HttpClient, IMapTileService, ILocationService and static map assets. |
+| Tiles and assets | TilesController.GetTile and MapTileService.IsValidTile/GetTile implement bounds, XYZ-to-TMS conversion, read-only SQLite, nullable tile data and conditional gzip. The measured 331,714,560-byte archive contains the tiles view. Its sampled world tile is 7,546 bytes. The original zoom-3 teaching example uses synthetic bytes. Style, glyph and sprite requests use static middleware. |
+| Name and reverse lookup | LocationsController and LocationService validate, tokenize, prefix-match, rank or compute the nearest named point within 5 km. The original location index has 221,532 records. Interactive rows are a nine-place synthetic corpus with measured SQLite FTS5 scores. |
+| Route and comparisons | RoutingController.GetRoutes, OsrmRoutingService.GetRoutesAsync and OsrmStepReader.Read validate and map ordered coordinates, legs, steps and waypoints. With stopovers the backend disables alternatives. Failure playback returns an error without road geometry. The small directed graph illustrates distance versus time independently of OSRM's MLD algorithm. |
+
+The infrastructure tree contains 37 selected files. Sizes, limited byte prefixes, schema definitions, style sources and command evidence are bundled in src/mapping/evidence.json. The displayed locations, OSM objects and route geometry are educational fixtures. The selected route is chosen by the API Request Simulator after the response. No backend tests, database writes, asset regeneration or container changes were required.
+
+**Changed files.** The mapping views, fixtures, packet flows and diagrams are in src/mapping/. The integration uses src/main.js, src/scenarios.js, src/packet-scene.js and src/inspectors.js. Verification changes are in tests/mapping.test.js and tests/browser.cjs. README.md contains the demonstration instructions.
+
+| Command | Result | Final evidence |
+| --- | --- | --- |
+| npm test | PASS | 32 passed, 0 failed, 0 skipped. Includes all 18 prior tests. In-memory SQLite exposed incorrect prefix keys for اسلام آباد and café. Corrected the fixture and normalization and reran the full suite. |
+| npm run build | PASS | Vite 8.3.8, 31 modules. Main JS 718.63 kB, 192.62 kB gzip. The catalog, schema and mapping workbench load separately. The main chunk still exceeds the 500 kB warning threshold. |
+| npm run test:browser | PASS | 17 headless Edge checks, including all 10 Batch 1 checks. Fixed an ambiguous test locator and reran against the final production build. Desktop 1440 × 900 and mobile 390 × 844, zero console errors, unhandled errors or external requests. |
+| Offline browser | PASS | Connected playback with browser networking disabled after load. Cold page reload and lookup from a running loopback web server with all other origins blocked. |
+| Live API route, dataset rebuild, physical phone | NOT RUN | Explorer acceptance used local simulation and desktop browser viewport emulation. |
+
+Browser captures are in [desktop](test-results/mapping-desktop.png) and [mobile](test-results/mapping-mobile.png).
+
 ## Batch 1 · 29 November 2026
 
 The local production build demonstrates six source-linked scenarios. The fixture clock and records are synthetic. Each packet follows the same Three.js curve as its visible connection. A click on the mesh or its projected label freezes the rendered position. Playback applies a step’s effects on arrival. Seeking restores the fixture and replays the exact prefix, including lock ownership, tracked changes, uncommitted SQL writes and committed rows.

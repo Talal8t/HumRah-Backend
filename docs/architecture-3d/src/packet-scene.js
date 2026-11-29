@@ -25,7 +25,7 @@ export const componentColors = {
   SeatAllocationService:'#e79c65', RemainingRideStops:'#e79c65', RideNotificationService:'#e79c65',
   NotificationService:'#e79c65', RealtimeService:'#d684a9', 'SQLite MBTiles':'#4abac3',
 };
-for (const name of ['ASP.NET endpoint routing','JWT middleware','Static file middleware','wwwroot/maps','Local map viewer','GlobalExceptionHandler','LocationsController','LocationService','SQLite locations.db','RoutingController','OsrmRoutingService','HttpClient','humrah-osrm','DistanceCalculator','OsrmStepReader','OSM PBF','Planetiler','Auxiliary sources','Vector features','Local map files','OSRM extract','Driving graph','OSRM partition','OSRM customize','LocationIndexBuilder','Program.cs','Service registration','OSM node','OSM way']) {
+for (const name of ['ASP.NET endpoint routing','JWT middleware','Static file middleware','wwwroot/maps','Local map viewer','GlobalExceptionHandler','LocationsController','LocationService','SQLite locations.db','RoutingController','OsrmRoutingService','HttpClient','humrah-osrm','DistanceCalculator','OsrmStepReader','OSM PBF','Planetiler','Auxiliary sources','Vector features','Local map files','OSRM extract','Driving graph','OSRM partition','OSRM customize','LocationIndexBuilder','Program.cs','Service registration','OSM node','OSM way','CostAllocationService','RideRequestService','RideLifecycleService','RideMessagingService']) {
   componentColors[name]=/SQLite|files|PBF|graph|OSRM|Planetiler|wwwroot/.test(name)?'#5cb6a3':/Controller|middleware|routing/.test(name)?'#78a9da':'#cc9e72';
 }
 const up = new THREE.Vector3(0,1,0);

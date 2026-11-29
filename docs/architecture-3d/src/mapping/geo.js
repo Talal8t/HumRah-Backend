@@ -38,7 +38,7 @@ export function tileBounds(z,x,y) {
   return {west:360*x/n-180,east:360*(x+1)/n-180,north:lat(y),south:lat(y+1)};
 }
 const tokensOf = s => s.match(/[\p{L}\p{M}\p{N}]+/gu)??[];
-const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+const fold = s => s.toLowerCase().replace(/\p{Script=Latin}/gu,c=>c.normalize('NFD').replace(/\p{M}/gu,''));
 const dto = r => ({id:r.id,name:r.name,category:r.category,latitude:r.latitude,longitude:r.longitude,distanceMeters:null});
 export function searchPlaces(raw,unavailable=false) {
   if(typeof raw!=='string'||raw.trim().length<2||raw.length>100)

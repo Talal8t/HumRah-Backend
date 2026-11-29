@@ -169,6 +169,53 @@ async function run() {
     for(const id of ['login','booking','refresh','tile','rollback','final-seat'])assert.ok(options.includes(id));
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     pass('Production reload with external requests blocked, zero browser errors');
+    await page.setViewportSize({width:1440,height:900});
+    const tab=async id=>{await page.selectOption('#mode','3');await click('[data-map-tab="'+id+'"]');await page.locator('[data-workbench="'+id+'"]').waitFor();};
+    const state=()=>page.locator('#transaction pre').evaluate(e=>JSON.parse(e.textContent));
+    await tab('resources');assert.equal(await visibleRows('.store-grid > div'),4);assert.match(await text('#resource-details'),/331,714,560/);
+    await page.getByText('Historical preparation commands',{exact:true}).click();assert.match(await text('#map-lab'),/--network none/);
+    pass('Infrastructure tree, measured MBTiles file and historical commands');
+    await tab('osm');await click('[data-osm="relation"]');assert.match(await text('#map-lab'),/no_left_turn/);
+    await click('#map-lab [data-map-run="osm-shape"]');await go('node-11');await click('#play');await frame(600);
+    assert.ok(await page.locator('#map-inset svg').isVisible());await click('#inspect-current');const heldMap=await pos();await frame(800);assert.deepEqual(await pos(),heldMap);
+    pass('OSM restriction, animated road construction and packet pause');
+    await tab('tiles');for(const [z,n] of [[0,1],[1,4],[2,16]]){await click('[data-zoom="'+z+'"]');assert.equal(await visibleRows('#map-lab .tile-cell'),n);}
+    await page.selectOption('#map-sample','0');assert.match(await text('#map-lab .hex'),/7,546 bytes/);await click('#map-lab [data-map-run="custom"]');await go('ok');
+    assert.match(await text('#packet-inspector .binary-preview'),/7546 bytes/);
+    await choose('tile-plain');await go('ok');assert.match(await text('#packet-inspector .binary-preview'),/22 bytes/);
+    await choose('map-glyph');await go('serve');assert.match(await text('#packet-inspector'),/application\/x-protobuf/);
+    pass('Zoom grids, sampled tile, binary payload and static glyph');
+    await tab('graph');assert.match(await text('#map-lab .map-domain > .map-table'),/16 min/);await page.selectOption('#road-a','F');assert.match(await text('#map-lab .map-domain > .map-table'),/F → B → E/);
+    await tab('routes');assert.equal(await visibleRows('#map-lab svg polyline'),2);await click('[data-option="1"]');
+    assert.equal(await page.locator('[data-option="1"]').getAttribute('aria-pressed'),'true');
+    await page.selectOption('#route-case','route-max');assert.match(await text('#route-result'),/6 leg/);
+    for(const [id,status] of [['route-too-many',400],['route-no-path',422],['route-malformed',502],['route-unavailable',503],['route-timeout',504]]){
+      await page.selectOption('#route-case',id);assert.ok((await text('#route-result')).includes(String(status)));assert.equal(await visibleRows('#map-lab svg polyline'),0);}
+    pass('Directed roads, selectable alternatives, stopovers and routing failures');
+    await tab('places');await click('[data-query="Saddar---Rawal"]');assert.match(await text('#place-result'),/HTTP 200/);
+    await click('[data-query="UnknownFixturePlace"]');assert.match(await text('#place-result'),/0 result/);await click('[data-query="x"]');assert.match(await text('#place-result'),/400/);
+    await click('[data-place="reverse"]');assert.match(await text('#place-result'),/200/);await page.fill('#place-lat','91');await click('form[data-form="places"] button');assert.match(await text('#place-result'),/400/);
+    pass('Name lookup, no results, reverse candidates and invalid latitude');
+    await choose('map-end-to-end');await go('select-route');const endState=await state();assert.equal(endState.selectedRoute,0);assert.equal(endState.tileResponse.bytes,7546);
+    await click('#prev');assert.equal((await state()).selectedRoute,undefined);await click('#next');assert.deepEqual(await state(),endState);
+    pass('Connected route playback restores selection and persistent mapping state');
+    await tab('routes');await page.selectOption('#route-case','route-alternatives');await page.screenshot({path:data('mapping-desktop.png')});
+    await page.setViewportSize({width:390,height:844});await click('[data-option="1"]');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.locator('#map-lab h2').scrollIntoViewIfNeeded();await page.screenshot({path:data('mapping-mobile.png')});
+    await ctx.setOffline(true);try{await choose('map-end-to-end');await go('select-route');assert.equal((await state()).selectedRoute,0);}finally{await ctx.setOffline(false);}
+    await page.reload({waitUntil:'networkidle'});await tab('tiles');await page.selectOption('#map-sample','0');assert.match(await text('#map-lab .hex'),/7,546/);
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);pass('Desktop and mobile mapping, disconnected playback and local-only reload');
+    const walkthroughs=await page.locator('#scenario optgroup[label="Ride walkthroughs"] option').evaluateAll(items=>items.map(o=>o.value));
+    assert.equal(walkthroughs.length,13);await choose(walkthroughs[0]);
+    for(const [i,id] of walkthroughs.entries()){
+      assert.equal(await page.inputValue('#scenario'),id);
+      const last=page.locator('#timeline [data-event]').last();await last.click({force:true});
+      const saved=await state();assert.ok(Object.keys(saved).length);
+      await click('#prev');await click('#next');assert.deepEqual(await state(),saved);
+      if(i+1<walkthroughs.length)await click('#next-story');else assert.equal(await visibleRows('#next-story'),0);
+      pass('Walkthrough '+(i+1)+' · '+id+' renders and rewinds');
+    }
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     console.log(`${passed} browser checks passed`);
   } finally {
     if(browser)await browser.close();

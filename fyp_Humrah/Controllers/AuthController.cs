@@ -140,8 +140,8 @@ namespace fyp_Humrah.Controllers
                 });
             }
 
-            Response.Headers.CacheControl="no-store";
-            if(_sessions?.Enabled==true)return Ok(await _sessions.IssueAsync(userId,request.Password,request.DeviceLabel));
+            Response.Headers.CacheControl = "no-store";
+            if (_sessions?.Enabled == true) return Ok(await _sessions.IssueAsync(userId, request.Password, request.DeviceLabel));
             string token = _jwtTokenService.GenerateToken(userId);
 
             return Ok(new
@@ -151,11 +151,6 @@ namespace fyp_Humrah.Controllers
                 AccessToken = token,
                 TokenType = "Bearer"
             });
-        }
-
-
-
-
-
+        }    
     }
 }

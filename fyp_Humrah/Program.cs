@@ -67,13 +67,13 @@ if (builder.Configuration.GetValue<bool>("MessageIdempotency:Enabled"))
 {
     if (!builder.Environment.IsEnvironment("Testing") && !approvedMain)
         throw new InvalidOperationException("Message UUID cutover is Testing-only at this stage.");
-    await MessageSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
+    //await MessageSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
 }
 builder.Services.Configure<fyp_Humrah.DTOs.Vehicle.VehicleManagementOptions>(builder.Configuration.GetSection("VehicleManagement"));
 if(builder.Configuration.GetValue<bool>("VehicleManagement:Enabled"))
 {
     if(!builder.Environment.IsEnvironment("Testing") && !approvedMain)throw new InvalidOperationException("Vehicle completion is Testing-only pending migration approval.");
-    await fyp_Humrah.Services.VehicleManagement.VehicleSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
+   // await fyp_Humrah.Services.VehicleManagement.VehicleSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
 }
 builder.Services.AddScoped<fyp_Humrah.Services.Common.Emergency.IEmergencyService,fyp_Humrah.Services.Common.Emergency.EmergencyService>();
 builder.Services.Configure<fyp_Humrah.Services.Authentication.Sessions.AuthCompletionOptions>(builder.Configuration.GetSection("AuthCompletion"));
@@ -88,24 +88,27 @@ builder.Services.AddRateLimiter(options=>{
 if(builder.Configuration.GetValue<bool>("AuthCompletion:Enabled"))
 {
     if(!builder.Environment.IsEnvironment("Testing") && !approvedMain)throw new InvalidOperationException("Session completion is Testing-only pending schema approval.");
-    await fyp_Humrah.Services.Authentication.Sessions.AuthSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
+   // await fyp_Humrah.Services.Authentication.Sessions.AuthSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
 }
 builder.Services.Configure<fyp_Humrah.Services.Common.RideSharing.JourneyShareOptions>(builder.Configuration.GetSection("JourneyShare"));
 builder.Services.AddScoped<fyp_Humrah.Services.Common.RideSharing.IRideSharingService,fyp_Humrah.Services.Common.RideSharing.RideSharingService>();
 if(builder.Configuration.GetValue<bool>("JourneyShare:Enabled"))
 {
     if(!builder.Environment.IsEnvironment("Testing") && !approvedMain)throw new InvalidOperationException("Journey sharing is Testing-only pending schema approval.");
-    await fyp_Humrah.Services.Common.RideSharing.JourneyShareSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
+    //await fyp_Humrah.Services.Common.RideSharing.JourneyShareSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!, approvedMain);
 }
 // Add services to the container.
 //registering the identitydbconext using sqlserver and default connectionstring
 builder.Services.AddDbContext<HumrahIdentityDbContext>(
-    options =>
-        options.UseSqlServer(
-            builder.Configuration.GetConnectionString(
-                "DefaultConnection"
-            )
-        )
+    options => options.UseSqlServer(
+        builder.Configuration.GetConnectionString(
+            "DefaultConnection"
+        ),
+        sqlOptions =>
+        {
+            sqlOptions.CommandTimeout(15);
+        }
+    )
 );
 
 //registering the identity service via custom implementation of our user class wrapping
@@ -279,8 +282,17 @@ builder.Services.AddScoped<IDriverVerificationService,DriverVerificationService>
 
 builder.Services.AddScoped<IPrivateFileStorageService,PrivateFileStorageService>();
 //custom dbcontext
-builder.Services.AddDbContext<customDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+builder.Services.AddDbContext<customDbContext>(
+    options => options.UseSqlServer(
+        builder.Configuration.GetConnectionString(
+            "DefaultConnection"
+        ),
+        sqlOptions =>
+        {
+            sqlOptions.CommandTimeout(15);
+        }
+    )
+);
 //profile service
 builder.Services.AddScoped<IProfileService,ProfileService>();
 

@@ -10,7 +10,8 @@ import { mappingStateAt } from './mapping/flow.js';
 import { osmDiagram, routeDiagram } from './mapping/diagrams.js';
 import './style.css';
 import './mapping/workbench.css';
-const scenarios=[...baseline,...mapScenarios];
+import { rideStories } from './ride-stories.js';
+const scenarios=[...baseline,...mapScenarios,...rideStories];
 
 const modes=['Complete Backend Architecture','Backend Execution Flow','Database Explorer','Offline Maps and OSRM','Algorithms and Business Logic','Complete Scenario Simulator','Security and Concurrency'];
 const $ = s => document.querySelector(s);
@@ -23,7 +24,7 @@ $('#app').innerHTML = `<header><div><small>HUMRAH · SOURCE-INFORMED EXPLORER</s
 <div class="legend">Request · Security · Services · Database · Local infrastructure · Realtime</div>
 <p class="notice">Synthetic records. Playback runs locally. Source references identify backend code.</p></section>
 <aside class="right"><div class="inspector-heading"><h2>Inspector</h2><button id="jump-transaction" hidden>Transaction</button></div><div id="details"></div><div id="transaction" hidden></div></aside></main>
-<footer><div class="controls"><label>Scenario <select id="scenario">${scenarios.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></label>
+<footer><div class="controls"><label>Scenario <select id="scenario">${[['Ride walkthroughs',rideStories],['Backend execution',baseline],['Offline mapping',mapScenarios]].map(([name,items])=>`<optgroup label="${name}">${items.map(s=>`<option value="${s.id}" ${s===baseline[0]?'selected':''}>${esc(s.name)}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <button id="prev">Previous</button><button id="play">Play</button><button id="next">Next</button><button id="stop">Stop</button><button id="reset">Restart</button>
 <label>Speed <select id="speed">${[.25,.5,1,1.5,2,3].map(x=>`<option value="${x}" ${x===1?'selected':''}>${x}x</option>`).join('')}</select></label>
 <span id="counter"></span></div><div id="timeline" aria-label="Execution steps"></div></footer>`;
@@ -178,9 +179,16 @@ function renderBoundary() {
   if(current.mapping){
     currentFields={};const arrived=clock.settledThrough===clock.index;
     const state=mappingStateAt(scenario,clock.settledThrough);
-    $('#jump-transaction').hidden=false;$('#jump-transaction').textContent='Mapping state';
+    $('#jump-transaction').hidden=false;const heading=scenario.category==='Ride walkthroughs'?'Scenario state':'Mapping state';$('#jump-transaction').textContent=heading;
     const panel=$('#transaction');panel.hidden=false;
-    panel.innerHTML='<h3>Mapping state</h3><p id="arrival-state">'+(arrived?'Packet arrived':'Packet in transit')+'</p><div id="affected-fields">'+esc(current.externalRead?'SQLite · '+current.externalRead.store+' · '+current.externalRead.table:'Local simulation · '+(current.phase??scenario.category))+'</div><details open><summary>State after completed transfers</summary><pre>'+esc(JSON.stringify(state,null,2))+'</pre></details>';return;
+    panel.innerHTML='<h3>'+heading+'</h3><p id="arrival-state">'+(arrived?'Packet arrived':'Packet in transit')+'</p><div id="affected-fields">'+esc(current.externalRead?'SQLite · '+current.externalRead.store+' · '+current.externalRead.table:'Local simulation · '+(current.phase??scenario.category))+'</div><details open><summary>State after completed transfers</summary><pre>'+esc(JSON.stringify(state,null,2))+'</pre></details>';
+    const storyIndex=rideStories.indexOf(scenario);
+    if(arrived && clock.index===scenario.steps.length-1 && storyIndex>=0 && storyIndex<rideStories.length-1){
+      const nextStory=rideStories[storyIndex+1],button=document.createElement('button');
+      button.id='next-story';button.textContent='Next walkthrough · '+nextStory.name;
+      button.onclick=()=>chooseScenario(nextStory);panel.append(button);
+    }
+    return;
   }
   $('#jump-transaction').textContent='Transaction';
   const before=transactionAt(scenario,clock.index-1);
