@@ -1,0 +1,635 @@
+{
+  "root": "D:/HumRah.Infrastructure",
+  "observed": "2026-11-29",
+  "folders": [
+    "config",
+    "data",
+    "data/locations",
+    "data/osm",
+    "data/osrm",
+    "data/temp",
+    "data/tiles",
+    "data/tiles/sources",
+    "data/tiles/tmp",
+    "data/tiles/tmp/feature.db",
+    "docs",
+    "scripts",
+    "tools",
+    "tools/LocationIndexBuilder"
+  ],
+  "files": [
+    {
+      "path": "data/locations/locations.db",
+      "bytes": 45338624
+    },
+    {
+      "path": "data/osm/pakistan-261124.osm.pbf",
+      "bytes": 158238018
+    },
+    {
+      "path": "data/osm/pakistan-261124.osm.pbf.md5",
+      "bytes": 58
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osm.pbf",
+      "bytes": 158238018
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.cells",
+      "bytes": 4851712
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.cell_metrics",
+      "bytes": 620184576
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.cnbg",
+      "bytes": 42440192
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.cnbg_to_ebg",
+      "bytes": 42440704
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.datasource_names",
+      "bytes": 69632
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.ebg",
+      "bytes": 250534400
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.ebg_nodes",
+      "bytes": 61867008
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.edges",
+      "bytes": 73082368
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.enw",
+      "bytes": 61718528
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.fileIndex",
+      "bytes": 265344860
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.geometry",
+      "bytes": 461716992
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.icd",
+      "bytes": 50708992
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.maneuver_overrides",
+      "bytes": 5120
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.mldgr",
+      "bytes": 257102336
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.names",
+      "bytes": 387584
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.nbg_nodes",
+      "bytes": 164502528
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.partition",
+      "bytes": 41156608
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.properties",
+      "bytes": 6144
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.ramIndex",
+      "bytes": 1062912
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.restrictions",
+      "bytes": 4096
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.timestamp",
+      "bytes": 3584
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.tld",
+      "bytes": 4096
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.tls",
+      "bytes": 6144
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.turn_duration_penalties",
+      "bytes": 20880896
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.turn_penalties_index",
+      "bytes": 125266944
+    },
+    {
+      "path": "data/osrm/pakistan-261124.osrm.turn_weight_penalties",
+      "bytes": 20880896
+    },
+    {
+      "path": "data/tiles/pakistan.mbtiles",
+      "bytes": 331714560
+    },
+    {
+      "path": "data/tiles/sources/lake_centerline.shp.zip",
+      "bytes": 80906805
+    },
+    {
+      "path": "data/tiles/sources/natural_earth_vector.sqlite.zip",
+      "bytes": 434210731
+    },
+    {
+      "path": "data/tiles/sources/water-polygons-split-3857.zip",
+      "bytes": 934200534
+    },
+    {
+      "path": "data/tiles/tile_weights.tsv.gz",
+      "bytes": 5928424
+    },
+    {
+      "path": "tools/LocationIndexBuilder/LocationIndexBuilder.csproj",
+      "bytes": 423
+    },
+    {
+      "path": "tools/LocationIndexBuilder/Program.cs",
+      "bytes": 9585
+    }
+  ],
+  "commands": {
+    "planetilerDownload": "docker run --rm -t --name humrah-planetiler-download -w / -e \"JAVA_TOOL_OPTIONS=-Xmx1g\" --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\tiles,target=/data\" --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osm,target=/input,readonly\" $planetilerImage --osm-path=/input/pakistan-261124.osm.pbf --output=/data/pakistan.mbtiles --download --only-download",
+    "planetilerBuild": "docker run --rm -t --name humrah-planetiler-build --network none -w / -e \"JAVA_TOOL_OPTIONS=-Xmx4g\" --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osm,target=/input,readonly\" --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\tiles,target=/data\" $planetilerImage --osm-path=/input/pakistan-261124.osm.pbf --output=/data/pakistan.mbtiles --download-dir=/data/sources --tmpdir=/data/tmp --threads=4 --storage=mmap --minzoom=0 --maxzoom=14 --fetch-wikidata=false",
+    "osrmExtract": "docker run --rm -t --name humrah-osrm-extract --network none --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osrm,target=/data\" $osrmImage osrm-extract --threads 4 -p /opt/car.lua /data/pakistan-261124.osm.pbf",
+    "osrmPartition": "docker run --rm -t --name humrah-osrm-partition --network none --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osrm,target=/data\" $osrmImage osrm-partition --threads 4 /data/pakistan-261124",
+    "osrmCustomize": "docker run --rm -t --name humrah-osrm-customize --network none --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osrm,target=/data\" $osrmImage osrm-customize --threads 4 /data/pakistan-261124",
+    "osrmRouted": "docker run -d --name humrah-osrm --restart unless-stopped -p 127.0.0.1:5000:5000 --mount \"type=bind,source=D:\\HumRah.Infrastructure\\data\\osrm,target=/data,readonly\" $osrmImage osrm-routed --algorithm mld --threads 4 /data/pakistan-261124"
+  },
+  "planetilerImage": "ghcr.io/onthegomap/planetiler:0.10.2",
+  "sourceNote": "Scoped PowerShell history confirms commands. Worker stages are educational reconstructions. Command history does not establish elapsed time.",
+  "osrmContainer": {
+    "name": "humrah-osrm",
+    "image": "ghcr.io/project-osrm/osrm-backend@sha256:e1929ae2818226284d7ef007329098a30851c11528ab3712bc9c8d68da78278b",
+    "command": [
+      "osrm-routed",
+      "--algorithm",
+      "mld",
+      "--threads",
+      "4",
+      "/data/pakistan-261124"
+    ],
+    "bind": "127.0.0.1:5000",
+    "mount": "D:/HumRah.Infrastructure/data/osrm → /data (read-only)",
+    "observedStatus": "running"
+  },
+  "builder": {
+    "file": "tools/LocationIndexBuilder/Program.cs",
+    "command": "dotnet run -c Release --no-restore",
+    "stages": {
+      "guard": 17,
+      "nodePass": 148,
+      "wayMidpoint": 208,
+      "resolutionPass": 231,
+      "index": 288,
+      "integrity": 318,
+      "rename": 334
+    }
+  },
+  "mbtiles": {
+    "schema": [
+      {
+        "name": "metadata",
+        "type": "table",
+        "sql": "CREATE TABLE metadata (name text, value text)"
+      },
+      {
+        "name": "name",
+        "type": "index",
+        "sql": "CREATE UNIQUE INDEX name on metadata (name)"
+      },
+      {
+        "name": "tiles",
+        "type": "view",
+        "sql": "CREATE VIEW tiles AS\nselect\n  tiles_shallow.zoom_level as zoom_level,\n  tiles_shallow.tile_column as tile_column,\n  tiles_shallow.tile_row as tile_row,\n  tiles_data.tile_data as tile_data\nfrom tiles_shallow\njoin tiles_data on tiles_shallow.tile_data_id = tiles_data.tile_data_id"
+      },
+      {
+        "name": "tiles_data",
+        "type": "table",
+        "sql": "CREATE TABLE tiles_data (\n  tile_data_id integer primary key,\n  tile_data blob\n)"
+      },
+      {
+        "name": "tiles_shallow",
+        "type": "table",
+        "sql": "CREATE TABLE tiles_shallow (\n  zoom_level integer,\n  tile_column integer,\n  tile_row integer,\n  tile_data_id integer\n\n  , primary key(zoom_level,tile_column,tile_row)\n\n) without rowid\n"
+      }
+    ],
+    "metadata": {
+      "name": "OpenMapTiles",
+      "version": "3.16.0",
+      "minzoom": "0",
+      "maxzoom": "14",
+      "bounds": "60.82168,23.3763,77.22427,37.10667",
+      "format": "pbf",
+      "compression": "gzip",
+      "planetiler:version": "0.10.2"
+    },
+    "layers": [
+      "aerodrome_label",
+      "aeroway",
+      "boundary",
+      "building",
+      "housenumber",
+      "landcover",
+      "landuse",
+      "mountain_peak",
+      "park",
+      "place",
+      "poi",
+      "transportation",
+      "transportation_name",
+      "water",
+      "water_name",
+      "waterway"
+    ],
+    "counts": [
+      {
+        "z": 0,
+        "n": 1
+      },
+      {
+        "z": 1,
+        "n": 1
+      },
+      {
+        "z": 2,
+        "n": 1
+      },
+      {
+        "z": 3,
+        "n": 1
+      },
+      {
+        "z": 4,
+        "n": 2
+      },
+      {
+        "z": 5,
+        "n": 4
+      },
+      {
+        "z": 6,
+        "n": 15
+      },
+      {
+        "z": 7,
+        "n": 41
+      },
+      {
+        "z": 8,
+        "n": 106
+      },
+      {
+        "z": 9,
+        "n": 351
+      },
+      {
+        "z": 10,
+        "n": 1194
+      },
+      {
+        "z": 11,
+        "n": 4359
+      },
+      {
+        "z": 12,
+        "n": 16155
+      },
+      {
+        "z": 13,
+        "n": 58689
+      },
+      {
+        "z": 14,
+        "n": 208991
+      }
+    ],
+    "allRowsThroughZoom": 3,
+    "samples": [
+      {
+        "z": 0,
+        "x": 0,
+        "tmsY": 0,
+        "bytes": 7546,
+        "prefix": "1F8B08000000000000FF8D7A"
+      },
+      {
+        "z": 1,
+        "x": 1,
+        "tmsY": 1,
+        "bytes": 5337,
+        "prefix": "1F8B08000000000000FF5558"
+      },
+      {
+        "z": 2,
+        "x": 2,
+        "tmsY": 2,
+        "bytes": 10433,
+        "prefix": "1F8B08000000000000FF757B"
+      },
+      {
+        "z": 3,
+        "x": 5,
+        "tmsY": 4,
+        "bytes": 11317,
+        "prefix": "1F8B08000000000000FF757B"
+      },
+      {
+        "z": 4,
+        "x": 11,
+        "tmsY": 9,
+        "bytes": 16025,
+        "prefix": "1F8B08000000000000FF75BC"
+      },
+      {
+        "z": 5,
+        "x": 22,
+        "tmsY": 19,
+        "bytes": 31931,
+        "prefix": "1F8B08000000000000FF7CBC"
+      },
+      {
+        "z": 6,
+        "x": 44,
+        "tmsY": 38,
+        "bytes": 28882,
+        "prefix": "1F8B08000000000000FF947C"
+      },
+      {
+        "z": 7,
+        "x": 89,
+        "tmsY": 76,
+        "bytes": 79242,
+        "prefix": "1F8B08000000000000FF1CBC"
+      },
+      {
+        "z": 8,
+        "x": 179,
+        "tmsY": 153,
+        "bytes": 67444,
+        "prefix": "1F8B08000000000000FF64BB"
+      },
+      {
+        "z": 9,
+        "x": 359,
+        "tmsY": 306,
+        "bytes": 56099,
+        "prefix": "1F8B08000000000000FF8CBC"
+      },
+      {
+        "z": 10,
+        "x": 719,
+        "tmsY": 613,
+        "bytes": 55048,
+        "prefix": "1F8B08000000000000FFBCBC"
+      },
+      {
+        "z": 11,
+        "x": 1439,
+        "tmsY": 1227,
+        "bytes": 50202,
+        "prefix": "1F8B08000000000000FFD4BC"
+      },
+      {
+        "z": 12,
+        "x": 2879,
+        "tmsY": 2454,
+        "bytes": 72810,
+        "prefix": "1F8B08000000000000FFCC7D"
+      },
+      {
+        "z": 13,
+        "x": 5758,
+        "tmsY": 4908,
+        "bytes": 45896,
+        "prefix": "1F8B08000000000000FF94BC"
+      },
+      {
+        "z": 14,
+        "x": 11516,
+        "tmsY": 9817,
+        "bytes": 40349,
+        "prefix": "1F8B08000000000000FF9CBD"
+      }
+    ]
+  },
+  "locations": {
+    "schema": [
+      {
+        "name": "IX_Locations_Coordinates",
+        "type": "index",
+        "sql": "CREATE INDEX IX_Locations_Coordinates\r\n        ON Locations (Latitude, Longitude)"
+      },
+      {
+        "name": "LocationSearch",
+        "type": "table",
+        "sql": "CREATE VIRTUAL TABLE LocationSearch\r\n        USING fts5\r\n        (\r\n            Name,\r\n            Aliases,\r\n            tokenize = 'unicode61'\r\n        )"
+      },
+      {
+        "name": "LocationSearch_config",
+        "type": "table"
+      },
+      {
+        "name": "LocationSearch_content",
+        "type": "table"
+      },
+      {
+        "name": "LocationSearch_data",
+        "type": "table"
+      },
+      {
+        "name": "LocationSearch_docsize",
+        "type": "table"
+      },
+      {
+        "name": "LocationSearch_idx",
+        "type": "table"
+      },
+      {
+        "name": "Locations",
+        "type": "table",
+        "sql": "CREATE TABLE Locations\r\n        (\r\n            Id INTEGER PRIMARY KEY,\r\n            Name TEXT NOT NULL,\r\n            Aliases TEXT NOT NULL,\r\n            Category TEXT NOT NULL,\r\n            Latitude REAL NOT NULL,\r\n            Longitude REAL NOT NULL\r\n        )"
+      }
+    ],
+    "count": 221532
+  },
+  "assets": {
+    "/maps/styles/humrah-light.json": {
+      "bytes": 10652,
+      "prefix": "7B0A20202276657273696F6E"
+    },
+    "/maps/fonts/Open Sans Regular/0-255.pbf": {
+      "bytes": 74696,
+      "prefix": "0AC4C7040A114F70656E2053"
+    },
+    "/maps/sprites/sprite.json": {
+      "bytes": 1876,
+      "prefix": "7B0D0A202020202272657374"
+    },
+    "/maps/sprites/sprite.png": {
+      "bytes": 3660,
+      "prefix": "89504E470D0A1A0A0000000D"
+    },
+    "/maps/sprites/sprite@2x.json": {
+      "bytes": 1878,
+      "prefix": "7B0D0A202020202272657374"
+    },
+    "/maps/sprites/sprite@2x.png": {
+      "bytes": 7964,
+      "prefix": "89504E470D0A1A0A0000000D"
+    },
+    "/maps/index.html": {
+      "bytes": 4632,
+      "prefix": "3C21444F4354595045206874"
+    },
+    "/maps/lib/maplibre-gl.css": {
+      "bytes": 69422,
+      "prefix": "2E6D61706C69627265676C2D"
+    },
+    "/maps/lib/maplibre-gl.js": {
+      "bytes": 939269,
+      "prefix": "2F2A2A0A202A204D61704C69"
+    }
+  },
+  "style": {
+    "source": {
+      "type": "vector",
+      "tiles": [
+        "/api/tiles/{z}/{x}/{y}.pbf"
+      ],
+      "minzoom": 0,
+      "maxzoom": 14,
+      "scheme": "xyz",
+      "bounds": [
+        60.82168,
+        23.3763,
+        77.22427,
+        37.10667
+      ],
+      "attribution": "© OpenMapTiles © OpenStreetMap contributors"
+    },
+    "glyphs": "/maps/fonts/{fontstack}/{range}.pbf",
+    "sprite": "/maps/sprites/sprite",
+    "layers": [
+      {
+        "id": "background",
+        "type": "background",
+        "sourceLayer": null
+      },
+      {
+        "id": "landcover",
+        "type": "fill",
+        "sourceLayer": "landcover"
+      },
+      {
+        "id": "residential-areas",
+        "type": "fill",
+        "sourceLayer": "landuse"
+      },
+      {
+        "id": "commercial-areas",
+        "type": "fill",
+        "sourceLayer": "landuse"
+      },
+      {
+        "id": "hospital-areas",
+        "type": "fill",
+        "sourceLayer": "landuse"
+      },
+      {
+        "id": "education-areas",
+        "type": "fill",
+        "sourceLayer": "landuse"
+      },
+      {
+        "id": "parks",
+        "type": "fill",
+        "sourceLayer": "park"
+      },
+      {
+        "id": "water",
+        "type": "fill",
+        "sourceLayer": "water"
+      },
+      {
+        "id": "waterways",
+        "type": "line",
+        "sourceLayer": "waterway"
+      },
+      {
+        "id": "buildings",
+        "type": "fill",
+        "sourceLayer": "building"
+      },
+      {
+        "id": "administrative-boundaries",
+        "type": "line",
+        "sourceLayer": "boundary"
+      },
+      {
+        "id": "roads-outline",
+        "type": "line",
+        "sourceLayer": "transportation"
+      },
+      {
+        "id": "roads",
+        "type": "line",
+        "sourceLayer": "transportation"
+      },
+      {
+        "id": "major-roads",
+        "type": "line",
+        "sourceLayer": "transportation"
+      },
+      {
+        "id": "railway-tracks",
+        "type": "line",
+        "sourceLayer": "transportation"
+      },
+      {
+        "id": "railway-track-pattern",
+        "type": "line",
+        "sourceLayer": "transportation"
+      },
+      {
+        "id": "place-labels",
+        "type": "symbol",
+        "sourceLayer": "place"
+      },
+      {
+        "id": "road-labels",
+        "type": "symbol",
+        "sourceLayer": "transportation_name"
+      },
+      {
+        "id": "poi-icons-and-labels",
+        "type": "symbol",
+        "sourceLayer": "poi"
+      },
+      {
+        "id": "house-numbers",
+        "type": "symbol",
+        "sourceLayer": "housenumber"
+      }
+    ]
+  }
+}

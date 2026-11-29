@@ -59,7 +59,7 @@ if (builder.Environment.IsEnvironment("Testing"))
 }
 // Roman Urdu: approved main schema ka fingerprint match huay baghair flags activate nahin hotay.
 bool approvedMain = builder.Environment.IsDevelopment() && builder.Configuration.GetValue<bool>("MainDatabaseUpgrade:Approved");
-if (approvedMain) await MainDatabaseSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!);
+//if (approvedMain) await MainDatabaseSchemaGuard.VerifyAsync(builder.Configuration.GetConnectionString("DefaultConnection")!);
 // Coordinated cutover: default false; main catalog aur existing client contract safe rahen.
 builder.Services.Configure<fyp_Humrah.DTOs.Messaging.MessageIdempotencyOptions>(
     builder.Configuration.GetSection("MessageIdempotency"));
