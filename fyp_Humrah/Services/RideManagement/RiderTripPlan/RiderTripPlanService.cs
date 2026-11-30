@@ -1,3 +1,4 @@
+using fyp_Humrah.Infrastructure;
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.DriverRide;
 using fyp_Humrah.DTOs.RideLifecycle;
@@ -43,7 +44,9 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            // Naye plan ka ID abhi nahin hai. Account key se create coordinate karo.
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+                [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
 
             // Check karna ke user database mein exist karta hai
             bool userExists = await _db.Users
@@ -163,7 +166,13 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            if (tripPlanId > 0)
+                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+                    [(HumrahWriteCoordinator.ResourceKind.User, userId),
+                     (HumrahWriteCoordinator.ResourceKind.TripPlan, tripPlanId)]);
+            else
+                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+                    [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
 
             // Logged-in rider ka plan retrieve karna
             var plan = await GetTripPlanQuery()
@@ -227,7 +236,13 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            if (tripPlanId > 0)
+                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+                    [(HumrahWriteCoordinator.ResourceKind.User, userId),
+                     (HumrahWriteCoordinator.ResourceKind.TripPlan, tripPlanId)]);
+            else
+                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+                    [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
 
             // Ownership ke saath plan retrieve karna
             var plan = await _db.Set<TripPlanEntity>()

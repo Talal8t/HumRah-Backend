@@ -121,7 +121,8 @@ namespace fyp_Humrah.Services.Common.Notifications
         {
             using var tx = await _db.Database.BeginTransactionAsync(
                 IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+
+            // Notification rows pe SQL ke update locks aur final predicates protection dete hain.
 
             // UPDLOCK: worker aur ACK same row ko concurrently
             // overwrite na karein. UserId SQL mein hi check karna.
@@ -147,7 +148,8 @@ namespace fyp_Humrah.Services.Common.Notifications
         {
             using var tx = await _db.Database.BeginTransactionAsync(
                 IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+
+            // Notification rows pe SQL ke update locks aur final predicates protection dete hain.
             // Sirf is user ki current unread rows; new notification
             // baad mein aaye toh woh unread hi rahegi.
             var rows = await _db.Set<NotificationEntity>()

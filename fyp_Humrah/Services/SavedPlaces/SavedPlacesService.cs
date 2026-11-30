@@ -88,7 +88,7 @@ public class SavedPlacesService(customDbContext db) : ISavedPlacesService
     public async Task<SavedLocation?> SaveLocation(int userId, int? id, SavedLocationInput input, int limit)
     {
         await using var tx = await db.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(db);
+        await HumrahWriteCoordinator.AcquireResourcesAsync(db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await AccountWriteLock.AcquireAsync(db, userId)) return null;
         var set = db.Set<SavedLocation>();
         var row = id.HasValue ? await set.SingleOrDefaultAsync(x => x.UserId == userId && x.SavedLocationId == id) : new SavedLocation { UserId = userId, CreatedAt = DateTime.UtcNow };
@@ -107,7 +107,7 @@ public class SavedPlacesService(customDbContext db) : ISavedPlacesService
     {
         string json = ValidateStops(input.Stopovers);
         await using var tx = await db.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(db);
+        await HumrahWriteCoordinator.AcquireResourcesAsync(db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await AccountWriteLock.AcquireAsync(db, userId)) return null;
         var set = db.Set<SavedRoute>();
         var row = id.HasValue ? await set.SingleOrDefaultAsync(x => x.UserId == userId && x.SavedRouteId == id) : new SavedRoute { UserId = userId, CreatedAt = DateTime.UtcNow };

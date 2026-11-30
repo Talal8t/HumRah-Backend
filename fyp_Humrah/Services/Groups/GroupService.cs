@@ -41,7 +41,8 @@ public class GroupService : IGroupService
         ValidateName(input);
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var group = new RideGroup
         {
             CreatedByUserId = userId,
@@ -69,7 +70,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        // Yeh list sirf read karti hai. Serializable transaction consistent membership dikhati hai.
         var groups = await _db.Set<RideGroup>().AsNoTracking()
             .Where(g => g.IsActive == true &&
                 _db.Set<GroupMember>().Any(m =>
@@ -87,7 +88,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireMemberAsync(group, userId);
         var result = await MapGroupAsync(group, userId);
@@ -101,7 +102,7 @@ public class GroupService : IGroupService
         ValidateName(input);
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         group.GroupName = input.GroupName.Trim();
@@ -128,7 +129,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         if (remove) await RequireOwnerAsync(group, userId);
         else await RequireMemberAsync(group, userId);
@@ -159,7 +160,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         // Koi scheduled ya in-progress group ride orphan nahi hogi.
@@ -262,7 +263,7 @@ public class GroupService : IGroupService
             throw new RideOperationException(400, "Invalid recipient.");
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         int receiver = input.ReceiverUserId;
@@ -326,7 +327,7 @@ public class GroupService : IGroupService
             throw new RideOperationException(404, "Invitation not found.");
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, reference.GroupId.Value);
         var group = await LockGroupAsync(reference.GroupId.Value);
         var invite = await _db.Set<GroupInvitation>().SingleAsync(i =>
             i.InvitationId == invitationId && i.ReceiverUserId == userId &&
@@ -421,7 +422,7 @@ public class GroupService : IGroupService
         // OSRM ke baad ownership dobara check karni hai.
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable, ct);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         var route = new GroupRoute
@@ -463,7 +464,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireMemberAsync(group, userId);
         var routes = await _db.Set<GroupRoute>().AsNoTracking()
@@ -529,7 +530,7 @@ public class GroupService : IGroupService
         // Is MVP mein overnight window support nahi; same-day PKT.
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         if (!await _db.Set<GroupRoute>().AnyAsync(r =>
@@ -562,7 +563,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireMemberAsync(group, userId);
         var rows = await _db.Set<GroupSchedule>().AsNoTracking()
@@ -596,7 +597,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         var route = await _db.Set<GroupRoute>().SingleOrDefaultAsync(r =>
@@ -623,7 +624,7 @@ public class GroupService : IGroupService
     {
         using var tx = await _db.Database.BeginTransactionAsync(
             IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireOwnerAsync(group, userId);
         var s = await _db.Set<GroupSchedule>().SingleOrDefaultAsync(x =>
@@ -666,7 +667,7 @@ public class GroupService : IGroupService
         if (days < 1 || days > 31)
             throw new RideOperationException(400, "Days must be between 1 and 31.");
         using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireGroupAsync(_db, groupId);
         var group = await LockGroupAsync(groupId);
         await RequireMemberAsync(group, userId);
         var schedule = await _db.Set<GroupSchedule>().AsNoTracking().SingleOrDefaultAsync(s =>

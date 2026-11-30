@@ -178,6 +178,33 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
         // 1. START, COMPLETE OR CANCEL RIDE
         // ==========================================
 
+        // Ride row lock se pehle tamam affected user aur plan IDs jama karo.
+        private async Task<HashSet<(HumrahWriteCoordinator.ResourceKind, int)>> ReadJourneyKeysAsync(int userId, int rideId)
+        {
+            var keys = new HashSet<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId)
+            };
+            if (rideId > 0) keys.Add((HumrahWriteCoordinator.ResourceKind.Ride, rideId));
+            var ride = await _db.Set<RideShare>().AsNoTracking().Where(r => r.RideShareId == rideId)
+                .Select(r => new { r.DriverUserId, r.GroupId }).SingleOrDefaultAsync();
+            if (ride?.DriverUserId is int driver && driver > 0)
+                keys.Add((HumrahWriteCoordinator.ResourceKind.User, driver));
+            if (ride?.GroupId is int group && group > 0)
+                keys.Add((HumrahWriteCoordinator.ResourceKind.Group, group));
+            var requests = await _db.Set<RequestEntity>().AsNoTracking()
+                .Where(r => r.RideShareId == rideId && (r.RequestStatus == "Accepted" || r.RequestStatus == "Pending"))
+                .Select(r => new { r.RiderUserId, r.TripPlanId }).ToListAsync();
+            foreach (var request in requests)
+            {
+                if (request.RiderUserId is int rider && rider > 0)
+                    keys.Add((HumrahWriteCoordinator.ResourceKind.User, rider));
+                if (request.TripPlanId is int plan && plan > 0)
+                    keys.Add((HumrahWriteCoordinator.ResourceKind.TripPlan, plan));
+            }
+            return keys;
+        }
+
         public async Task<RideLifecycleDto> ChangeRideAsync(
             int userId,
             int rideId,
@@ -185,11 +212,15 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             byte[]? expectedVersion = null)
         {
             // Tamam changes aik transaction mein karna
+            var keys = await ReadJourneyKeysAsync(userId, rideId);
             using var transaction =
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
+            var freshKeys = await ReadJourneyKeysAsync(userId, rideId);
+            if (!freshKeys.SetEquals(keys))
+                throw new RideOperationException(409, "Journey participation changed. Refresh and try again.");
 
             // Competing operations prevent karne ke liye
             // ride row par database lock lena
@@ -419,11 +450,15 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             int bookingId,
             string action)
         {
+            var keys = await ReadJourneyKeysAsync(userId, rideId);
             using var transaction =
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
+            var freshKeys = await ReadJourneyKeysAsync(userId, rideId);
+            if (!freshKeys.SetEquals(keys))
+                throw new RideOperationException(409, "Journey participation changed. Refresh and try again.");
 
             // Ride ko transaction ke andar lock karna
             var ride = await LockRideAsync(rideId);

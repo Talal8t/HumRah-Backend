@@ -36,7 +36,7 @@ public class AuthSessionService
     }
     public async Task<object> IssueAsync(int userId,string password,string? device=null)
     {
-        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var user=await FreshUserAsync(userId);
         // Password change aur login ke darmiyan stale successful check se session issue nahi hona chahiye.
         if(!await _users.CheckPasswordAsync(user,password) || await _users.IsLockedOutAsync(user))throw new RideOperationException(401,"Invalid credentials.");
@@ -57,10 +57,21 @@ public class AuthSessionService
     public async Task<object> RefreshAsync(string raw)
     {
         RequireEnabled();byte[] hash=TokenSecrets.Hash(raw)??throw new RideOperationException(401,"Invalid refresh credential.");
-        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        // Pehle owner ID dekho. User lock lene ke baad token aur session phir parho.
+        int? ownerId = await (
+            from candidate in _db.Set<AuthRefreshToken>().AsNoTracking()
+            join ownerSession in _db.Set<AuthSession>().AsNoTracking() on candidate.SessionId equals ownerSession.SessionId
+            where candidate.TokenHash == hash
+            select (int?)ownerSession.UserId).SingleOrDefaultAsync();
+        if (ownerId == null)
+            throw new RideOperationException(401, "Invalid refresh credential.");
+        int userId = ownerId.Value;
+        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var token=await _db.Set<AuthRefreshToken>().SingleOrDefaultAsync(t=>t.TokenHash==hash);
         if(token==null)throw new RideOperationException(401,"Invalid refresh credential.");
-        var session=await _db.Set<AuthSession>().SingleAsync(s=>s.SessionId==token.SessionId);var now=Now;
+        var session = await _db.Set<AuthSession>().SingleOrDefaultAsync(s => s.SessionId == token.SessionId && s.UserId == userId);
+        if (session == null) throw new RideOperationException(401, "Invalid refresh credential.");
+        var now = Now;
         if(session.RevokedAt!=null || session.ExpiresAt<=now)throw new RideOperationException(401,"Session expired or revoked.");
         if(token.ConsumedAt!=null || token.RevokedAt!=null)
         {
@@ -84,7 +95,7 @@ public class AuthSessionService
     }
     public async Task RevokeAsync(int userId,Guid? sessionId)
     {
-        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if(sessionId.HasValue && !await _db.Set<AuthSession>().AnyAsync(s=>s.SessionId==sessionId && s.UserId==userId))throw new RideOperationException(404,"Session not found.");
         var ids=await RevokeRowsAsync(userId,sessionId,"Logout");await _db.SaveChangesAsync();await tx.CommitAsync();foreach(var id in ids)_connections.Revoke(id);
     }
@@ -97,7 +108,7 @@ public class AuthSessionService
     }
     public async Task<IdentityResult> ChangePasswordAsync(int userId,string current,string replacement)
     {
-        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var user=await FreshUserAsync(userId);var result=await _users.ChangePasswordAsync(user,current,replacement);
         if(!result.Succeeded)return result;
         var ids=await RevokeRowsAsync(userId,null,"PasswordChanged");
@@ -106,7 +117,7 @@ public class AuthSessionService
     }
     public async Task<object> GenerateRecoveryAsync(int userId,string currentPassword)
     {
-        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        RequireEnabled();await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var user=await FreshUserAsync(userId);if(!await _users.CheckPasswordAsync(user,currentPassword))throw new RideOperationException(400,"Current password is incorrect.");
         var old=await _db.Set<PasswordRecovery>().Where(c=>c.UserId==userId && c.RevokedAt==null && c.ConsumedAt==null).ToListAsync();
         foreach(var code in old)code.RevokedAt=Now;
@@ -118,8 +129,15 @@ public class AuthSessionService
     public async Task ResetAsync(RecoveryResetRequest input)
     {
         RequireEnabled();byte[] hash=TokenSecrets.Hash(input.RecoveryCode)??throw new RideOperationException(400,"Invalid recovery credential.");
-        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
-        var code=await _db.Set<PasswordRecovery>().SingleOrDefaultAsync(c=>c.CodeHash==hash && c.ConsumedAt==null && c.RevokedAt==null);
+        // Recovery code ki ownership lock ke andar dobara verify hogi.
+        int? ownerId = await _db.Set<PasswordRecovery>().AsNoTracking()
+            .Where(c => c.CodeHash == hash && c.ConsumedAt == null && c.RevokedAt == null)
+            .Select(c => (int?)c.UserId).SingleOrDefaultAsync();
+        if (ownerId == null)
+            throw new RideOperationException(400, "Invalid recovery credential.");
+        int userId = ownerId.Value;
+        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db, [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
+        var code=await _db.Set<PasswordRecovery>().SingleOrDefaultAsync(c=>c.UserId==userId && c.CodeHash==hash && c.ConsumedAt==null && c.RevokedAt==null);
         if(code==null)throw new RideOperationException(400,"Invalid recovery credential.");
         var user=await FreshUserAsync(code.UserId);
         // Identity validation fail ho toh code consume nahi hota; transaction rollback rehti hai.

@@ -50,7 +50,7 @@ public class FinalExpiryTests
     }
     [Fact] public void EffectiveRequestExpiryUsesControlledClockAndDoesNotRewriteHistory()
     {
-        using var db=Context();var clock=new Clock();var service=new RideRequestService(db,null!,null!,null!,null!,null!,null!,clock);
+        using var db=Context();var clock=new Clock();var service=new RideRequestService(db,null!,null!,null!,null!,null!,null!,null!,clock);
         var request=new RideRequest{RequestStatus="Pending"};var ride=new RideShare{RideStatus="Scheduled",DepartureTime=clock.Value.UtcDateTime.AddMinutes(1)};
         var plan=new RiderTripPlan{PlanStatus="Active",ExpiresAt=clock.Value.UtcDateTime.AddMinutes(2),DepartureWindowEnd=clock.Value.UtcDateTime.AddMinutes(2)};
         var method=typeof(RideRequestService).GetMethod("GetEffectiveStatus",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!;

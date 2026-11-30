@@ -106,7 +106,7 @@ namespace fyp_Humrah.Services.Common.Messaging
             // Same lock se lifecycle ke saath consistent CanSend milta hai.
             await using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
             var ride = await LockRideAsync(rideId);
             var booking = await GetBookingAsync(ride, bookingId, userId);
             int driver = Convert.ToInt32(ride.DriverUserId);
@@ -161,7 +161,7 @@ namespace fyp_Humrah.Services.Common.Messaging
                 // Failed transaction helper mein rollback/dispose ho chuki hai.
                 // Fresh transaction authorization aur committed row dobara verify karega.
                 await using var retry = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
                 var ride = await LockRideAsync(rideId);
                 var booking = await GetBookingAsync(ride, bookingId, userId);
                 var existing = await FindRetryAsync(userId, ride, booking, input.ClientMessageId, text);
@@ -195,7 +195,7 @@ namespace fyp_Humrah.Services.Common.Messaging
             // ya dono rollback honge. Half-success avoid karna hai.
             await using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
             var ride = await LockRideAsync(rideId);
             var booking = await GetBookingAsync(ride, bookingId, userId);
 
@@ -281,7 +281,7 @@ namespace fyp_Humrah.Services.Common.Messaging
                     "Invalid message ID.");
             await using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
             var ride = await LockRideAsync(rideId);
             var booking = await GetBookingAsync(ride, bookingId, userId);
             int driver = Convert.ToInt32(ride.DriverUserId);

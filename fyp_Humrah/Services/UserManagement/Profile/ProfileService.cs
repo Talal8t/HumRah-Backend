@@ -187,7 +187,8 @@ public class ProfileService : IProfileService
             return ModeChangeResult.InvalidMode;
 
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await LockProfileOwnerAsync(userId))
             return ModeChangeResult.UserNotFound;
 
@@ -261,7 +262,8 @@ public class ProfileService : IProfileService
             AddEmergencyContactDto request)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         // Check logged-in user
         bool userExists = await LockProfileOwnerAsync(userId);
 
@@ -305,7 +307,8 @@ public class ProfileService : IProfileService
     public async Task<ContactChangeResult> UpdateEmergencyContactAsync(int userId,int contactId,AddEmergencyContactDto request)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await LockProfileOwnerAsync(userId))
             return ContactChangeResult.NotFound;
 
@@ -345,7 +348,8 @@ public class ProfileService : IProfileService
     public async Task<ContactChangeResult> DeleteEmergencyContactAsync(int userId,int contactId)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await LockProfileOwnerAsync(userId))
             return ContactChangeResult.NotFound;
 
@@ -398,7 +402,8 @@ public class ProfileService : IProfileService
     public async Task<ContactChangeResult> SetPrimaryEmergencyContactAsync(int userId,int contactId)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         if (!await LockProfileOwnerAsync(userId))
             return ContactChangeResult.NotFound;
 
@@ -961,7 +966,8 @@ public class ProfileService : IProfileService
 
         // 2. Database mein user exist karta hai?
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         bool userExists = await LockProfileOwnerAsync(userId);
 
         if (!userExists)
@@ -1148,7 +1154,8 @@ public class ProfileService : IProfileService
 
         // 2. User database mein exist karta hai?
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_customDbContext);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         bool userExists = await LockProfileOwnerAsync(userId);
 
         if (!userExists)

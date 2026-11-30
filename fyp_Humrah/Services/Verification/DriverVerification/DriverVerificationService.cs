@@ -204,7 +204,8 @@ public class DriverVerificationService: IDriverVerificationService
                 await _db.Database.BeginTransactionAsync(
                     System.Data.IsolationLevel.Serializable,
                     cancellationToken);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)], cancellationToken);
 
             // Recheck inside transaction
             var user = await _db.Users

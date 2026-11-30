@@ -86,7 +86,8 @@ public partial class DriverVehicleService : IDriverVehicleService
     {
         if(_db.VehicleManagementEnabled) return await EditManagedVehicleAsync(userId,vehicleId,request);
         await using var legacyTransaction=await _db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            [(fyp_Humrah.Infrastructure.HumrahWriteCoordinator.ResourceKind.User, userId)]);
         // Step 1: Vehicle find karo
         // Sirf current user ki vehicle edit ho sakti hai
         var vehicle = await _db.Vehicles

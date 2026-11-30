@@ -41,7 +41,9 @@ public class EmergencyService : IEmergencyService
             input.Latitude.HasValue && (!double.IsFinite(input.Latitude.Value)||!double.IsFinite(input.Longitude!.Value)||Math.Abs(input.Latitude.Value)>90||Math.Abs(input.Longitude.Value)>180))
             throw new RideOperationException(400,"Nonempty event UUID and a valid coordinate pair are required.");
         await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
-        await HumrahWriteCoordinator.AcquireAsync(_db);
+        await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            rideId > 0 ? [(HumrahWriteCoordinator.ResourceKind.User, userId), (HumrahWriteCoordinator.ResourceKind.Ride, rideId)]
+                : [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         var ride=await AuthorizeAsync(userId,rideId,input.BookingId);
         string nonce=input.ClientEventId.ToString();
         var previous=await _db.RideEvents.FromSqlInterpolated($@"SELECT * FROM dbo.RideEvent WHERE UserId={userId} AND EventType='SOS'
@@ -71,7 +73,9 @@ public class EmergencyService : IEmergencyService
     {
         if(string.IsNullOrWhiteSpace(input.Title)||input.Title.Trim().Length>150||string.IsNullOrWhiteSpace(input.Description)||input.Description.Trim().Length>2000)
             throw new RideOperationException(400,"Valid issue title and description required.");
-        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(_db);
+        await using var tx=await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            rideId > 0 ? [(HumrahWriteCoordinator.ResourceKind.User, userId), (HumrahWriteCoordinator.ResourceKind.Ride, rideId)]
+                : [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
         await AuthorizeAsync(userId,rideId,input.BookingId);
         var audit=new RideEvent{RideShareId=rideId,BookingId=input.BookingId,UserId=userId,EventType="IssueReported",OccurredAt=DateTime.UtcNow};
         _db.RideEvents.Add(audit);await _db.SaveChangesAsync();

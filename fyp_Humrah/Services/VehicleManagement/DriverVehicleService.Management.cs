@@ -47,7 +47,8 @@ public partial class DriverVehicleService
     {
         // Database write operations ko coordinate karne ke liye
         // pehle write coordinator acquire karte hain.
-        await HumrahWriteCoordinator.AcquireAsync(_db);
+        await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
+            [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
 
         // Specific user account par write lock lagate hain.
         // Iska maqsad concurrent updates ke darmiyan conflict ko rokna hai.

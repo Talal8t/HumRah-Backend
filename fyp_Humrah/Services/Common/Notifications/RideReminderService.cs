@@ -43,7 +43,7 @@ namespace fyp_Humrah.Services.Common.Notifications
         {
             using var tx = await _db.Database.BeginTransactionAsync(
                 IsolationLevel.Serializable, ct);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, id, ct);
             var ride = await _db.Set<RideShare>()
                 .FromSqlInterpolated($@"SELECT * FROM dbo.RideShare
                     WITH (UPDLOCK, HOLDLOCK) WHERE RideShareId = {id}")

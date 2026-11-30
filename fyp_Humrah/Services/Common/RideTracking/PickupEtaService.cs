@@ -138,7 +138,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId);
             EnsureDriver(ride, userId);
@@ -305,7 +305,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             // Pehli transaction se tracked ride entity reuse nahi karni
             var ride = await LockRideAsync(rideId);
@@ -407,7 +407,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId);
             bool isDriver = ride.DriverUserId == userId;
@@ -516,7 +516,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             // Ride entity update ke liye tracking enabled karna
             var ride = await LockRideAsync(rideId, track: true);

@@ -15,7 +15,7 @@ public class RideSharingService(customDbContext db,IOptions<JourneyShareOptions>
     public async Task<object> CreateAsync(int userId,int rideId,CreateJourneyShareDto input)
     {
         Enabled();if(input.ExpiresMinutes<1||input.ExpiresMinutes>1440)throw new RideOperationException(400,"Expiry must be between 1 and 1440 minutes.");
-        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(db);
+        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireRideAsync(db, rideId);
         var ride=await db.RideShares.SingleOrDefaultAsync(r=>r.RideShareId==rideId)??throw new RideOperationException(404,"Journey not found.");
         if(ride.RideStatus!="Scheduled"&&ride.RideStatus!="InProgress")throw new RideOperationException(409,"Journey has ended.");
         if(input.BookingId.HasValue && !await db.RideBookings.AnyAsync(b=>b.BookingId==input.BookingId && b.RideShareId==rideId && (ride.DriverUserId==userId || b.RiderUserId==userId)))throw new RideOperationException(404,"Booking not found.");
@@ -28,7 +28,11 @@ public class RideSharingService(customDbContext db,IOptions<JourneyShareOptions>
     }
     public async Task RevokeAsync(int userId,int shareId)
     {
-        Enabled();await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(db);
+        Enabled();
+        int? rideId = await db.ShareRides.AsNoTracking()
+            .Where(s => s.ShareRideId == shareId && s.SharedByUserId == userId)
+            .Select(s => s.RideShareId).SingleOrDefaultAsync();
+        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireRideAsync(db, rideId ?? 0);
         var row=await db.ShareRides.SingleOrDefaultAsync(s=>s.ShareRideId==shareId && s.SharedByUserId==userId)??throw new RideOperationException(404,"Share not found.");
         row.RevokedAt??=Now;await db.SaveChangesAsync();await tx.CommitAsync();
     }
@@ -40,7 +44,10 @@ public class RideSharingService(customDbContext db,IOptions<JourneyShareOptions>
     public async Task<object> ReadAsync(string token)
     {
         Enabled();byte[] hash=TokenSecrets.Hash(token)??throw new RideOperationException(404,"Share not found.");
-        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireAsync(db);
+        // Pehle ride ID dekho, phir share ki current state lock ke andar verify karo.
+        int? rideId = await db.ShareRides.AsNoTracking().Where(s => s.ShareTokenHash == hash)
+            .Select(s => s.RideShareId).SingleOrDefaultAsync();
+        await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);await HumrahWriteCoordinator.AcquireRideAsync(db, rideId ?? 0);
         var now=Now;
         var row=await db.ShareRides.AsNoTracking().SingleOrDefaultAsync(s=>s.ShareTokenHash==hash)??throw new RideOperationException(404,"Share not found.");
         if(row.RevokedAt!=null || !row.ExpiresAt.HasValue || !row.CreatedAt.HasValue || !row.RideShareId.HasValue || !row.SharedByUserId.HasValue || row.ExpiresAt<=now)throw new RideOperationException(410,"Share expired or revoked.");

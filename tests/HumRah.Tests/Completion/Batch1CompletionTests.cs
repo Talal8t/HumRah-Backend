@@ -30,6 +30,6 @@ public class Batch1CompletionTests
     [Fact] public async Task CoordinationRequiresAnExplicitEfTransaction()
     {
         using var db=new customDbContext(new DbContextOptionsBuilder<customDbContext>().UseSqlServer("Server=localhost;Database=unused;Integrated Security=true").Options);
-        await Assert.ThrowsAsync<InvalidOperationException>(()=>HumrahWriteCoordinator.AcquireAsync(db));
+        await Assert.ThrowsAsync<InvalidOperationException>(()=>HumrahWriteCoordinator.AcquireResourcesAsync(db, [(HumrahWriteCoordinator.ResourceKind.User, 1)]));
     }
 }

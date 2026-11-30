@@ -1,3 +1,4 @@
+using fyp_Humrah.Infrastructure;
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.DriverRide;
 using fyp_Humrah.DTOs.RideLifecycle;
@@ -86,7 +87,14 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            // OSRM ke baad hi account aur group lock lo. Coordinator order khud apply karta hai.
+            var locks = new List<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId)
+            };
+            if (request.GroupId is int lockGroupId && lockGroupId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.Group, lockGroupId));
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, locks);
             // OSRM ke baad protected turn mein mutable driver eligibility dobara validate karo.
             await ValidateDriverAsync(userId);
 
@@ -253,7 +261,17 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            // OSRM ke baad hi account aur group lock lo. Coordinator order khud apply karta hai.
+            var locks = new List<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId)
+            };
+            if (request.GroupId is int lockGroupId && lockGroupId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.Group, lockGroupId));
+            if (rideId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.Ride, rideId));
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, locks);
+            await ValidateDriverAsync(userId, requireDriverMode: false);
 
             await ValidateGroupOfferAsync(userId, request, templateId, rideId);
 

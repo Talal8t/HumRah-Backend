@@ -125,7 +125,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId, userId);
             var driver = await ReadDriverAsync(ride, track: true);
@@ -336,7 +336,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId, userId);
             var driver = await ReadDriverAsync(ride, track: true);
@@ -387,7 +387,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             // Ride complete/cancel ho chuki ho toh stale failure save nahi karna
             var ride = await ReadLockedRideAsync(rideId);
@@ -420,7 +420,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
         {
             using var transaction = await _db.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId, userId);
             var driver = await ReadDriverAsync(ride, track: false);

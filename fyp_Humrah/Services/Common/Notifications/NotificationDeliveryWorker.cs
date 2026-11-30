@@ -87,11 +87,19 @@ namespace fyp_Humrah.Services.Common.Notifications
             // Har operation ka apna DI scope aur fresh DbContext banana.
             using var scope = _scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<customDbContext>();
-            using var tx = await db.Database.BeginTransactionAsync(
-                IsolationLevel.Serializable, ct);
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(db);
             DateTime now = DateTime.UtcNow;
             int max = _options.RetrySeconds.Length;
+            // Khali queue par write lock nahin. Claim ke waqt wohi sharaait dobara check hongi.
+            if (!await db.Set<NotificationEntity>().AnyAsync(n =>
+                (n.DeliveryStatus == "Pending" || n.DeliveryStatus == "Sent") &&
+                n.AcknowledgedAt == null && n.UserId > 0 &&
+                n.NextAttemptAt <= now && (n.AttemptCount ?? 0) < max, ct))
+                return null;
+
+            using var tx = await db.Database.BeginTransactionAsync(
+                IsolationLevel.Serializable, ct);
+
+            // Claim aur update notification rows par SQL locks se coordinate hotay hain.
 
             // Due row claim: UPDLOCK/HOLDLOCK doosre worker ko
             // isi attempt ko simultaneously reserve karne se rokta hai.
@@ -160,7 +168,8 @@ namespace fyp_Humrah.Services.Common.Notifications
             using var scope = _scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<customDbContext>();
             await using var write=await db.Database.BeginTransactionAsync(ct);
-            await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(db,ct);
+
+            // Claim aur update notification rows par SQL locks se coordinate hotay hain.
             await db.Set<NotificationEntity>().Where(n =>
                 n.NotificationId == item.Id && n.UserId == item.UserId &&
                 n.AcknowledgedAt == null && n.DeliveryStatus == "Pending" &&
@@ -174,19 +183,23 @@ namespace fyp_Humrah.Services.Common.Notifications
         {
             using var scope = _scopeFactory.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<customDbContext>();
-            await using var write=await db.Database.BeginTransactionAsync(ct);
-            await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(db,ct);
             DateTime now = DateTime.UtcNow;
             int max = _options.RetrySeconds.Length;
-            // Last attempt ki ACK grace period ke baad Failed mark.
-            // Failed row inbox mein rahegi aur late ACK accept hoga.
-            await db.Set<NotificationEntity>().Where(n =>
+            var expired = db.Set<NotificationEntity>().Where(n =>
                 (n.DeliveryStatus == "Pending" || n.DeliveryStatus == "Sent") &&
                 n.AcknowledgedAt == null && n.AttemptCount >= max &&
-                n.NextAttemptAt <= now)
-                .ExecuteUpdateAsync(s => s
-                    .SetProperty(n => n.DeliveryStatus, "Failed")
-                    .SetProperty(n => n.NextAttemptAt, (DateTime?)null), ct);
+                n.NextAttemptAt <= now);
+
+            // Candidate read sirf ishara hai. UPDATE eligibility ko phir check karta hai.
+            if (!await expired.AnyAsync(ct))
+                return;
+
+            await using var write = await db.Database.BeginTransactionAsync(ct);
+
+            // Claim aur update notification rows par SQL locks se coordinate hotay hain.
+            await expired.ExecuteUpdateAsync(s => s
+                .SetProperty(n => n.DeliveryStatus, "Failed")
+                .SetProperty(n => n.NextAttemptAt, (DateTime?)null), ct);
             await write.CommitAsync(ct);
         }
     }

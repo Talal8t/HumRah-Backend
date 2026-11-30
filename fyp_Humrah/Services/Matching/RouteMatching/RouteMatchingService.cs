@@ -66,10 +66,13 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
         // 1. EVALUATE COMPLETE RIDE MATCH
         // ==========================================
 
-        public async Task<RideMatchDto?> EvaluateAsync(
-            RideShare ride,
-            RiderTripPlan plan,
-            CancellationToken cancellationToken = default)
+        public Task<RideMatchDto?> EvaluateAsync(RideShare ride, RiderTripPlan plan,
+            CancellationToken cancellationToken = default) =>
+            EvaluateWithRoutesAsync(ride, plan, _routing.GetRoutesAsync, cancellationToken);
+
+        public async Task<RideMatchDto?> EvaluateWithRoutesAsync(RideShare ride, RiderTripPlan plan,
+            Func<RouteRequestDto, CancellationToken, Task<RouteResponseDto>> route,
+            CancellationToken cancellationToken)
         {
             // Driver, rider aur existing passengers
             // ki preference compatibility check karna
@@ -201,7 +204,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
             {
                 // Rider ki independent reference route
                 var referenceResponse =
-                    await _routing.GetRoutesAsync(
+                    await route(
                         new RouteRequestDto
                         {
                             Pickup = riderPickup,
@@ -331,7 +334,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 // Actual road network par proposed route
                 var proposedResponse =
-                    await _routing.GetRoutesAsync(
+                    await route(
                         proposedRequest,
                         cancellationToken
                     );

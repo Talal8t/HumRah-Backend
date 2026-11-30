@@ -1,3 +1,4 @@
+using fyp_Humrah.Infrastructure;
 using System.Data;
 using System.Text.Json;
 
@@ -31,6 +32,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
         private DateTime Now=>_clock.GetUtcNow().UtcDateTime;
 
         private readonly IRouteMatchingService _matching;
+        private readonly IRoutingService _routing;
 
         private readonly ICostFinalizationService _costService;
 
@@ -45,6 +47,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
         public RideRequestService(
             customDbContext db,
             IRouteMatchingService matching,
+            IRoutingService routing,
             ICostFinalizationService costService,
             IRealtimeService realtime,
             RideNotificationService rideNotifications,
@@ -54,6 +57,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             _db = db;
             _clock=clock??TimeProvider.System;
             _matching = matching;
+            _routing = routing;
             _costService = costService;
             _realtime = realtime;
             _rideNotifications = rideNotifications;
@@ -88,7 +92,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             // Group ka reference pehle read karna; transaction mein dobara verify hoga.
             var rideReference = await _db.Set<RideShare>().AsNoTracking()
                 .Where(r => r.RideShareId == request.RideShareId)
-                .Select(r => new { r.GroupId }).SingleOrDefaultAsync(cancellationToken);
+                .Select(r => new { r.GroupId, r.DriverUserId }).SingleOrDefaultAsync(cancellationToken);
             if (rideReference == null)
                 throw new RideOperationException(404, "Ride not available.");
             var groupMatch = rideReference.GroupId.HasValue
@@ -96,13 +100,35 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                     request.TripPlanId, userId, null, _matching, cancellationToken)
                 : null;
 
+            var planOwnerId = await _db.Set<RiderTripPlan>().AsNoTracking()
+                .Where(p => p.TripPlanId == request.TripPlanId)
+                .Select(p => p.UserId).SingleOrDefaultAsync(cancellationToken);
+            var publicRoutes = !rideReference.GroupId.HasValue
+                ? await _groupAccess.PreparePublicRoutesAsync(request.RideShareId,
+                    request.TripPlanId, userId, _matching, _routing, cancellationToken)
+                : new();
+
             // Request aur fare aik transaction mein save hon
             using var transaction =
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable,
                     cancellationToken
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+            // Pehle account keys, phir group, ride aur plan. Rows us ke baad dobara parho.
+            var locks = new List<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId),
+                (HumrahWriteCoordinator.ResourceKind.Ride, request.RideShareId)
+            };
+            if (rideReference.DriverUserId is int driverLockId && driverLockId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.User, driverLockId));
+            if (rideReference.GroupId is int groupLockId && groupLockId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.Group, groupLockId));
+            if ((int?)request.TripPlanId is int planLockId && planLockId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.TripPlan, planLockId));
+            if (planOwnerId is int riderLockId && riderLockId > 0)
+                locks.Add((HumrahWriteCoordinator.ResourceKind.User, riderLockId));
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, locks, cancellationToken);
 
             // Group lock ride lock se pehle lena.
             if (rideReference.GroupId is int groupId)
@@ -201,11 +227,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             // Fresh matching algorithm run karna
             var match = rideReference.GroupId.HasValue
                 ? await _groupAccess.RecheckMatchAsync(groupMatch, ride, plan, _filters)
-                : await _matching.EvaluateAsync(
-                ride,
-                plan,
-                cancellationToken
-            );
+                : await _groupAccess.RecheckPublicMatchAsync(publicRoutes, ride, plan, _matching, cancellationToken);
 
             if (match == null ||
                 match.Fare == null)
@@ -600,11 +622,30 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             int requestId,
             string newStatus)
         {
+            // Request ki keys transaction se pehle jama karo.
+            var reference = await _db.Set<RequestEntity>().AsNoTracking()
+                .Where(r => r.RequestId == requestId)
+                .Select(r => new { r.RideShareId, r.TripPlanId }).SingleOrDefaultAsync();
+            var keys = new List<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId)
+            };
+            int? groupId = null;
+            if (reference?.RideShareId is int rideId && rideId > 0)
+            {
+                keys.Add((HumrahWriteCoordinator.ResourceKind.Ride, rideId));
+                groupId = await _db.Set<RideShare>().AsNoTracking().Where(r => r.RideShareId == rideId)
+                    .Select(r => r.GroupId).SingleOrDefaultAsync();
+                if (groupId is int id && id > 0)
+                    keys.Add((HumrahWriteCoordinator.ResourceKind.Group, id));
+            }
+            if (reference?.TripPlanId is int planId && planId > 0)
+                keys.Add((HumrahWriteCoordinator.ResourceKind.TripPlan, planId));
             using var transaction =
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
 
             // Request aur participants retrieve karna
             var data =
@@ -615,6 +656,9 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 );
 
             var request = data.Request;
+            if (reference == null || request.RideShareId != reference.RideShareId ||
+                request.TripPlanId != reference.TripPlanId || data.Ride.GroupId != groupId)
+                throw new RideOperationException(409, "Ride request changed. Refresh and try again.");
 
             int recipientId = GetRecipientId(
                 request,

@@ -1,3 +1,5 @@
+using System.Text.Json;
+using HumRah.Routing;
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.Matching;
 using fyp_Humrah.Models;
@@ -49,6 +51,43 @@ public class GroupRideAccessService
                 pair.Key, out bool value) && value == pair.Value)
             ? snapshot.Match : null;
     }
+
+    // Public match ke route answers pehle le lo. Transaction mein database checks fresh chalti hain.
+    public async Task<Dictionary<string, Task<RouteResponseDto>>> PreparePublicRoutesAsync(
+        int rideId, int planId, int actorId, IRouteMatchingService matching,
+        IRoutingService routing, CancellationToken ct)
+    {
+        var answers = new Dictionary<string, Task<RouteResponseDto>>();
+        var ride = await _db.Set<RideShare>().AsNoTracking().SingleOrDefaultAsync(r => r.RideShareId == rideId, ct);
+        var plan = await _db.Set<RiderTripPlan>().AsNoTracking().SingleOrDefaultAsync(p => p.TripPlanId == planId, ct);
+        if (ride == null || plan?.UserId == null || (actorId != plan.UserId && actorId != ride.DriverUserId))
+            return answers;
+
+        try
+        {
+            await matching.EvaluateWithRoutesAsync(ride, plan, (request, token) =>
+            {
+                var answer = routing.GetRoutesAsync(request, token);
+                answers[JsonSerializer.Serialize(request)] = answer;
+                return answer;
+            }, ct);
+        }
+        catch (RoutingException)
+        {
+            // Fresh authorization aur seat checks ke baad hi routing error caller ko mile ga.
+        }
+        return answers;
+    }
+
+    public Task<RideMatchDto?> RecheckPublicMatchAsync(Dictionary<string, Task<RouteResponseDto>> answers,
+        RideShare ride, RiderTripPlan plan, IRouteMatchingService matching, CancellationToken ct) =>
+        matching.EvaluateWithRoutesAsync(ride, plan, (request, _) =>
+        {
+            // Stops ya coordinates badlein toh purana route use nahin karna.
+            if (!answers.TryGetValue(JsonSerializer.Serialize(request), out var answer))
+                throw new RideOperationException(409, "Route inputs changed or no route is available. Refresh and try again.");
+            return answer;
+        }, ct);
 
     // GroupFirst: 30 minute priority, publish time se calculate hogi.
     // SQL query mein filter Take() se PEHLE apply karna zaroori hai.

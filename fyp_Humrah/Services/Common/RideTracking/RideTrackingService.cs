@@ -55,7 +55,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId);
 
@@ -175,7 +175,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             // Lifecycle change ke saath conflict avoid karna
             var ride = await LockRideAsync(rideId);
@@ -324,7 +324,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireRideAsync(_db, rideId);
 
             var ride = await LockRideAsync(rideId);
 

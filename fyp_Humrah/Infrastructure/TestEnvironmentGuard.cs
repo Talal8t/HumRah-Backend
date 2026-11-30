@@ -54,10 +54,12 @@ internal static class TestEnvironmentGuard
 
         // Dono registered DbContexts isi validated DefaultConnection ko use karti hain.
         // Worker start hone se pehle live catalog aur principal check karna.
+        string sqlStage = "connection-open";
         try
         {
             await using var db = new SqlConnection(sql.ConnectionString);
             await db.OpenAsync();
+            sqlStage = "principal-check";
             await using var command = db.CreateCommand();
             command.CommandTimeout = 8;
             command.CommandText = """
@@ -78,6 +80,7 @@ internal static class TestEnvironmentGuard
             if ((int?)await command.ExecuteScalarAsync() != 1)
                 throw new InvalidOperationException("Test database principal is not isolated.");
 
+            sqlStage = "schema-check";
             command.CommandText = """
                 SELECT CASE WHEN OBJECT_ID(N'dbo.User', N'U') IS NOT NULL
                     AND OBJECT_ID(N'dbo.EmergencyContact', N'U') IS NOT NULL
@@ -88,9 +91,18 @@ internal static class TestEnvironmentGuard
             if ((int?)await command.ExecuteScalarAsync() != 1)
                 throw new InvalidOperationException("Required test schema is missing.");
         }
-        catch (SqlException)
+        catch (SqlException ex)
         {
-            throw new InvalidOperationException("Test database connection could not be verified.");
+            // Sirf number aur pehchana hua phase log karo. SQL message mein connection details ho sakti hain.
+            if (sqlStage == "connection-open")
+            {
+                string message = ex.Message;
+                if (message.Contains("post-login", StringComparison.OrdinalIgnoreCase)) sqlStage = "post-login";
+                else if (message.Contains("pre-login", StringComparison.OrdinalIgnoreCase)) sqlStage = "pre-login";
+                else if (message.Contains("login phase", StringComparison.OrdinalIgnoreCase)) sqlStage = "login";
+            }
+            throw new InvalidOperationException(
+                $"Test database connection could not be verified. SQL error {ex.Number}, phase {sqlStage}.");
         }
 
         if (!Uri.TryCreate(builder.Configuration["OSRM:BaseUrl"], UriKind.Absolute, out var osrm) ||

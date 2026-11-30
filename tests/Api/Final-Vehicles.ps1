@@ -1,4 +1,4 @@
-param([switch]$IsolationVerified)
+param([switch]$IsolationVerified, [string]$FixtureName = "final-vehicle-fixture.dpapi")
 $ErrorActionPreference='Stop';. "$PSScriptRoot/Common.ps1";. "$PSScriptRoot/Registration.Db.ps1";. "$PSScriptRoot/Registration.Cases.ps1"
 if(!$IsolationVerified){throw 'Isolation required'};Assert-RegistrationIsolation
 $out="$PSScriptRoot/../Reports/FinalVehicle-$([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss')).csv"
@@ -7,7 +7,7 @@ function Api($m,$p,$b=$null,$t=''){Invoke-TestApi -Method $m -Path $p -Body $b -
 $tokens=$null;$errors=$null;$ast=[Management.Automation.Language.Parser]::ParseFile("$PSScriptRoot/Batch02-03-Verification.ps1",[ref]$tokens,[ref]$errors)
 foreach($fn in $ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in 'DriverFields','DriverSubmit'},$false)){. ([scriptblock]::Create($fn.Extent.Text))}
 $png=[Convert]::FromBase64String('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aVh8AAAAASUVORK5CYII=');$files='CnicFront','CnicBack','IdentityPhoto','DrivingLicenseImage','VehicleRegistrationDocument','VehicleFrontPhoto','VehicleRearPhoto','VehicleSidePhoto'
-$fixture="$PSScriptRoot/../.local/final-vehicle-fixture.dpapi"
+$fixture="$PSScriptRoot/../.local/$FixtureName"
 if(Test-Path $fixture){$sec=ConvertTo-SecureString ((Get-Content -Raw $fixture).Trim());$f=([PSCredential]::new('fixture',$sec).GetNetworkCredential().Password)|ConvertFrom-Json}else{
  $body=New-RegistrationBody;$a=Api POST '/api/auth/signup' $body;$bbody=New-RegistrationBody;$b=Api POST '/api/auth/signup' $bbody
  if($a.Status -ne 200 -or $b.Status -ne 200){throw 'Synthetic signup failed'};$f=@{body=$body;otherBody=$bbody;user=$a.Data;other=$b.Data};$f|ConvertTo-Json -Depth 12 -Compress|ConvertTo-SecureString -AsPlainText -Force|ConvertFrom-SecureString|Set-Content $fixture

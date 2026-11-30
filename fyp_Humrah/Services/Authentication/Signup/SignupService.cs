@@ -67,7 +67,7 @@ public class SignupService : ISignupService
         //purpose of transaction is to implement full or null e.g ya tu user signup complete krega ya nahi 
 
         await using var transaction =await _db.Database.BeginTransactionAsync();
-        await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireAsync(_db);
+        // Duplicate email aur phone ko unique indexes rokty hain. User aur contacts aik transaction mein save hotay hain.
 
         try
         {
