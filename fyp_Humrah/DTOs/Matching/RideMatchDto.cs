@@ -54,6 +54,9 @@ namespace fyp_Humrah.DTOs.Matching
         }
         public string RideMode { get; set; } = "";
 
+        // Sirf already authorized match ki audience UI ko batani hai.
+        public string Visibility { get; set; } = "";
+
         public string TripMode { get; set; } = "";
 
         // Original driver route par rider ki position

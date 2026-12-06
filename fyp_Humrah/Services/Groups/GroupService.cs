@@ -15,7 +15,7 @@ public class GroupService : IGroupService
 {
     private readonly customDbContext _db;
     private readonly TimeProvider _clock;
-    private DateTime Now=>_clock.GetUtcNow().UtcDateTime;
+    private DateTime Now => _clock.GetUtcNow().UtcDateTime;
     private readonly IRoutingService _routing;
     private readonly IRealtimeService _realtime;
     private readonly ILogger<GroupService> _logger;
@@ -23,10 +23,10 @@ public class GroupService : IGroupService
 
     public GroupService(customDbContext db, IRoutingService routing,
         IRealtimeService realtime, ILogger<GroupService> logger,
-        INotificationService notifications,TimeProvider? clock=null)
+        INotificationService notifications, TimeProvider? clock = null)
     {
         _db = db;
-        _clock=clock??TimeProvider.System;
+        _clock = clock ?? TimeProvider.System;
         _routing = routing;
         _realtime = realtime;
         _logger = logger;
@@ -221,6 +221,16 @@ public class GroupService : IGroupService
 
     private async Task<GroupDto> MapGroupAsync(RideGroup g, int userId)
     {
+        // Existing authorized group mapping mein active users ke names bhi lo.
+        var memberIds = await ActiveUsersAsync(g.GroupId);
+        var members = await _db.Set<User>().AsNoTracking()
+            .Where(u => memberIds.Contains(u.UserId))
+            .OrderBy(u => u.FullName).ThenBy(u => u.UserId)
+            .Select(u => new GroupMemberDto
+            {
+                UserId = u.UserId,
+                FullName = u.FullName
+            }).ToListAsync();
         return new GroupDto
         {
             GroupId = g.GroupId,
@@ -229,7 +239,8 @@ public class GroupService : IGroupService
             Description = g.Description,
             IsActive = g.IsActive == true,
             CanManage = g.CreatedByUserId == userId,
-            MemberUserIds = await ActiveUsersAsync(g.GroupId)
+            MemberUserIds = memberIds,
+            Members = members
         };
     }
 
@@ -288,9 +299,12 @@ public class GroupService : IGroupService
             await _db.SaveChangesAsync();
         var invitation = new GroupInvitation
         {
-            GroupId = groupId, SenderUserId = userId,
-            ReceiverUserId = receiver, InvitationStatus = "Pending",
-            SentAt = now, ExpiresAt = now.AddDays(7)
+            GroupId = groupId,
+            SenderUserId = userId,
+            ReceiverUserId = receiver,
+            InvitationStatus = "Pending",
+            SentAt = now,
+            ExpiresAt = now.AddDays(7)
         };
         _db.Set<GroupInvitation>().Add(invitation);
         await _db.SaveChangesAsync();
@@ -300,9 +314,10 @@ public class GroupService : IGroupService
             "GroupInvitation", "Group invitation",
             $"You were invited to {group.GroupName}. Open your invitations for details.");
         await _db.SaveChangesAsync();
+        var result = await MapInvitationAsync(invitation, group.GroupName);
         await tx.CommitAsync();
         await HintAsync(receiver, "GroupInvitations");
-        return MapInvitation(invitation);
+        return result;
     }
 
     public async Task<List<GroupInvitationDto>> GetInvitationsAsync(
@@ -311,8 +326,16 @@ public class GroupService : IGroupService
         var rows = await _db.Set<GroupInvitation>().AsNoTracking()
             .Where(i => i.ReceiverUserId == userId ||
                         i.SenderUserId == userId)
-            .OrderByDescending(i => i.InvitationId).ToListAsync();
-        return rows.Select(MapInvitation).ToList();
+            .OrderByDescending(i => i.InvitationId)
+            .Select(i => new
+            {
+                Invitation = i,
+                GroupName = i.Group == null ? null : i.Group.GroupName,
+                SenderName = i.SenderUser == null ? null : i.SenderUser.FullName
+            }).ToListAsync();
+        // Sirf authenticated sender/receiver ki invitations ke display names.
+        return rows.Select(i => MapInvitation(i.Invitation, i.GroupName,
+            i.SenderName)).ToList();
     }
 
     public async Task<GroupInvitationDto> RespondAsync(int userId,
@@ -336,8 +359,9 @@ public class GroupService : IGroupService
         // Idempotency: same response dobara aaye toh naya member nahi.
         if (invite.InvitationStatus == next)
         {
+            var existing = await MapInvitationAsync(invite, group.GroupName);
             await tx.CommitAsync();
-            return MapInvitation(invite);
+            return existing;
         }
         if (group.IsActive != true || invite.InvitationStatus != "Pending" ||
             !invite.ExpiresAt.HasValue || invite.ExpiresAt <= Now)
@@ -348,8 +372,11 @@ public class GroupService : IGroupService
                 m.GroupId == group.GroupId && m.UserId == userId);
             if (member == null)
             {
-                member = new GroupMember { GroupId = group.GroupId,
-                    UserId = userId };
+                member = new GroupMember
+                {
+                    GroupId = group.GroupId,
+                    UserId = userId
+                };
                 _db.Set<GroupMember>().Add(member);
             }
             member.MembershipStatus = "Active";
@@ -368,13 +395,29 @@ public class GroupService : IGroupService
         var users = await ActiveUsersAsync(group.GroupId);
         users.Add(userId);
         if (invite.SenderUserId.HasValue) users.Add(invite.SenderUserId.Value);
+        var result = await MapInvitationAsync(invite, group.GroupName);
         await tx.CommitAsync();
         await HintManyAsync(users, "Groups");
         await HintManyAsync(users, "GroupInvitations");
-        return MapInvitation(invite);
+        return result;
     }
 
-    private GroupInvitationDto MapInvitation(GroupInvitation i)
+    // Single write response ke liye sender ka naam hasil karo.
+    private async Task<GroupInvitationDto> MapInvitationAsync(
+        GroupInvitation invitation, string? groupName)
+    {
+        string? senderName = null;
+        if (invitation.SenderUserId is int senderId)
+        {
+            senderName = await _db.Set<User>().AsNoTracking()
+                .Where(u => u.UserId == senderId)
+                .Select(u => u.FullName).SingleOrDefaultAsync();
+        }
+        return MapInvitation(invitation, groupName, senderName);
+    }
+
+    private GroupInvitationDto MapInvitation(GroupInvitation i,
+        string? groupName, string? senderName)
     {
         string status = i.InvitationStatus ?? "";
         if (status == "Pending" && (!i.ExpiresAt.HasValue ||
@@ -382,10 +425,14 @@ public class GroupService : IGroupService
             status = "Expired";
         return new GroupInvitationDto
         {
-            InvitationId = i.InvitationId, GroupId = i.GroupId ?? 0,
+            InvitationId = i.InvitationId,
+            GroupId = i.GroupId ?? 0,
             SenderUserId = i.SenderUserId ?? 0,
             ReceiverUserId = i.ReceiverUserId ?? 0,
-            Status = status, ExpiresAt = i.ExpiresAt.HasValue ?
+            GroupName = groupName,
+            SenderName = senderName,
+            Status = status,
+            ExpiresAt = i.ExpiresAt.HasValue ?
                 DateTime.SpecifyKind(i.ExpiresAt.Value, DateTimeKind.Utc) : null
         };
     }
@@ -503,8 +550,11 @@ public class GroupService : IGroupService
     private static CoordinateDto? Point(decimal? lat, decimal? lon)
     {
         if (!lat.HasValue || !lon.HasValue) return null;
-        return new CoordinateDto { Latitude = (double)lat.Value,
-            Longitude = (double)lon.Value };
+        return new CoordinateDto
+        {
+            Latitude = (double)lat.Value,
+            Longitude = (double)lon.Value
+        };
     }
 
     private static bool ValidPoint(CoordinateDto? p)
@@ -539,7 +589,8 @@ public class GroupService : IGroupService
             throw new RideOperationException(404, "Route not found.");
         var schedule = new GroupSchedule
         {
-            GroupId = groupId, GroupRouteId = input.GroupRouteId,
+            GroupId = groupId,
+            GroupRouteId = input.GroupRouteId,
             DaysOfWeekMask = (byte)input.DaysOfWeekMask,
             DepartureTime = input.DepartureTime,
             WindowStartTime = input.WindowStartTime,
@@ -647,8 +698,11 @@ public class GroupService : IGroupService
         // Group IDs notification ke ride foreign keys mein nahi dalne.
         return _notifications.EnqueueAsync(new CreateNotificationDto
         {
-            UserId = userId, DedupKey = key, NotificationType = type,
-            Title = title, Message = message
+            UserId = userId,
+            DedupKey = key,
+            NotificationType = type,
+            Title = title,
+            Message = message
         });
     }
 
@@ -702,7 +756,8 @@ public class GroupService : IGroupService
                 r.DepartureTime!.Value.AddHours(5)) == day)
                 .Select(r => new GroupOccurrenceRideDto
                 {
-                    RideShareId = r.RideShareId, DriverUserId = r.DriverUserId,
+                    RideShareId = r.RideShareId,
+                    DriverUserId = r.DriverUserId,
                     DepartureUtc = DateTime.SpecifyKind(r.DepartureTime!.Value, DateTimeKind.Utc),
                     Status = r.RideStatus == "Scheduled" ? "Offered" : r.RideStatus!
                 }).ToList();

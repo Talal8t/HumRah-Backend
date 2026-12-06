@@ -1,5 +1,6 @@
 using fyp_Humrah.BusinessLogic.Matching;
 using fyp_Humrah.Models;
+using fyp_Humrah.Services.UserManagement.Profile;
 using fyp_Humrah.Services.CostSharing.CostAllocation;
 using Xunit;
 using HumRah.Routing;
@@ -8,6 +9,14 @@ namespace HumRah.Tests.Matching;
 
 public class Batch04CarpoolingTests
 {
+    [Fact]
+    public void EmptyPreferenceAgreementIsValid()
+    {
+        // Agar dono ne preference select nahi ki, khali agreement bhi valid hai.
+        Assert.True(PreferenceCompatibilityCalculator.IsGroupCompatible([[], []], [], 0));
+        Assert.Empty(PreferenceCompatibilityCalculator.ResolveBooleanAgreement([[], []], [], [])!);
+    }
+
     [Fact]
     public void DriverAloneCoversCost()
     {
@@ -71,14 +80,56 @@ public class Batch04CarpoolingTests
     }
 
     [Theory]
-    [InlineData(false, false, false)]
-    [InlineData(false, true, false)]
+    [InlineData(false, false, null)]
+    [InlineData(false, true, true)]
     [InlineData(true, false, false)]
     [InlineData(true, true, true)]
-    public void BothParticipantsMustAllowCompromise(bool first, bool second, bool expected)
+    public void FlexibleParticipantCanAcceptTheOtherValue(
+        bool driverFlexible, bool riderFlexible, bool? expectedAgreement)
     {
-        Assert.Equal(expected, PreferenceCompatibilityCalculator.AreCompatible(
-            new JourneyPreference { PreferenceId = 3, BooleanValue = true, AllowCompromise = first },
-            new JourneyPreference { PreferenceId = 3, BooleanValue = false, AllowCompromise = second }));
+        // AC gaari ki capability hai. Baqi preferences mein flexible user adjust kar sakta hai.
+        foreach (string code in JourneyPreferenceCatalog.AllowedCodes.Where(
+            code => code != "DRIVER_AC_AVAILABLE"))
+        {
+            var catalog = new Dictionary<int, Preference>
+            {
+                [1] = new() { PreferenceId = 1, PreferenceCode = code, ValueType = "Boolean" }
+            };
+            var driver = new JourneyPreference
+            {
+                PreferenceId = 1, BooleanValue = true, AllowCompromise = driverFlexible
+            };
+            var rider = new JourneyPreference
+            {
+                PreferenceId = 1, BooleanValue = false, AllowCompromise = riderFlexible
+            };
+
+            Assert.Equal(expectedAgreement.HasValue,
+                PreferenceCompatibilityCalculator.AreCompatible(driver, rider));
+            var agreement = PreferenceCompatibilityCalculator.ResolveBooleanAgreement(
+                [[driver], [rider]], catalog, []);
+            Assert.Equal(expectedAgreement, agreement?[1]);
+        }
+    }
+
+    [Fact]
+    public void AirConditioningUsesDriverCapabilityAndPreservesLockedAgreement()
+    {
+        var catalog = new Dictionary<int, Preference>
+        {
+            [1] = new() { PreferenceId = 1, PreferenceCode = "DRIVER_AC_AVAILABLE", ValueType = "Boolean" }
+        };
+        var driver = new JourneyPreference { PreferenceId = 1, BooleanValue = false, AllowCompromise = true };
+        var rider = new JourneyPreference { PreferenceId = 1, BooleanValue = true };
+
+        // Flexible driver bhi aisi AC availability promise nahi kar sakta jo gaari mein nahi hai.
+        Assert.Null(PreferenceCompatibilityCalculator.ResolveBooleanAgreement([[driver], [rider]], catalog, []));
+        Assert.Null(PreferenceCompatibilityCalculator.ResolveBooleanAgreement([[], [rider]], catalog, []));
+
+        rider.AllowCompromise = true;
+        Assert.False(PreferenceCompatibilityCalculator.ResolveBooleanAgreement([[driver], [rider]], catalog, [])![1]);
+        Assert.Empty(PreferenceCompatibilityCalculator.ResolveBooleanAgreement([[], [rider]], catalog, [])!);
+        Assert.Null(PreferenceCompatibilityCalculator.ResolveBooleanAgreement(
+            [[driver], [rider]], catalog, new Dictionary<int, bool> { [1] = true }));
     }
 }

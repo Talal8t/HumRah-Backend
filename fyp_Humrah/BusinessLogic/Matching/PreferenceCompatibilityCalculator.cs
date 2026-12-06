@@ -4,66 +4,240 @@ namespace fyp_Humrah.BusinessLogic.Matching
 {
     public static class PreferenceCompatibilityCalculator
     {
-        // Do logon ki aik preference compare karna
+        // ==========================================
+        // 1. COMPARE TWO PREFERENCES
+        // ==========================================
+
         public static bool AreCompatible(
             JourneyPreference first,
             JourneyPreference second)
         {
-            // Different preference types compare nahi karne
+            // Same preference ID honi chahiye
             if (first.PreferenceId != second.PreferenceId)
             {
                 return false;
             }
 
+            // Dono ki values compare karo
             bool sameValue =
                 first.BooleanValue == second.BooleanValue &&
                 first.NumberValue == second.NumberValue;
 
-            // Dono ki preference same hai
             if (sameValue)
             {
                 return true;
             }
 
-            // Different preference mein dono ki
-            // compromise permission honi chahiye
-            if (first.AllowCompromise &&
-                second.AllowCompromise)
-            {
-                return true;
-            }
-
-            // Kisi aik ki bhi strict preference violate hui
-            return false;
+            // Agar aik participant flexible hai
+            // to woh doosre ki preference accept kar sakta hai
+            return first.AllowCompromise ||
+                   second.AllowCompromise;
         }
 
-        public static Dictionary<int, bool>?
-    ResolveBooleanAgreement(
-        List<List<JourneyPreference>> participants,
-        Dictionary<int, Preference> catalog,
-        Dictionary<int, bool> lockedValues)
+
+        // ==========================================
+        // 2. VALIDATE GROUP PREFERENCES
+        // ==========================================
+
+        public static bool IsGroupCompatible(
+            List<List<JourneyPreference>> participants,
+            Dictionary<int, Preference> catalog,
+            int totalLuggageBags)
         {
-            // Purane confirmed agreements preserve karna
+            // smokingPreferenceId temporary parameter hai
+            // Existing service calls ko break nahi karna
+
+            if (participants.Count == 0 ||
+                totalLuggageBags < 0)
+            {
+                return false;
+            }
+
+            foreach (var preferences in participants)
+            {
+                // Duplicate preferences prevent karna
+                HashSet<int> ids = new HashSet<int>();
+
+                foreach (var preference in preferences)
+                {
+                    if (!preference.PreferenceId.HasValue)
+                    {
+                        return false;
+                    }
+
+                    int id = preference.PreferenceId.Value;
+
+                    // Preference valid aur unique honi chahiye
+                    if (!ids.Add(id) ||
+                        !catalog.TryGetValue(
+                            id,
+                            out var definition))
+                    {
+                        return false;
+                    }
+
+                    // Boolean preference validate karo
+                    if (definition.ValueType == "Boolean")
+                    {
+                        if (!preference.BooleanValue.HasValue ||
+                            preference.NumberValue.HasValue)
+                        {
+                            return false;
+                        }
+                    }
+
+                    // Existing numeric preferences support karo
+                    else if (definition.ValueType == "Number")
+                    {
+                        if (!preference.NumberValue.HasValue ||
+                            preference.NumberValue.Value < 0 ||
+                            preference.BooleanValue.HasValue)
+                        {
+                            return false;
+                        }
+
+                        // Purane luggage limits preserve karo
+                        if (definition.PreferenceCode ==
+                            "RIDER_MAX_LUGGAGE")
+                        {
+                            if (totalLuggageBags >
+                                preference.NumberValue.Value &&
+                                !preference.AllowCompromise)
+                            {
+                                return false;
+                            }
+                        }
+                        else if (!preference.AllowCompromise)
+                        {
+                            return false;
+                        }
+                    }
+
+                    else
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            // Tamam participants ka common agreement nikalo
+            var agreement = ResolveBooleanAgreement(
+                participants,
+                catalog,
+                new Dictionary<int, bool>()
+            );
+
+            // Null ka matlab preferences mein conflict hai
+            return agreement != null;
+        }
+
+
+        // ==========================================
+        // 3. RESOLVE COMMON BOOLEAN AGREEMENT
+        // ==========================================
+
+        public static Dictionary<int, bool>?
+            ResolveBooleanAgreement(
+                List<List<JourneyPreference>> participants,
+                Dictionary<int, Preference> catalog,
+                Dictionary<int, bool> lockedValues)
+        {
+            if (participants.Count == 0)
+            {
+                return null;
+            }
+
+            // Existing confirmed agreements preserve karo
             Dictionary<int, bool> agreement =
-                new Dictionary<int, bool>(
-                    lockedValues
+                new Dictionary<int, bool>(lockedValues);
+
+            // AC actual vehicle capability hai
+            var acDefinition = catalog.Values
+                .FirstOrDefault(p =>
+                    p.PreferenceCode == "DRIVER_AC_AVAILABLE"
                 );
 
-            // Pehle tamam strict preferences apply karna
+            int? acId = acDefinition?.PreferenceId;
+
+            if (acId.HasValue)
+            {
+                // Participants list mein driver pehle hoga
+                var driverAc = participants[0]
+                    .FirstOrDefault(p =>
+                        p.PreferenceId == acId.Value
+                    );
+
+                if (driverAc != null)
+                {
+                    if (!driverAc.BooleanValue.HasValue)
+                    {
+                        return null;
+                    }
+
+                    bool available =
+                        driverAc.BooleanValue.Value;
+
+                    // Confirmed AC agreement change nahi karna
+                    if (agreement.TryGetValue(
+                            acId.Value,
+                            out bool existingAc) &&
+                        existingAc != available)
+                    {
+                        return null;
+                    }
+
+                    agreement[acId.Value] = available;
+                }
+            }
+
+            // ======================================
+            // PEHLE STRICT PREFERENCES APPLY KARO
+            // ======================================
+
             foreach (var person in participants)
             {
                 foreach (var preference in person)
                 {
-                    int id = preference.PreferenceId!.Value;
+                    if (!preference.PreferenceId.HasValue)
+                    {
+                        return null;
+                    }
 
-                    if (catalog[id].ValueType != "Boolean" ||
-                        preference.AllowCompromise)
+                    int id = preference.PreferenceId.Value;
+
+                    if (!catalog.TryGetValue(
+                            id,
+                            out var definition))
+                    {
+                        return null;
+                    }
+
+                    if (definition.ValueType != "Boolean")
                     {
                         continue;
                     }
 
+                    if (!preference.BooleanValue.HasValue ||
+                        preference.NumberValue.HasValue)
+                    {
+                        return null;
+                    }
+
+                    // Flexible preference baad mein handle hogi
+                    if (preference.AllowCompromise)
+                    {
+                        continue;
+                    }
+
+                    // Unconfirmed AC capability promise nahi karni
+                    if (acId == id &&
+                        !agreement.ContainsKey(id))
+                    {
+                        return null;
+                    }
+
                     bool value =
-                        preference.BooleanValue!.Value;
+                        preference.BooleanValue.Value;
 
                     // Strict preference existing agreement
                     // se conflict nahi karni chahiye
@@ -79,8 +253,10 @@ namespace fyp_Humrah.BusinessLogic.Matching
                 }
             }
 
-            // Agar sab flexible hain toh driver ki preference
-            // ko pehli priority dena
+            // ======================================
+            // AB FLEXIBLE PREFERENCES APPLY KARO
+            // ======================================
+
             foreach (var person in participants)
             {
                 foreach (var preference in person)
@@ -92,183 +268,28 @@ namespace fyp_Humrah.BusinessLogic.Matching
                         continue;
                     }
 
-                    if (!agreement.ContainsKey(id))
+                    // AC unknown ho to availability assume na karo
+                    if (acId == id &&
+                        !agreement.ContainsKey(id))
                     {
-                        agreement[id] =
-                            preference.BooleanValue!.Value;
+                        continue;
                     }
+
+                    // Existing strict ya locked value change nahi karna
+                    if (agreement.ContainsKey(id))
+                    {
+                        continue;
+                    }
+
+                    // Driver first hai, isliye uski flexible
+                    // preference ko initial priority milegi
+                    agreement[id] =
+                        preference.BooleanValue!.Value;
                 }
             }
 
+            // Empty dictionary bhi valid agreement ho sakti hai
             return agreement;
-        }
-        // Tamam passengers aur driver ki compatibility
-        public static bool IsGroupCompatible(
-            List<List<JourneyPreference>> participants,
-            Dictionary<int, Preference> catalog,
-            int smokingPreferenceId,
-            int totalLuggageBags)
-        {
-            // Har participant ki preference validate karna
-            foreach (var preferences in participants)
-            {
-                // Smoking preference explicit honi chahiye
-                bool hasSmokingPreference = preferences.Any(p =>
-                    p.PreferenceId == smokingPreferenceId &&
-                    p.BooleanValue.HasValue &&
-                    !p.NumberValue.HasValue
-                );
-
-                if (!hasSmokingPreference)
-                {
-                    return false;
-                }
-
-                // Duplicate preferences prevent karna
-                HashSet<int> ids = new HashSet<int>();
-
-                foreach (var preference in preferences)
-                {
-                    if (!preference.PreferenceId.HasValue)
-                    {
-                        return false;
-                    }
-
-                    int id = preference.PreferenceId.Value;
-
-                    if (!ids.Add(id) ||
-                        !catalog.TryGetValue(
-                            id,
-                            out var definition))
-                    {
-                        return false;
-                    }
-
-                    // Boolean preference validate karna
-                    if (definition.ValueType == "Boolean")
-                    {
-                        if (!preference.BooleanValue.HasValue ||
-                            preference.NumberValue.HasValue)
-                        {
-                            return false;
-                        }
-                    }
-                    else if (definition.ValueType == "Number")
-                    {
-                        if (!preference.NumberValue.HasValue ||
-                            preference.NumberValue.Value < 0 ||
-                            preference.BooleanValue.HasValue)
-                        {
-                            return false;
-                        }
-
-                        // Maximum luggage preference ko
-                        // upper limit ke taur par check karna
-                        if (definition.PreferenceCode ==
-                            "RIDER_MAX_LUGGAGE")
-                        {
-                            if (totalLuggageBags >
-                                preference.NumberValue.Value &&
-                                !preference.AllowCompromise)
-                            {
-                                return false;
-                            }
-                        }
-                        else if (!preference.AllowCompromise)
-                        {
-                            // Unknown strict numeric rule
-                            // ko silently ignore nahi karna
-                            return false;
-                        }
-                    }
-                    else
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            // Har participant ko har doosre participant
-            // ke saath compare karna
-            for (int i = 0; i < participants.Count; i++)
-            {
-                for (int j = i + 1;
-                    j < participants.Count;
-                    j++)
-                {
-                    if (!ComparePreferenceLists(
-                        participants[i],
-                        participants[j],
-                        catalog))
-                    {
-                        return false;
-                    }
-                }
-            }
-
-            return true;
-        }
-
-
-        // Do participants ki Boolean preferences compare karna
-        private static bool ComparePreferenceLists(
-            List<JourneyPreference> first,
-            List<JourneyPreference> second,
-            Dictionary<int, Preference> catalog)
-        {
-            foreach (var item in first)
-            {
-                int id = item.PreferenceId!.Value;
-
-                // Numeric limits alag check ho chuki hain
-                if (catalog[id].ValueType != "Boolean")
-                {
-                    continue;
-                }
-
-                var other = second.FirstOrDefault(p =>
-                    p.PreferenceId == id
-                );
-
-                // Missing preference strict consent nahi hai
-                if (other == null)
-                {
-                    if (!item.AllowCompromise)
-                    {
-                        return false;
-                    }
-
-                    continue;
-                }
-
-                if (!AreCompatible(item, other))
-                {
-                    return false;
-                }
-            }
-
-            // Second participant ki woh preferences
-            // check karna jo first mein available nahi
-            foreach (var item in second)
-            {
-                int id = item.PreferenceId!.Value;
-
-                if (catalog[id].ValueType != "Boolean")
-                {
-                    continue;
-                }
-
-                bool exists = first.Any(p =>
-                    p.PreferenceId == id
-                );
-
-                if (!exists && !item.AllowCompromise)
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
     }
 }

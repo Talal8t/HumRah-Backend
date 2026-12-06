@@ -10,16 +10,19 @@ public partial class customDbContext : DbContext
     public customDbContext(DbContextOptions<customDbContext> options,
         Microsoft.Extensions.Options.IOptions<fyp_Humrah.DTOs.Messaging.MessageIdempotencyOptions>? messaging = null,
         Microsoft.Extensions.Options.IOptions<fyp_Humrah.DTOs.Vehicle.VehicleManagementOptions>? vehicles = null,
-        Microsoft.Extensions.Options.IOptions<fyp_Humrah.Services.Common.RideSharing.JourneyShareOptions>? sharing = null)
+        Microsoft.Extensions.Options.IOptions<fyp_Humrah.Services.Common.RideSharing.JourneyShareOptions>? sharing = null,
+        Microsoft.Extensions.Options.IOptions<fyp_Humrah.DTOs.Matching.MatchingOptions>? matching = null)
         : base(options)
     {
         MessageIdempotencyEnabled = messaging?.Value.Enabled == true;
         VehicleManagementEnabled = vehicles?.Value.Enabled == true;
         JourneySharingEnabled = sharing?.Value.Enabled == true;
+        IndividualRiderFlexibilityEnabled = matching?.Value.IndividualRiderFlexibilityEnabled == true;
     }
     public bool MessageIdempotencyEnabled { get; }
     public bool VehicleManagementEnabled { get; }
     public bool JourneySharingEnabled { get; }
+    public bool IndividualRiderFlexibilityEnabled { get; }
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         // Flag cache key mein hai; legacy schema missing column query nahi karegi.
@@ -601,6 +604,10 @@ public partial class customDbContext : DbContext
             entity.HasKey(e => e.TripPlanId);
 
             entity.ToTable("RiderTripPlan");
+
+            // Purani database mein column na ho toh EF isay query nahin karega.
+            if (!IndividualRiderFlexibilityEnabled)
+                entity.Ignore(e => e.RiderLocationFlexibilityMeters);
 
             entity.HasIndex(e => new { e.TripPlanId, e.UserId }, "UQ_RiderTripPlan_TripPlanId_UserId").IsUnique();
 

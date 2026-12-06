@@ -17,13 +17,12 @@ namespace fyp_Humrah.DTOs.RideRequest
         public byte[] RideRowVersion { get; set; }
             = Array.Empty<byte>();
 
-        // Sender ne jo journey conditions accept ki hain
         [Required]
         public Dictionary<int, bool> AcceptedPreferenceAgreement
         {
             get;
             set;
-        } = new Dictionary<int, bool>();
+        } = null!;
 
         // Sirf rider apna maximum payable amount accept karega
         public decimal? MaximumAcceptedAmount { get; set; }

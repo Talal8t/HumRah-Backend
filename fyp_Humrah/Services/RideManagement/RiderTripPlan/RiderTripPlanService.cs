@@ -1,10 +1,14 @@
 using fyp_Humrah.Infrastructure;
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.DriverRide;
+using fyp_Humrah.DTOs.Matching;
 using fyp_Humrah.DTOs.RideLifecycle;
 using fyp_Humrah.DTOs.RiderTripPlan;
 using fyp_Humrah.Models;
 using fyp_Humrah.Services.RideManagement.DriverRide;
+using fyp_Humrah.Services.RideManagement.RideLifecycle;
+using fyp_Humrah.Services.Common.Notifications;
+using fyp_Humrah.Services.Common.RealTime;
 using HumRah.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -18,11 +22,22 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
     {
         private readonly customDbContext _db;
         private readonly JourneyTimingOptions _timing;
+        private readonly MatchingOptions _matching;
 
-        public RiderTripPlanService(customDbContext db, IOptions<JourneyTimingOptions> timing)
+        private readonly RideLifecycleService _lifecycle;
+        private readonly RideNotificationService _notifications;
+        private readonly IRealtimeService _realtime;
+
+        public RiderTripPlanService(customDbContext db, IOptions<JourneyTimingOptions> timing,
+            RideLifecycleService lifecycle, RideNotificationService notifications,
+            IRealtimeService realtime, IOptions<MatchingOptions>? matching = null)
         {
             _db = db;
+            _lifecycle = lifecycle;
+            _notifications = notifications;
+            _realtime = realtime;
             _timing = timing.Value;
+            _matching = matching?.Value ?? new MatchingOptions();
         }
 
 
@@ -232,51 +247,94 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                 int userId,
                 int tripPlanId)
         {
-            using var transaction =
-                await _db.Database.BeginTransactionAsync(
-                    IsolationLevel.Serializable
-                );
-            if (tripPlanId > 0)
-                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
-                    [(HumrahWriteCoordinator.ResourceKind.User, userId),
-                     (HumrahWriteCoordinator.ResourceKind.TripPlan, tripPlanId)]);
-            else
-                await HumrahWriteCoordinator.AcquireResourcesAsync(_db,
-                    [(HumrahWriteCoordinator.ResourceKind.User, userId)]);
-
-            // Ownership ke saath plan retrieve karna
-            var plan = await _db.Set<TripPlanEntity>()
-                .FirstOrDefaultAsync(p =>
-                    p.TripPlanId == tripPlanId &&
-                    p.UserId == userId
-                );
-
-            if (plan == null)
-            {
+            if (tripPlanId <= 0 || !await _db.Set<TripPlanEntity>()
+                .AnyAsync(p => p.TripPlanId == tripPlanId && p.UserId == userId))
                 return false;
-            }
 
-            // Agar plan pehle se cancel hai
+            var keys = await ReadCancellationKeysAsync(userId, tripPlanId);
+            await using var transaction = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
+
+            var plan = await _db.Set<TripPlanEntity>()
+                .SingleOrDefaultAsync(p => p.TripPlanId == tripPlanId && p.UserId == userId);
+            if (plan == null)
+                return false;
             if (plan.PlanStatus == "Cancelled")
-            {
                 return true;
+
+            // Acceptance ne ride ya participants badle hon toh nayi keys ke saath retry chahiye.
+            if (!(await ReadCancellationKeysAsync(userId, tripPlanId)).SetEquals(keys))
+                throw new RideOperationException(409, "Trip plan requests changed. Refresh and try again.");
+
+            var requests = await OpenRequests(userId, tripPlanId)
+                .Include(r => r.RideShare)
+                .Include(r => r.RideBookings)
+                .OrderBy(r => r.RequestId)
+                .ToListAsync();
+
+            if (plan.PlanStatus != "Active" &&
+                (plan.PlanStatus != "Matched" || !requests.Any(r => r.RequestStatus == "Accepted")))
+                throw new RideOperationException(409, "Trip plan cannot be cancelled at this stage.");
+
+            var cancelledBookings = new List<(int RideId, int BookingId)>();
+            var closedRequests = new List<int>();
+
+            // Pehle booking ke lifecycle rules apply karo. Failure par sab changes rollback honge.
+            foreach (var request in requests.Where(r => r.RequestStatus == "Accepted"))
+            {
+                if (request.RideShareId is not int rideId || request.RideBookings.Count != 1)
+                    throw new RideOperationException(409, "Associated booking is invalid.");
+
+                var booking = request.RideBookings.Single();
+                await _lifecycle.CancelTripPlanBookingAsync(userId, rideId, booking);
+                cancelledBookings.Add((rideId, booking.BookingId));
+                closedRequests.Add(request.RequestId);
             }
 
-            // Active status verify karna
-            ValidateActivePlan(plan);
+            foreach (var request in requests.Where(r => r.RequestStatus == "Pending"))
+            {
+                // Apni request withdraw karo aur driver ki invitation decline karo.
+                bool outgoing = request.InitiatedByUserId == userId;
+                request.RequestStatus = outgoing ? "Cancelled" : "Rejected";
+                await _notifications.RequestAsync(request, request.RideShare, outgoing ? "cancelled" : "rejected");
+                closedRequests.Add(request.RequestId);
+            }
 
-            // Existing requests check karna
-            await EnsureNoRideRequestsAsync(plan);
-
-            // Record delete nahi karna
-            // Sirf status cancelled karna
+            // Booking cancellation plan ko wapas Active kar sakti hai. Final state yahan set karo.
             plan.PlanStatus = "Cancelled";
-
             await _db.SaveChangesAsync();
-
             await transaction.CommitAsync();
 
+            // SignalR clients commit ke baad fresh state read karenge.
+            foreach (var booking in cancelledBookings)
+                await _realtime.LifecycleChangedAsync(booking.RideId, booking.BookingId);
+            foreach (int requestId in closedRequests)
+                await _realtime.RequestChangedAsync(requestId);
+
             return true;
+        }
+
+        private IQueryable<RideRequest> OpenRequests(int userId, int tripPlanId)
+        {
+            return _db.Set<RideRequest>().Where(r => r.TripPlanId == tripPlanId &&
+                r.RiderUserId == userId && (r.RequestStatus == "Pending" || r.RequestStatus == "Accepted"));
+        }
+
+        private async Task<HashSet<(HumrahWriteCoordinator.ResourceKind, int)>> ReadCancellationKeysAsync(
+            int userId, int tripPlanId)
+        {
+            var keys = new HashSet<(HumrahWriteCoordinator.ResourceKind, int)>
+            {
+                (HumrahWriteCoordinator.ResourceKind.User, userId),
+                (HumrahWriteCoordinator.ResourceKind.TripPlan, tripPlanId)
+            };
+            var rideIds = await OpenRequests(userId, tripPlanId).AsNoTracking()
+                .Where(r => r.RideShareId.HasValue).Select(r => r.RideShareId!.Value)
+                .Distinct().ToListAsync();
+            foreach (int rideId in rideIds)
+                keys.UnionWith(await _lifecycle.ReadJourneyKeysAsync(userId, rideId));
+
+            return keys;
         }
 
 
@@ -284,9 +342,20 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
         // 6. VALIDATE REQUEST
         // ==========================================
 
-        private static void ValidateRequest(
+        private void ValidateRequest(
             CreateTripPlanDto request)
         {
+            if (request.RiderLocationFlexibilityMeters is double flexibility)
+            {
+                if (!double.IsFinite(flexibility) || flexibility < 0 ||
+                    flexibility > _matching.MaximumRiderLocationFlexibilityMeters)
+                    throw new RideOperationException(400,
+                        $"Rider location flexibility must be between 0 and {_matching.MaximumRiderLocationFlexibilityMeters:g} metres.");
+
+                if (!_db.IndividualRiderFlexibilityEnabled)
+                    throw new RideOperationException(503, "Individual rider location flexibility is not enabled.");
+            }
+
             // Origin name validate karna
             if (string.IsNullOrWhiteSpace(request.Origin) ||
                 request.Origin.Length > 200)
@@ -422,15 +491,23 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
         // ==========================================
 
         private async Task ValidatePreferencesAsync(
-            int userId,
-            CreateTripPlanDto request)
+    int userId,
+    CreateTripPlanDto request)
         {
-            // Duplicate preference IDs check karne ke liye
-            HashSet<int> usedIds =
-                new HashSet<int>();
+            if (request.Preferences == null)
+            {
+                throw new RideOperationException(
+                    400,
+                    "Invalid preferences."
+                );
+            }
+
+            // Duplicate preference IDs check karna
+            HashSet<int> usedIds = new HashSet<int>();
 
             foreach (var input in request.Preferences)
             {
+                // Invalid aur duplicate preference reject karo
                 if (input == null ||
                     input.PreferenceId <= 0 ||
                     !usedIds.Add(input.PreferenceId))
@@ -441,15 +518,13 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                     );
                 }
 
-                // Preference database se retrieve karna
-                var preference =
-                    await _db.Set<Preference>()
-                        .FirstOrDefaultAsync(p =>
-                            p.PreferenceId ==
-                                input.PreferenceId &&
-                            (p.CreatedByUserId == null ||
-                             p.CreatedByUserId == userId)
-                        );
+                // Database se actual preference retrieve karo
+                var preference = await _db.Set<Preference>()
+                    .FirstOrDefaultAsync(p =>
+                        p.PreferenceId == input.PreferenceId &&
+                        (p.CreatedByUserId == null ||
+                         p.CreatedByUserId == userId)
+                    );
 
                 if (preference == null)
                 {
@@ -459,7 +534,7 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                     );
                 }
 
-                // Boolean preference validate karna
+                // Boolean type preference
                 if (preference.ValueType == "Boolean")
                 {
                     if (!input.BooleanValue.HasValue ||
@@ -472,7 +547,7 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                     }
                 }
 
-                // Number preference validate karna
+                // Numeric type preference
                 else if (preference.ValueType == "Number")
                 {
                     if (!input.NumberValue.HasValue ||
@@ -493,33 +568,30 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                         "Unsupported preference type."
                     );
                 }
-                // Smoking preference ki ID database se lena
-                int smokingPreferenceId = await _db.Set<Preference>()
-                    .Where(p =>
-                        p.PreferenceCode == "JOURNEY_SMOKING_ALLOWED" &&
-                        p.CreatedByUserId == null)
-                    .Select(p => p.PreferenceId)
-                    .SingleOrDefaultAsync();
-
-                if (smokingPreferenceId == 0)
-                {
-                    throw new RideOperationException(
-                        503,
-                        "Smoking preference is not configured."
-                    );
-                }
-
-                // Driver ya rider ne smoking preference select ki hai
-                if (!usedIds.Contains(smokingPreferenceId))
-                {
-                    throw new RideOperationException(
-                        400,
-                        "Smoking preference is required."
-                    );
-                }
             }
-        }
 
+        }
+        public async Task<int> GetSmokingPreferenceIdAsync()
+        {
+            // Global smoking preference ki actual ID lo
+            int preferenceId = await _db.Set<Preference>()
+                .Where(p =>
+                    p.PreferenceCode == "JOURNEY_SMOKING_ALLOWED" &&
+                    p.CreatedByUserId == null &&
+                    p.ValueType == "Boolean")
+                .Select(p => p.PreferenceId)
+                .SingleOrDefaultAsync();
+
+            if (preferenceId == 0)
+            {
+                throw new RideOperationException(
+                    503,
+                    "Smoking preference is not configured."
+                );
+            }
+
+            return preferenceId;
+        }
 
         // ==========================================
         // 8. SET TRIP PLAN DETAILS
@@ -569,6 +641,10 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
                 (request.ExpiresAt ??
                  request.DepartureWindowEnd.Value)
                     .UtcDateTime;
+
+            // Omit karne par existing selection barqarar hai, zero bhi valid value hai.
+            if (request.RiderLocationFlexibilityMeters.HasValue)
+                plan.RiderLocationFlexibilityMeters = request.RiderLocationFlexibilityMeters;
 
             plan.RequiredSeats =
                 request.RequiredSeats;
@@ -648,7 +724,7 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
         private async Task EnsureNoRideRequestsAsync(
             TripPlanEntity plan)
         {
-            // Check karna ke plan par request bani hui hai
+            // Edit ke liye historical requests bhi plan ki original details protect karti hain.
             bool hasRequests =
                 await _db.Set<TripPlanEntity>()
                     .AnyAsync(p =>
@@ -743,6 +819,7 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
             result.CreatedAt =
                 ReadUtcTime(plan.CreatedAt);
 
+            result.RiderLocationFlexibilityMeters = plan.RiderLocationFlexibilityMeters;
             result.RequiredSeats =
                 plan.RequiredSeats ?? 0;
 

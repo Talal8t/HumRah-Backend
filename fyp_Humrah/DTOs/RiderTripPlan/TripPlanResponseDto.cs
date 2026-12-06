@@ -41,6 +41,8 @@ namespace fyp_Humrah.DTOs.RiderTripPlan
         // Seats aur luggage information
         public int RequiredSeats { get; set; }
 
+        public double? RiderLocationFlexibilityMeters { get; set; }
+
         public short LuggageBags { get; set; }
 
         // Trip plan ka current status

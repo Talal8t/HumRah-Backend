@@ -1,3 +1,5 @@
+using fyp_Humrah.Services.VehicleManagement;
+using fyp_Humrah.DTOs.Matching;
 using fyp_Humrah.Infrastructure;
 using fyp_Humrah.Data;
 using fyp_Humrah.DTOs.DriverRide;
@@ -23,7 +25,8 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
         // Existing database context use karna
         private readonly customDbContext _db;
         private readonly ICostEstimationService _costEstimation;
-        private readonly IRoutingService _routingService;
+        private readonly PlannedStopRouteService _routes;
+        private readonly MatchingOptions _limits;
 
         private readonly IProfileService _profileService;
         private readonly JourneyTimingOptions _timing;
@@ -40,7 +43,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
 
         public DriverRideService(
             customDbContext db,
-            IRoutingService routingService,
+            PlannedStopRouteService routes, IOptions<MatchingOptions> limits,
             IProfileService profileService,
             ICostEstimationService costEstimation, IOptions<JourneyTimingOptions> timing,
             IRealtimeService realtime,
@@ -50,7 +53,8 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
         {
             _db = db;
             _timing = timing.Value;
-            _routingService = routingService;
+            _routes = routes;
+            _limits = limits.Value;
 
             _profileService = profileService;
 
@@ -144,7 +148,8 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 foreach (int memberId in memberIds)
                     await _notifications.EnqueueAsync(new CreateNotificationDto
                     {
-                        UserId = memberId, RideShareId = ride.RideShareId,
+                        UserId = memberId,
+                        RideShareId = ride.RideShareId,
                         NotificationType = "GroupRideOffered",
                         DedupKey = $"group-ride:{ride.RideShareId}:{memberId}",
                         Title = "Group ride offered",
@@ -481,7 +486,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 throw new RideOperationException(409, "You already offered this schedule for the day.");
         }
 
-        private static void ValidateRequest(
+        private void ValidateRequest(
             PublishRideRequestDto request)
         {
             if (string.IsNullOrWhiteSpace(request.Origin) ||
@@ -557,15 +562,16 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 );
             }
 
-            if (request.LuggageCapacity < 0 ||
-                request.DetourToleranceKm < 0 ||
-                request.DetourToleranceKm > 100)
-            {
-                throw new RideOperationException(
-                    400,
-                    "Invalid luggage or detour tolerance."
-                );
-            }
+            if (request.LuggageCapacity < 0)
+                throw new RideOperationException(400, "Invalid luggage capacity.");
+
+            request.DetourToleranceKm ??= _limits.DefaultDriverDetourKm;
+            if (request.DetourToleranceKm < 0 || request.DetourToleranceKm > _limits.MaximumDriverDetourKm)
+                throw new RideOperationException(400,
+                    $"Driver detour tolerance must be between 0 and {_limits.MaximumDriverDetourKm:g} km.");
+
+            if (request.BaselineRouteIndex < 0)
+                throw new RideOperationException(400, "Baseline route index must be non-negative.");
 
             if (request.Stopovers == null ||
                 request.Stopovers.Count > 5)
@@ -674,7 +680,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
             PublishRideRequestDto request)
         {
             // Vehicle logged-in driver ki honi chahiye
-            var vehicle = await _db.Vehicles
+            var vehicle = await VehicleEligibility.Query(_db)
                 .FirstOrDefaultAsync(v =>
                     v.VehicleId == request.VehicleId &&
                     v.UserId == userId
@@ -694,6 +700,13 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                     403,
                     "Vehicle is not verified."
                 );
+            }
+
+            // Purani gaari ka type null ho sakta hai. Legacy capacity ko Car ki had se check karo.
+            if (!VehicleEligibility.ValidTypeAndCapacity(
+                    vehicle.VehicleType ?? "Car", vehicle.PassengerCapacity))
+            {
+                throw new RideOperationException(400, "Vehicle type or passenger capacity is invalid.");
             }
 
             // Passenger capacity check karna
@@ -740,8 +753,8 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
         // ==========================================
 
         private async Task ValidatePreferencesAsync(
-            int userId,
-            PublishRideRequestDto request)
+    int userId,
+    PublishRideRequestDto request)
         {
             if (request.Preferences == null)
             {
@@ -751,11 +764,13 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 );
             }
 
-            var usedIds = new HashSet<int>();
+            HashSet<int> usedIds = new HashSet<int>();
 
             foreach (var item in request.Preferences)
             {
+                // Invalid ya duplicate preference check karo
                 if (item == null ||
+                    item.PreferenceId <= 0 ||
                     !usedIds.Add(item.PreferenceId))
                 {
                     throw new RideOperationException(
@@ -764,7 +779,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                     );
                 }
 
-                // Database se preference retrieve karna
+                // Master preference table se definition lo
                 var preference = await _db.Preferences
                     .FirstOrDefaultAsync(p =>
                         p.PreferenceId == item.PreferenceId &&
@@ -780,7 +795,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                     );
                 }
 
-                // Boolean preference validate karna
+                // Boolean preference
                 if (preference.ValueType == "Boolean")
                 {
                     if (!item.BooleanValue.HasValue ||
@@ -792,7 +807,8 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                         );
                     }
                 }
-                // Numeric preference validate karna
+
+                // Numeric preference
                 else if (preference.ValueType == "Number")
                 {
                     if (!item.NumberValue.HasValue ||
@@ -805,6 +821,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                         );
                     }
                 }
+
                 else
                 {
                     throw new RideOperationException(
@@ -812,31 +829,9 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                         "Unsupported preference type."
                     );
                 }
-                // Smoking preference ki ID database se lena
-                int smokingPreferenceId = await _db.Set<Preference>()
-                    .Where(p =>
-                        p.PreferenceCode == "JOURNEY_SMOKING_ALLOWED" &&
-                        p.CreatedByUserId == null)
-                    .Select(p => p.PreferenceId)
-                    .SingleOrDefaultAsync();
-
-                if (smokingPreferenceId == 0)
-                {
-                    throw new RideOperationException(
-                        503,
-                        "Smoking preference is not configured."
-                    );
-                }
-
-                // Driver ya rider ne smoking preference select ki hai
-                if (!usedIds.Contains(smokingPreferenceId))
-                {
-                    throw new RideOperationException(
-                        400,
-                        "Smoking preference is required."
-                    );
-                }
             }
+
+           
         }
 
 
@@ -856,6 +851,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
             routeRequest.Destination = request.DropOff;
 
             routeRequest.IncludeAlternatives = true;
+            routeRequest.BaselineRouteIndex = request.BaselineRouteIndex;
 
             routeRequest.Stopovers =
                 new List<CoordinateDto?>();
@@ -869,7 +865,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
 
             // OSRM se trusted route data lena
             RouteResponseDto result =
-                await _routingService.GetRoutesAsync(
+                await _routes.GetRoutesAsync(
                     routeRequest
                 );
 
@@ -943,7 +939,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
         // 12. SET MAIN RIDE DETAILS
         // ==========================================
 
-        private  void SetRideDetails(
+        private void SetRideDetails(
             RideShare ride,
             PublishRideRequestDto request,
             RouteOptionDto route)
@@ -989,7 +985,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
                 request.LuggageCapacity;
 
             ride.DetourToleranceKm = Math.Round(
-                request.DetourToleranceKm,
+                request.DetourToleranceKm!.Value,
                 2
             );
 
@@ -1323,7 +1319,7 @@ namespace fyp_Humrah.Services.RideManagement.DriverRide
 
                         NumberValue =
                             preference.NumberValue,
-                        AllowCompromise=preference.AllowCompromise,
+                        AllowCompromise = preference.AllowCompromise,
                     }
                 );
             }

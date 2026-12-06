@@ -51,6 +51,8 @@ namespace fyp_Humrah.DTOs.RiderTripPlan
         [Range(1, 10)]
         public int RequiredSeats { get; set; }
 
+        public double? RiderLocationFlexibilityMeters { get; set; }
+
         // Rider ke luggage bags
         [Range(0, short.MaxValue)]
         public short LuggageBags { get; set; }

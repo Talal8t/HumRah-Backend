@@ -15,7 +15,7 @@ namespace fyp_Humrah.DTOs.Booking
         {
             get;
             set;
-        } = new Dictionary<int, bool>();
+        } = null!;
 
         // Driver invitation accept karne par rider
         // apni maximum contribution select karega

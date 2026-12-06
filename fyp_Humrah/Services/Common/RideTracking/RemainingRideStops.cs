@@ -16,7 +16,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
             var stops = await db.Set<Stopover>()
                 .AsNoTracking()
                 .Where(s => s.RideShareId == rideId)
-                .OrderBy(s => s.StopOrder)
+                .OrderBy(s => s.RouteKm)
                 .ThenBy(s => s.StopoverId)
                 .ToListAsync();
 
@@ -25,32 +25,55 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 .Where(b => b.RideShareId == rideId)
                 .ToDictionaryAsync(b => b.BookingId);
 
-            // Driver ke complete ho chuke intermediate stops
+            // Manual completion aur passenger action se retire huay optional stops alag parhna
             var eventData = await db.Set<RideEvent>()
                 .AsNoTracking()
                 .Where(e => e.RideShareId == rideId &&
-                    e.BookingId == null &&
-                    e.EventType == "DriverStopCompleted")
-                .Select(e => e.EventDataJson)
+                    ((e.BookingId == null && e.EventType == "DriverStopCompleted") ||
+                     (e.BookingId != null &&
+                      (e.EventType == "DriverArrived" ||
+                       e.EventType == "PassengerPickedUp" ||
+                       e.EventType == "PassengerDroppedOff")) ||
+                     (e.BookingId == null && (e.EventType == "RideCompleted" ||
+                       e.EventType == "DriverWaypointRetired"))))
+                .Select(e => new { e.EventType, e.EventDataJson })
                 .ToListAsync();
 
-            HashSet<int> completedDriverStops = new();
-            foreach (var json in eventData)
+            HashSet<int> inactiveDriverStops = new();
+            foreach (var item in eventData)
             {
-                if (string.IsNullOrWhiteSpace(json))
-                    throw InvalidStops();
+                bool manualCompletion = item.EventType == "DriverStopCompleted";
+                if (string.IsNullOrWhiteSpace(item.EventDataJson))
+                {
+                    // Purane passenger events mein retirement metadata nahin hota.
+                    if (manualCompletion) throw InvalidStops();
+                    continue;
+                }
 
                 try
                 {
-                    using var document = JsonDocument.Parse(json);
-                    if (document.RootElement.ValueKind !=
-                            JsonValueKind.Object ||
-                        !document.RootElement.TryGetProperty(
-                            "stopoverId", out var value) ||
-                        !value.TryGetInt32(out int id) || id <= 0)
-                        throw InvalidStops();
+                    using var document = JsonDocument.Parse(item.EventDataJson);
+                    var data = document.RootElement;
+                    if (data.ValueKind != JsonValueKind.Object) throw InvalidStops();
 
-                    completedDriverStops.Add(id);
+                    if (manualCompletion)
+                    {
+                        if (!data.TryGetProperty("stopoverId", out var value) ||
+                            !value.TryGetInt32(out int id) || id <= 0)
+                            throw InvalidStops();
+                        inactiveDriverStops.Add(id);
+                    }
+                    else if (data.TryGetProperty("retiredDriverStopIds", out var retired))
+                    {
+                        // Retire ka matlab route se hataana hai, physically visit karna nahin.
+                        if (retired.ValueKind != JsonValueKind.Array) throw InvalidStops();
+                        foreach (var value in retired.EnumerateArray())
+                        {
+                            if (!value.TryGetInt32(out int id) || id <= 0)
+                                throw InvalidStops();
+                            inactiveDriverStops.Add(id);
+                        }
+                    }
                 }
                 catch (JsonException)
                 {
@@ -94,7 +117,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
                     if (stop.StopType != "DriverStop")
                         throw InvalidStops();
 
-                    if (!completedDriverStops.Contains(stop.StopoverId))
+                    if (!inactiveDriverStops.Contains(stop.StopoverId))
                         remaining.Add(stop);
 
                     continue;

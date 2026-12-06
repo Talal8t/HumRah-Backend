@@ -57,7 +57,10 @@ namespace fyp_Humrah.DTOs.DriverRide
 
         // Driver kitna extra fasla travel kar sakta hai
         [Range(0, 100)]
-        public decimal DetourToleranceKm { get; set; }
+        public decimal? DetourToleranceKm { get; set; }
+
+        // Stops ke saath wohi original alternative index bhejo jo preview mein use hua.
+        public int BaselineRouteIndex { get; set; }
 
         // Ride ke specific preferences
         public List<RidePreferenceInputDto> Preferences { get; set; }

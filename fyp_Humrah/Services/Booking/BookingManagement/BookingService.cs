@@ -94,11 +94,10 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
                 AcceptBookingDto input,
                 CancellationToken cancellationToken = default)
         {
-            // Basic input validate karna
+            // Booking acceptance information validate karo
             if (input.RideRowVersion == null ||
                 input.RideRowVersion.Length != 8 ||
-                input.AcceptedPreferenceAgreement == null ||
-                input.AcceptedPreferenceAgreement.Count == 0)
+                input.AcceptedPreferenceAgreement == null)
             {
                 throw new RideOperationException(
                     400,
@@ -706,10 +705,9 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
                     AsUtc(booking.DropoffTime),
 
                 SeatNumbers = seatNumbers,
-
-                PreferenceAgreement = ReadAgreement(
-                    request.PreferenceAgreementJson
-                ),
+                PreferenceAgreement = ReadAgreementForDisplay(
+    request.PreferenceAgreementJson
+),
 
                 EstimatedAmount =
                     cost?.EstimatedAmount,
@@ -1163,9 +1161,11 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
         // 13. PREFERENCE AGREEMENT HELPERS
         // ==========================================
 
+        // Database mein saved agreement retrieve karo
         private static Dictionary<int, bool> ReadAgreement(
             string? json)
         {
+            // Missing agreement reject karna
             if (string.IsNullOrWhiteSpace(json))
             {
                 throw new RideOperationException(
@@ -1179,7 +1179,8 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
                 var result = JsonSerializer.Deserialize<
                     Dictionary<int, bool>>(json);
 
-                if (result == null || result.Count == 0)
+                // Null agreement invalid hai
+                if (result == null)
                 {
                     throw new RideOperationException(
                         409,
@@ -1187,6 +1188,7 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
                     );
                 }
 
+                // Empty dictionary bhi valid hai
                 return result;
             }
             catch (JsonException)
@@ -1197,7 +1199,19 @@ namespace fyp_Humrah.Services.Booking.BookingManagement
                 );
             }
         }
+        // Sirf existing booking display karne ke liye
+        private static Dictionary<int, bool> ReadAgreementForDisplay(
+            string? json)
+        {
+            // Purane records mein agreement missing ho sakta hai
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return new Dictionary<int, bool>();
+            }
 
+            // Existing agreement validate karke return karo
+            return ReadAgreement(json);
+        }
         private static bool SameAgreement(
             Dictionary<int, bool> first,
             Dictionary<int, bool> second)

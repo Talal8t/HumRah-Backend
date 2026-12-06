@@ -43,6 +43,25 @@ namespace fyp_Humrah.BusinessLogic.Matching
             return along > layout.FirstLegEnd + toleranceMeters;
         }
 
+        // Wohi ordered step geometry use karna; passenger stop se aage waypoint skip nahin karna.
+        public static int CountPassedDriverWaypoints(
+            RouteOptionDto route, double geometryProgressMeters,
+            double toleranceMeters, int optionalPrefixCount)
+        {
+            var layout = BuildLayout(route);
+            if (layout == null) return 0;
+            double along = ToStepProgress(layout, geometryProgressMeters);
+            int passed = 0;
+            for (int i = 0; i < optionalPrefixCount; i++)
+            {
+                var leg = layout.Steps.Where(s => s.LegIndex == i).ToList();
+                if (leg.Count == 0 || along <= leg.Max(s => s.End) + toleranceMeters)
+                    break;
+                passed++;
+            }
+            return passed;
+        }
+
         public static VisualGuidanceDto? Calculate(
             RouteOptionDto route, double geometryProgressMeters,
             int? nextStopoverId, int? nextBookingId, string nextStopType)
@@ -59,7 +78,9 @@ namespace fyp_Humrah.BusinessLogic.Matching
             {
                 return new VisualGuidanceDto
                 {
-                    Instruction = "Pending stop not confirmed. Follow the updated route.",
+                    Instruction = nextStopType == "DriverStop"
+                        ? "Continue along the route. Updating waypoint guidance."
+                        : "Pending stop not confirmed. Follow the updated route.",
                     NextStopoverId = nextStopoverId,
                     NextBookingId = nextBookingId,
                     NextStopType = nextStopType
@@ -295,6 +316,8 @@ namespace fyp_Humrah.BusinessLogic.Matching
 
         private static string StopInstruction(string type, bool near)
         {
+            // Driver waypoint ke liye physical stop ya confirmation zaroori nahin.
+            if (type == "DriverStop") return "Continue through the route waypoint.";
             string label = type switch
             {
                 "Pickup" => "pickup point",

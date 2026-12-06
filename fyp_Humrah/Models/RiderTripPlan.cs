@@ -29,6 +29,8 @@ public partial class RiderTripPlan
 
     public int? RequiredSeats { get; set; }
 
+    public double? RiderLocationFlexibilityMeters { get; set; }
+
     public short? LuggageBags { get; set; }
 
     public string? PlanStatus { get; set; }

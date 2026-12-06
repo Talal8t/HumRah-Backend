@@ -2,6 +2,23 @@
 {
     public class MatchingOptions
     {
+        public decimal DefaultDriverDetourKm { get; set; } = 3;
+        public decimal MaximumDriverDetourKm { get; set; } = 10;
+        public bool IndividualRiderFlexibilityEnabled { get; set; }
+        public double RiderLocationFlexibilityMeters { get; set; } = 500;
+        public double MaximumRiderLocationFlexibilityMeters { get; set; } = 2000;
+        public double StopoverCorridorKm { get; set; } = 3;
+        public double MaximumStopoverCorridorKm { get; set; } = 5;
+        public double MaximumPlannedExtraPercent { get; set; } = 25;
+        public double MaximumPlannedExtraKm { get; set; } = 20;
+
+        public double EffectiveRiderLocationFlexibilityMeters =>
+            GetEffectiveRiderFlexibilityMeters(null);
+
+        public double GetEffectiveRiderFlexibilityMeters(double? selected) =>
+            Math.Min(selected ?? RiderLocationFlexibilityMeters,
+                Math.Min(MaximumRiderLocationFlexibilityMeters, MaximumEndpointDistanceMeters));
+
         // Rider ka pickup aur dropoff route se kitna door ho sakta hai
         public double MaximumEndpointDistanceMeters { get; set; }
             = 1500;

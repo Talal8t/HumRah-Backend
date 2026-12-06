@@ -32,11 +32,18 @@ namespace HumRah.Routing
             var stopovers = request.Stopovers
                 ?? new List<CoordinateDto?>();
 
-            if (stopovers.Count > MaxStopovers)
+            // Public stop limit barqarar hai. Matching ke anchors ke liye alag limit hai.
+            int waypointLimit = request.IsMatchingRoute
+                ? RouteRequestDto.MaximumMatchingWaypoints
+                : MaxStopovers;
+
+            if (stopovers.Count > waypointLimit)
             {
                 throw new RoutingException(
                     "InvalidInput",
-                    "Maximum five stopovers are allowed."
+                    request.IsMatchingRoute
+                        ? "Too many matching waypoints."
+                        : "Maximum five stopovers are allowed."
                 );
             }
 

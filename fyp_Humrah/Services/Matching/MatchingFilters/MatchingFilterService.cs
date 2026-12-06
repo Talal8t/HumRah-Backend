@@ -12,12 +12,17 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
         : IMatchingFilterService
     {
         private readonly customDbContext _db;
+        private readonly ILogger<MatchingFilterService>? _diagnostics;
         private readonly GroupRideAccessService _groupAccess;
 
         public MatchingFilterService(
-            customDbContext db, GroupRideAccessService groupAccess)
+            customDbContext db, GroupRideAccessService groupAccess,
+            IHostEnvironment? environment = null,
+            ILogger<MatchingFilterService>? logger = null)
         {
             _db = db;
+            // Matching ki tafseeli wajah sirf Development mein log karo.
+            _diagnostics = environment?.IsDevelopment() == true ? logger : null;
             _groupAccess = groupAccess;
         }
 
@@ -138,25 +143,25 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                 !plan.DepartureWindowEnd.HasValue ||
                 plan.DepartureWindowEnd.Value <= now)
             {
-                return null;
+                return Reject("inactive ride or plan", ride, plan);
             }
 
             // Apni ride ke saath match nahi karna
             if (!plan.UserId.HasValue ||
                 ride.DriverUserId == plan.UserId)
             {
-                return null;
+                return Reject("same account or missing rider", ride, plan);
             }
 
             if (!await _groupAccess.IsVisibleAsync(
                 ride.RideShareId, plan.UserId.Value, now))
-                return null;
+                return Reject("ride not visible", ride, plan);
 
             // Rider ki seat requirement
             if (!plan.RequiredSeats.HasValue ||
                 plan.RequiredSeats.Value <= 0)
             {
-                return null;
+                return Reject("invalid requested seats", ride, plan);
             }
 
             // Vehicle ownership aur verification
@@ -170,7 +175,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
             if (!validVehicle)
             {
-                return null;
+                return Reject("vehicle ineligible", ride, plan);
             }
 
             // Ride ki actual seat inventory retrieve karna
@@ -187,7 +192,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
             if (availableSeats < plan.RequiredSeats.Value)
             {
-                return null;
+                return Reject("insufficient seats", ride, plan);
             }
 
             // Preference catalog retrieve karna
@@ -197,20 +202,6 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                     p => p.PreferenceId
                 );
 
-            var smokingPreference = catalog.Values
-                .SingleOrDefault(p =>
-                    p.PreferenceCode ==
-                        "JOURNEY_SMOKING_ALLOWED" &&
-                    p.CreatedByUserId == null
-                );
-
-            if (smokingPreference == null)
-            {
-                throw new RideOperationException(
-                    503,
-                    "Smoking preference is not configured."
-                );
-            }
 
             // Tamam participants ki preferences
             List<List<JourneyPreference>> participants =
@@ -245,7 +236,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
             if (totalLuggage < 0)
             {
-                return null;
+                return Reject("invalid luggage", ride, plan);
             }
 
             // Already booked passengers ki IDs
@@ -272,14 +263,14 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                 // Inconsistent booking data accept nahi karna
                 if (booking == null)
                 {
-                    return null;
+                    return Reject("assigned booking missing", ride, plan);
                 }
 
                 // Already booked rider ko dobara
                 // same ride recommend nahi karni
                 if (booking.RiderUserId == plan.UserId)
                 {
-                    return null;
+                    return Reject("rider already booked", ride, plan);
                 }
 
                 // Booking ki original ride request
@@ -299,13 +290,13 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
                 if (request == null)
                 {
-                    return null;
+                    return Reject("booking request missing", ride, plan);
                 }
                 // Already booked passenger ka agreement read karna
                 if (string.IsNullOrWhiteSpace(
                     request.PreferenceAgreementJson))
                 {
-                    return null;
+                    return Reject("booking agreement missing", ride, plan);
                 }
 
                 Dictionary<int, bool>? savedAgreement;
@@ -320,17 +311,15 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                 }
                 catch (JsonException)
                 {
-                    return null;
+                    return Reject("booking agreement invalid JSON", ride, plan);
                 }
 
-                // Har booking mein smoking agreement hona chahiye
-                if (savedAgreement == null ||
-                    !savedAgreement.ContainsKey(
-                        smokingPreference.PreferenceId))
+                // Saved agreement valid hona chahiye
+                // Empty agreement bhi valid ho sakta hai
+                if (savedAgreement == null)
                 {
-                    return null;
+                    return Reject("booking agreement null", ride, plan);
                 }
-
                 foreach (var item in savedAgreement)
                 {
                     // Confirmed preference ko validate karna
@@ -339,7 +328,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                             out var definition) ||
                         definition.ValueType != "Boolean")
                     {
-                        return null;
+                        return Reject("unknown booked preference", ride, plan);
                     }
 
                     // Existing agreements contradictory nahi hone chahiye
@@ -348,7 +337,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                             out bool previousValue) &&
                         previousValue != item.Value)
                     {
-                        return null;
+                        return Reject("contradictory booked preferences", ride, plan);
                     }
 
                     lockedValues[item.Key] = item.Value;
@@ -367,7 +356,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
                 if (passengerPlan == null)
                 {
-                    return null;
+                    return Reject("booked trip plan missing", ride, plan);
                 }
 
                 // Passenger ki saved journey preferences
@@ -390,7 +379,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
                 if (passengerLuggage < 0)
                 {
-                    return null;
+                    return Reject("invalid booked luggage", ride, plan);
                 }
 
                 totalLuggage += passengerLuggage;
@@ -403,7 +392,7 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
 
             if (totalLuggage > luggageCapacity)
             {
-                return null;
+                return Reject("insufficient luggage capacity", ride, plan);
             }
 
             bool compatible =
@@ -411,22 +400,23 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                     .IsGroupCompatible(
                         participants,
                         catalog,
-                        smokingPreference.PreferenceId,
                         totalLuggage
                     );
 
             if (!compatible)
             {
-                return null;
+                return Reject("incompatible journey preferences", ride, plan);
             }
 
-            // Confirmed aur strict preferences se agreement banana
-            return PreferenceCompatibilityCalculator
+            // Confirmed agreements aur strict preferences
+            // ko combine karke final agreement banana
+            var agreement = PreferenceCompatibilityCalculator
                 .ResolveBooleanAgreement(
                     participants,
                     catalog,
                     lockedValues
                 );
+            return agreement ?? Reject("preferences conflict with a confirmed agreement", ride, plan);
         }
         public async Task<bool> IsCompatibleAsync(
     RideShare ride,
@@ -439,6 +429,12 @@ namespace fyp_Humrah.Services.Matching.MatchingFilters
                 );
 
             return agreement != null;
+        }
+        private Dictionary<int, bool>? Reject(string reason, RideShare ride, RiderTripPlan plan)
+        {
+            _diagnostics?.LogDebug("Matching rejected ride {RideId}, trip plan {TripPlanId}: {Reason}",
+                ride.RideShareId, plan.TripPlanId, reason);
+            return null;
         }
     }
 }

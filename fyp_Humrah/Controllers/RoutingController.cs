@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using fyp_Humrah.DTOs.Matching;
+using Microsoft.Extensions.Options;
 
 namespace HumRah.Routing
 {
@@ -8,13 +10,30 @@ namespace HumRah.Routing
     [Authorize]
     public class RoutingController : ControllerBase
     {
-        private readonly IRoutingService _routingService;
+        private readonly PlannedStopRouteService _routes;
+        private readonly MatchingOptions _limits;
 
-        public RoutingController(
-            IRoutingService routingService)
+        public RoutingController(PlannedStopRouteService routes, IOptions<MatchingOptions> options)
         {
-            _routingService = routingService;
+            _routes = routes;
+            _limits = options.Value;
         }
+
+        [HttpGet("limits")]
+        public IActionResult GetLimits() => Ok(new
+        {
+            _limits.DefaultDriverDetourKm,
+            _limits.MaximumDriverDetourKm,
+            RiderLocationFlexibilityMeters = _limits.EffectiveRiderLocationFlexibilityMeters,
+            _limits.MaximumRiderLocationFlexibilityMeters,
+            EffectiveMaximumRiderLocationFlexibilityMeters =
+                _limits.GetEffectiveRiderFlexibilityMeters(_limits.MaximumRiderLocationFlexibilityMeters),
+            _limits.IndividualRiderFlexibilityEnabled,
+            _limits.StopoverCorridorKm,
+            _limits.MaximumStopoverCorridorKm,
+            _limits.MaximumPlannedExtraPercent,
+            _limits.MaximumPlannedExtraKm
+        });
 
         [HttpPost("routes")]
         public async Task<IActionResult> GetRoutes(
@@ -34,7 +53,7 @@ namespace HumRah.Routing
                 }
                 // Routing service se routes hasil karna
                 RouteResponseDto result =
-                    await _routingService.GetRoutesAsync(
+                    await _routes.GetRoutesAsync(
                         request,
                         cancellationToken
                     );

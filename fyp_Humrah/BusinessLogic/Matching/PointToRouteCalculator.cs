@@ -32,11 +32,13 @@ namespace fyp_Humrah.BusinessLogic.Matching
                 route == null ||
                 route.Count < 2 ||
                 !double.IsFinite(maximumDistanceMeters) ||
-                maximumDistanceMeters <= 0)
+                maximumDistanceMeters < 0)
             {
                 return null;
             }
 
+            // Zero mein sirf floating-point calculation ki bohat chhoti rounding allow hai.
+            double projectionLimit = maximumDistanceMeters == 0 ? 0.000001 : maximumDistanceMeters;
             List<CoordinateDto> coordinates =
                 new List<CoordinateDto>();
 
@@ -115,7 +117,7 @@ namespace fyp_Humrah.BusinessLogic.Matching
 
                 // Sirf route corridor ke andar points rakhna
                 if (pickupProjection.DistanceFromRouteMeters
-                    <= maximumDistanceMeters)
+                    <= projectionLimit)
                 {
                     pickupCandidates.Add(
                         pickupProjection
@@ -123,7 +125,7 @@ namespace fyp_Humrah.BusinessLogic.Matching
                 }
 
                 if (dropOffProjection.DistanceFromRouteMeters
-                    <= maximumDistanceMeters)
+                    <= projectionLimit)
                 {
                     dropOffCandidates.Add(
                         dropOffProjection

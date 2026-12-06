@@ -10,21 +10,22 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace fyp_Humrah.Services.UserManagement.Profile;
+
 public class ProfileService : IProfileService
 {
 
     private readonly UserManager<HumrahIdentityUser> _userManager;
-    
+
     private readonly customDbContext _customDbContext;
     private readonly IPrivateFileStorageService _fileStorage;
     private readonly fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? _sessions;
 
-    public ProfileService(customDbContext customDbContext,UserManager<HumrahIdentityUser> userManger,IPrivateFileStorageService privateFileStorageService, fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? sessions=null)
+    public ProfileService(customDbContext customDbContext, UserManager<HumrahIdentityUser> userManger, IPrivateFileStorageService privateFileStorageService, fyp_Humrah.Services.Authentication.Sessions.AuthSessionService? sessions = null)
     {
         _customDbContext = customDbContext;
         _userManager = userManger;
         _fileStorage = privateFileStorageService;
-        _sessions=sessions;
+        _sessions = sessions;
     }
 
 
@@ -236,7 +237,7 @@ public class ProfileService : IProfileService
         return true;
     }
 
-    public async Task<List<EmergencyContactDto>>GetEmergencyContactsAsync(int userId)
+    public async Task<List<EmergencyContactDto>> GetEmergencyContactsAsync(int userId)
     {
         return await _customDbContext.EmergencyContacts
             .AsNoTracking()
@@ -304,7 +305,7 @@ public class ProfileService : IProfileService
         return new(contact.ContactId);
     }
 
-    public async Task<ContactChangeResult> UpdateEmergencyContactAsync(int userId,int contactId,AddEmergencyContactDto request)
+    public async Task<ContactChangeResult> UpdateEmergencyContactAsync(int userId, int contactId, AddEmergencyContactDto request)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
         await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
@@ -345,7 +346,7 @@ public class ProfileService : IProfileService
         return ContactChangeResult.Success;
     }
 
-    public async Task<ContactChangeResult> DeleteEmergencyContactAsync(int userId,int contactId)
+    public async Task<ContactChangeResult> DeleteEmergencyContactAsync(int userId, int contactId)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
         await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
@@ -399,7 +400,7 @@ public class ProfileService : IProfileService
     }
 
 
-    public async Task<ContactChangeResult> SetPrimaryEmergencyContactAsync(int userId,int contactId)
+    public async Task<ContactChangeResult> SetPrimaryEmergencyContactAsync(int userId, int contactId)
     {
         await using var transaction = await _customDbContext.Database.BeginTransactionAsync();
         await fyp_Humrah.Infrastructure.HumrahWriteCoordinator.AcquireResourcesAsync(_customDbContext,
@@ -758,7 +759,7 @@ public class ProfileService : IProfileService
         return PhoneUpdateResult.Updated;
     }
 
-    public async Task<PasswordChangeResult> ChangePasswordAsync(int userId,ChangePasswordDto request)
+    public async Task<PasswordChangeResult> ChangePasswordAsync(int userId, ChangePasswordDto request)
     {
         // 1. Logged-in user database se find karo
         var user = await _userManager.FindByIdAsync(
@@ -770,8 +771,8 @@ public class ProfileService : IProfileService
         // 2. Identity se password change karo
         // Ye current password aur new password policy
         // dono ko automatically validate karta hai
-        var result = _sessions?.Enabled==true
-            ? await _sessions.ChangePasswordAsync(userId,request.CurrentPassword,request.NewPassword)
+        var result = _sessions?.Enabled == true
+            ? await _sessions.ChangePasswordAsync(userId, request.CurrentPassword, request.NewPassword)
             : await _userManager.ChangePasswordAsync(
             user,
             request.CurrentPassword,
@@ -910,6 +911,7 @@ public class ProfileService : IProfileService
         var options = await _customDbContext.Preferences
             .AsNoTracking()
             .Where(p =>
+                p.CreatedByUserId == null &&
                 p.PreferenceCode != null &&
                 allowedCodes.Contains(p.PreferenceCode))
             .OrderBy(p => p.PreferenceId)
@@ -980,6 +982,7 @@ public class ProfileService : IProfileService
         var definitions = await _customDbContext.Preferences
             .AsNoTracking()
             .Where(p =>
+                p.CreatedByUserId == null &&
                 p.PreferenceCode != null &&
                 allowedCodes.Contains(p.PreferenceCode))
             .ToListAsync();
@@ -1107,6 +1110,7 @@ public class ProfileService : IProfileService
         var options = await _customDbContext.Preferences
             .AsNoTracking()
             .Where(p =>
+                p.CreatedByUserId == null &&
                 p.PreferenceCode != null &&
                 allowedCodes.Contains(p.PreferenceCode))
             .OrderBy(p => p.PreferenceId)
@@ -1167,6 +1171,7 @@ public class ProfileService : IProfileService
         var definitions = await _customDbContext.Preferences
             .AsNoTracking()
             .Where(p =>
+                p.CreatedByUserId == null &&
                 p.PreferenceCode != null &&
                 allowedCodes.Contains(p.PreferenceCode))
             .ToListAsync();
@@ -1272,6 +1277,16 @@ public class ProfileService : IProfileService
         await transaction.CommitAsync();
         return DriverPreferenceResult.Success;
     }
+    public async Task<List<DriverPreferenceDto>>
+        GetDriverJourneyPreferencesAsync(int userId)
+    {
+        // Dono modes mein wohi common profile definitions use hoti hain.
+        // Saved values initial selection hain, journey profile ko update nahi karti.
+        var preferences = await GetDriverPreferencesAsync(userId);
 
-
+        return preferences.Where(p =>
+            p.ValueType == "Boolean" &&
+            JourneyPreferenceCatalog.AllowedCodes.Contains(p.PreferenceCode)
+        ).ToList();
+    }
 }

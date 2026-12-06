@@ -362,11 +362,20 @@ builder.Services.AddScoped<
     IMatchingFilterService,
     MatchingFilterService>();
 // Matching ki settings appsettings se lena
+builder.Services.AddScoped<HumRah.Routing.PlannedStopRouteService>();
 builder.Services.AddOptions<MatchingOptions>()
     .Bind(
         builder.Configuration.GetSection("Matching")
     )
     .Validate(o =>
+        o.DefaultDriverDetourKm >= 0 && o.DefaultDriverDetourKm <= o.MaximumDriverDetourKm &&
+        o.MaximumDriverDetourKm > 0 && o.MaximumDriverDetourKm <= 100 &&
+        o.RiderLocationFlexibilityMeters > 0 && o.RiderLocationFlexibilityMeters <= o.MaximumRiderLocationFlexibilityMeters &&
+        double.IsFinite(o.MaximumRiderLocationFlexibilityMeters) &&
+        o.StopoverCorridorKm > 0 && o.StopoverCorridorKm <= o.MaximumStopoverCorridorKm &&
+        double.IsFinite(o.MaximumStopoverCorridorKm) &&
+        o.MaximumPlannedExtraPercent > 0 && o.MaximumPlannedExtraPercent <= 100 &&
+        o.MaximumPlannedExtraKm > 0 && double.IsFinite(o.MaximumPlannedExtraKm) &&
         double.IsFinite(o.MaximumEndpointDistanceMeters) &&
         o.MaximumEndpointDistanceMeters > 0 &&
 
@@ -445,7 +454,8 @@ builder.Services.AddScoped<
 builder.Services.Configure<JourneyTimingOptions>(
     builder.Configuration.GetSection("JourneyTiming"));
 builder.Services.AddScoped<RideFareSettlementService>();
-builder.Services.AddScoped<IRideLifecycleService, RideLifecycleService>();
+builder.Services.AddScoped<RideLifecycleService>();
+builder.Services.AddScoped<IRideLifecycleService>(sp => sp.GetRequiredService<RideLifecycleService>());
 
 // Route matching aur detour service
 builder.Services.AddScoped<
@@ -583,6 +593,21 @@ builder.Services.PostConfigure<JwtBearerOptions>(
             }
         };
     });
+// Flutter Web ke allowed origins
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FlutterWebDevelopment", policy =>
+    {
+        policy.WithOrigins(
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:8085",
+            "http://localhost:3001"
+        )
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
 
 // Options validation: invalid retry timings par startup reject.
 builder.Services.AddOptions<NotificationOptions>()
@@ -626,11 +651,6 @@ var contentTypeProvider =
 contentTypeProvider.Mappings[".pbf"] =
     "application/x-protobuf";
 
-// Static map files ko serve karna
-app.UseStaticFiles(new StaticFileOptions
-{
-    ContentTypeProvider = contentTypeProvider
-});
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -651,14 +671,25 @@ app.UseWhen(context =>
 }, branch => branch.UseHttpsRedirection());
 
 app.UseExceptionHandler();
+
 app.UseRouting();
+
+// Chrome ki cross-origin requests allow karo
 if (app.Environment.IsDevelopment())
 {
     app.UseCors("FlutterWebDevelopment");
 }
-// Middleware: pehle identity verify, phir authorization check.
+
+// CORS ke baad local map files serve karo
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = contentTypeProvider
+});
+
 app.UseAuthentication();
+
 app.UseRateLimiter();
+
 app.UseAuthorization();
 
 app.MapControllers();

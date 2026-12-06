@@ -15,6 +15,7 @@ namespace fyp_Humrah.Services.Matching.RideMatching
         : IRideMatchingService
     {
         private readonly customDbContext _db;
+        private readonly ILogger<RideMatchingService>? _diagnostics;
 
         private readonly IRouteMatchingService _routeMatching;
 
@@ -25,9 +26,12 @@ namespace fyp_Humrah.Services.Matching.RideMatching
             customDbContext db,
             IRouteMatchingService routeMatching,
             IOptions<MatchingOptions> options,
-            GroupRideAccessService groupAccess)
+            GroupRideAccessService groupAccess,
+            IHostEnvironment? environment = null,
+            ILogger<RideMatchingService>? logger = null)
         {
             _db = db;
+            _diagnostics = environment?.IsDevelopment() == true ? logger : null;
 
             _routeMatching = routeMatching;
 
@@ -81,6 +85,33 @@ namespace fyp_Humrah.Services.Matching.RideMatching
                 );
             }
 
+            // Development mein recent rides ke SQL filters alag alag dikhana.
+            if (_diagnostics?.IsEnabled(LogLevel.Debug) == true)
+            {
+                var rides = _db.Set<RideShare>().AsNoTracking();
+                var visible = _groupAccess.VisibleRides(rides, userId, now);
+                var checks = await rides.OrderByDescending(r => r.RideShareId).Take(30)
+                    .Select(r => new
+                    {
+                        r.RideShareId,
+                        r.RideStatus,
+                        r.DepartureTime,
+                        Visible = visible.Any(v => v.RideShareId == r.RideShareId),
+                        OtherDriver = r.DriverUserId != null && r.DriverUserId != userId,
+                        FutureDeparture = r.DepartureTime > now,
+                        DepartureBeforePickupEnds = r.DepartureTime <= plan.DepartureWindowEnd,
+                        RouteValid = r.RouteGeometryJson != null && r.RouteDistanceKm > 0,
+                        FreeSeats = r.RideSeats.Count(s => s.BookingId == null),
+                        LuggageFits = (r.LuggageCapacity ?? 0) >= (plan.LuggageBags ?? 0)
+                    }).ToListAsync(cancellationToken);
+
+                foreach (var check in checks)
+                {
+                    _diagnostics.LogDebug("SQL ride candidate for trip plan {TripPlanId} at {UtcNow}: {@Checks}, seats required {RequiredSeats}",
+                        tripPlanId, now, check, plan.RequiredSeats);
+                }
+            }
+
             // SQL Server se basic candidates retrieve karna
             var candidates = await _groupAccess.VisibleRides(
                 _db.Set<RideShare>().AsNoTracking(), userId, now)
@@ -104,7 +135,7 @@ namespace fyp_Humrah.Services.Matching.RideMatching
                         s.BookingId == null
                     ) >= plan.RequiredSeats.Value &&
 
-                    r.LuggageCapacity >=
+                    (r.LuggageCapacity ?? 0) >=
                         (plan.LuggageBags ?? 0)
                 )
                 .OrderBy(r => r.DepartureTime)
@@ -197,6 +228,34 @@ namespace fyp_Humrah.Services.Matching.RideMatching
             if (availableSeats == 0)
             {
                 return new RideMatchingResponseDto();
+            }
+
+            // Driver search ke SQL filters ka snapshot bhi sirf Development mein.
+            if (_diagnostics?.IsEnabled(LogLevel.Debug) == true)
+            {
+                var plans = _db.Set<RiderTripPlan>().AsNoTracking();
+                var visible = _groupAccess.VisibleRiderPlans(plans, ride, now);
+                var checks = await plans.OrderByDescending(p => p.TripPlanId).Take(30)
+                    .Select(p => new
+                    {
+                        p.TripPlanId,
+                        p.PlanStatus,
+                        p.ExpiresAt,
+                        p.DepartureWindowEnd,
+                        Visible = visible.Any(v => v.TripPlanId == p.TripPlanId),
+                        OtherRider = p.UserId != null && p.UserId != userId,
+                        FutureExpiry = p.ExpiresAt > now,
+                        FuturePickup = p.DepartureWindowEnd > now,
+                        DepartureBeforePickupEnds = p.DepartureWindowEnd >= ride.DepartureTime,
+                        SeatsFit = p.RequiredSeats > 0 && p.RequiredSeats <= availableSeats,
+                        LuggageFits = (p.LuggageBags ?? 0) <= (ride.LuggageCapacity ?? 0)
+                    }).ToListAsync(cancellationToken);
+
+                foreach (var check in checks)
+                {
+                    _diagnostics.LogDebug("SQL trip plan candidate for ride {RideId} at {UtcNow}: {@Checks}",
+                        rideId, now, check);
+                }
             }
 
             // Suitable rider plans retrieve karna

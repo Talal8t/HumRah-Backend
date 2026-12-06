@@ -12,10 +12,11 @@ using System.Text.Json;
 
 namespace fyp_Humrah.Services.Matching.RouteMatching
 {
-    public class RouteMatchingService: IRouteMatchingService
+    public class RouteMatchingService : IRouteMatchingService
     {
         private readonly ICostEstimationService _costEstimation;
         private readonly customDbContext _db;
+        private readonly ILogger<RouteMatchingService>? _diagnostics;
 
         private readonly IRoutingService _routing;
 
@@ -30,9 +31,12 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
             IMatchingFilterService filters,
             IOptions<MatchingOptions> options,
             ICostEstimationService costEstimation,
-            GroupRideAccessService groupAccess)
+            GroupRideAccessService groupAccess,
+            IHostEnvironment? environment = null,
+            ILogger<RouteMatchingService>? logger = null)
         {
             _db = db;
+            _diagnostics = environment?.IsDevelopment() == true ? logger : null;
 
             _routing = routing;
 
@@ -84,6 +88,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
             if (agreement == null)
             {
+                LogRejection(ride, plan, "incompatible ride, plan or preferences");
                 return null;
             }
 
@@ -100,6 +105,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 ride.DepartureTime.Value >
                     plan.DepartureWindowEnd.Value)
             {
+                LogRejection(ride, plan, "invalid timing or route inputs");
                 return null;
             }
 
@@ -130,6 +136,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 riderPickup == null ||
                 riderDropOff == null)
             {
+                LogRejection(ride, plan, "invalid endpoints");
                 return null;
             }
 
@@ -149,12 +156,14 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
             }
             catch (JsonException)
             {
+                LogRejection(ride, plan, "invalid stored geometry JSON");
                 return null;
             }
 
             if (geometry == null ||
                 geometry.Type != "LineString")
             {
+                LogRejection(ride, plan, "stored geometry is not a LineString");
                 return null;
             }
 
@@ -165,6 +174,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
             if (driverPath == null)
             {
+                LogRejection(ride, plan, "invalid driver path");
                 return null;
             }
 
@@ -174,11 +184,14 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     riderPickup,
                     riderDropOff,
                     geometry.Coordinates,
-                    _options.MaximumEndpointDistanceMeters
+                    _options.GetEffectiveRiderFlexibilityMeters(plan.RiderLocationFlexibilityMeters)
                 );
 
             if (projection == null)
             {
+                _diagnostics?.LogDebug("Ordered projection failed at a {FlexibilityMeters} m limit",
+                    _options.GetEffectiveRiderFlexibilityMeters(plan.RiderLocationFlexibilityMeters));
+                LogRejection(ride, plan, "ordered endpoint projection failed");
                 return null;
             }
 
@@ -197,6 +210,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
             if (sharedPath == null)
             {
+                LogRejection(ride, plan, "empty shared path");
                 return null;
             }
 
@@ -223,6 +237,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     w.SnapDistanceMeters >
                         _options.MaximumSnapDistanceMeters))
                 {
+                    LogRejection(ride, plan, "rider reference snapping exceeded");
                     return null;
                 }
 
@@ -233,6 +248,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (riderPath == null)
                 {
+                    LogRejection(ride, plan, "invalid rider path");
                     return null;
                 }
 
@@ -246,6 +262,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (overlap <
                     _options.MinimumOverlapPercent)
                 {
+                    _diagnostics?.LogDebug("Route overlap {Overlap}% is below {MinimumOverlap}%",
+                        overlap, _options.MinimumOverlapPercent);
+                    LogRejection(ride, plan, "minimum route overlap not met");
                     return null;
                 }
 
@@ -266,6 +285,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (points == null)
                 {
+                    LogRejection(ride, plan, "existing waypoints invalid");
                     return null;
                 }
 
@@ -311,8 +331,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     .OrderBy(p => p.PositionMeters)
                     .ToList();
 
-                if (points.Count > 60)
+                if (points.Count > RouteRequestDto.MaximumMatchingWaypoints)
                 {
+                    LogRejection(ride, plan, "too many waypoints");
                     return null;
                 }
 
@@ -320,6 +341,8 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 RouteRequestDto proposedRequest =
                     new RouteRequestDto
                     {
+                        IsMatchingRoute = true,
+
                         Pickup = driverOrigin,
 
                         Destination = driverDestination,
@@ -347,6 +370,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     w.SnapDistanceMeters >
                         _options.MaximumSnapDistanceMeters))
                 {
+                    LogRejection(ride, plan, "proposed route snapping exceeded");
                     return null;
                 }
 
@@ -357,6 +381,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (proposedPath == null)
                 {
+                    LogRejection(ride, plan, "invalid proposed path");
                     return null;
                 }
 
@@ -370,6 +395,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (retention <
                     _options.MinimumDriverRetentionPercent)
                 {
+                    _diagnostics?.LogDebug("Driver route retention {Retention}% is below {MinimumRetention}%",
+                        retention, _options.MinimumDriverRetentionPercent);
+                    LogRejection(ride, plan, "minimum driver retention not met");
                     return null;
                 }
 
@@ -387,6 +415,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (proposedKm <
                     originalKm - shorteningTolerance)
                 {
+                    LogRejection(ride, plan, "proposed route shortened original");
                     return null;
                 }
 
@@ -397,12 +426,12 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                         proposedKm - originalKm
                     );
 
-                double tolerance =
-                    (double)ride.DetourToleranceKm.Value;
-
-                // Driver ke detour limit ko respect karna
-                if (totalDetourKm > tolerance + 0.001)
+                // Purani rides ki saved tolerance barqarar hai, lekin naye match par configured cap bhi lagti hai.
+                double tolerance = (double)Math.Min(ride.DetourToleranceKm.Value, _options.MaximumDriverDetourKm);
+                if (totalDetourKm > tolerance)
                 {
+                    _diagnostics?.LogDebug("Driver detour {DetourKm} km exceeds {LimitKm} km", totalDetourKm, tolerance);
+                    LogRejection(ride, plan, "driver detour limit exceeded");
                     return null;
                 }
                 // Complete geographical match banana
@@ -422,6 +451,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (match == null)
                 {
+                    LogRejection(ride, plan, "pickup window or ride segment invalid");
                     return null;
                 }
 
@@ -436,6 +466,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 // Valid fare ke baghair ride recommend nahi karni
                 if (match.Fare == null)
                 {
+                    LogRejection(ride, plan, "fare could not be quoted");
                     return null;
                 }
 
@@ -444,7 +475,10 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     (!plan.UserId.HasValue || !await _groupAccess.IsVisibleAsync(
                         ride.RideShareId, plan.UserId.Value, DateTime.UtcNow,
                         cancellationToken)))
+                {
+                    LogRejection(ride, plan, "visibility changed");
                     return null;
+                }
 
                 return match;
             }
@@ -452,6 +486,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 when (ex.Code == "NoRoute")
             {
                 // Road network par route nahi mila
+                LogRejection(ride, plan, "OSRM reported no route");
                 return null;
             }
         }
@@ -461,9 +496,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
         // 2. LOAD EXISTING DRIVER AND PASSENGER STOPS
         // ==========================================
 
-        private async Task<List<PlannedPoint>?>BuildExistingPointsAsync(RideShare ride,RoutePath driverPath,double originalKm,CancellationToken cancellationToken)
+        private async Task<List<PlannedPoint>?> BuildExistingPointsAsync(RideShare ride, RoutePath driverPath, double originalKm, CancellationToken cancellationToken)
         {
-            List<PlannedPoint> points =new List<PlannedPoint>();
+            List<PlannedPoint> points = new List<PlannedPoint>();
 
             // Original driver stops retrieve karna
             var driverStops = await _db.Set<Stopover>()
@@ -488,6 +523,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (location == null ||
                     !stop.RouteKm.HasValue)
                 {
+                    LogRejection(ride, null, "invalid saved stop");
                     return null;
                 }
 
@@ -501,6 +537,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (position < 0 ||
                     position < previousPosition)
                 {
+                    LogRejection(ride, null, "invalid saved stop order");
                     return null;
                 }
 
@@ -540,6 +577,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (booking == null)
                 {
+                    LogRejection(ride, null, "missing active booking");
                     return null;
                 }
 
@@ -557,6 +595,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     request.PickupRouteKm == null ||
                     request.DropoffRouteKm == null)
                 {
+                    LogRejection(ride, null, "missing confirmed request coordinates");
                     return null;
                 }
 
@@ -574,6 +613,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     !passengerPlan.DepartureWindowStart.HasValue ||
                     !passengerPlan.DepartureWindowEnd.HasValue)
                 {
+                    LogRejection(ride, null, "invalid booked pickup window");
                     return null;
                 }
 
@@ -590,6 +630,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (pickup == null ||
                     dropOff == null)
                 {
+                    LogRejection(ride, null, "invalid booked endpoints");
                     return null;
                 }
 
@@ -615,11 +656,13 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 if (pickupPosition < 0 ||
                     dropOffPosition <= pickupPosition)
                 {
+                    LogRejection(ride, null, "invalid booked pickup/drop-off order");
                     return null;
                 }
                 // Confirmed pickup time ko protect karna
                 if (!booking.ScheduledPickupAt.HasValue)
                 {
+                    LogRejection(ride, null, "scheduled pickup missing");
                     return null;
                 }
 
@@ -648,6 +691,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 if (protectedEnd < protectedStart)
                 {
+                    LogRejection(ride, null, "invalid protected pickup window");
                     return null;
                 }
                 // Existing passenger ka pickup preserve karna
@@ -739,6 +783,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
             if (proposedRoute.Legs.Count !=
                 points.Count + 1)
             {
+                LogRejection(ride, plan, "proposed leg count mismatch");
                 return null;
             }
 
@@ -786,6 +831,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     arrival < AsUtc(
                         point.WindowStart.Value))
                 {
+                    _diagnostics?.LogDebug("Pickup {ArrivalUtc} precedes earliest pickup {WindowStartUtc}",
+                        arrival, point.WindowStart);
+                    LogRejection(ride, plan, "pickup before requested window");
                     return null;
                 }
 
@@ -793,6 +841,9 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     arrival > AsUtc(
                         point.WindowEnd.Value))
                 {
+                    _diagnostics?.LogDebug("Pickup {ArrivalUtc} exceeds latest pickup {WindowEndUtc}",
+                        arrival, point.WindowEnd);
+                    LogRejection(ride, plan, "pickup after requested window");
                     return null;
                 }
 
@@ -818,6 +869,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                 dropOffTime.Value <= pickupTime.Value ||
                 dropOffDistance <= pickupDistance)
             {
+                LogRejection(ride, plan, "pickup and drop-off lack positive travel");
                 return null;
             }
 
@@ -889,6 +941,7 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
 
                 RiderDestination = plan.Destination ?? "",
                 RideMode = ride.RideMode,
+                Visibility = ride.Visibility ?? "",
 
                 TripMode = plan.TripMode,
 
@@ -1021,6 +1074,12 @@ namespace fyp_Humrah.Services.Matching.RouteMatching
                     DateTimeKind.Utc
                 )
             );
+        }
+        // Sirf IDs aur rejection ki wajah log karo.
+        private void LogRejection(RideShare ride, RiderTripPlan? plan, string reason)
+        {
+            _diagnostics?.LogDebug("Matching rejected ride {RideId}, trip plan {TripPlanId}: {Reason}",
+                ride.RideShareId, plan?.TripPlanId, reason);
         }
     }
 }

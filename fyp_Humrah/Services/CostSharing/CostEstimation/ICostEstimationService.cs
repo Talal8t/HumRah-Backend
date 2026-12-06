@@ -11,6 +11,11 @@ namespace fyp_Humrah.Services.CostSharing.CostEstimation
             decimal distanceKm
         );
 
+        // Driver ko fuel cost ki complete breakdown dena.
+        JourneyCostEstimateDto EstimateJourneyCostDetails(
+            decimal distanceKm
+        );
+
         // Matching result ke liye fare estimate
         Task<FareQuoteDto?> QuoteAsync(
             RideShare ride,

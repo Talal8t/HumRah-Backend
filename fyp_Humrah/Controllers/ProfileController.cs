@@ -578,6 +578,22 @@ namespace fyp_Humrah.Controllers
                 _ => StatusCode(500)
             };
         }
+        [HttpGet("driver/journey-preferences")]
+        public async Task<IActionResult> GetDriverJourneyPreferences()
+        {
+            // JWT se logged-in driver ki ID lo
+            if (!int.TryParse(
+                User.FindFirst("sub")?.Value, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            // Current journey ke available preferences lo
+            var preferences = await _profileService
+                .GetDriverJourneyPreferencesAsync(userId);
+
+            return Ok(preferences);
+        }
 
 
     }

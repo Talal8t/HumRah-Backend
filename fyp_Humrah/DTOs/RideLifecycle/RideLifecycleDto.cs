@@ -6,6 +6,10 @@
 
         public int DriverUserId { get; set; }
 
+        public string? DriverName { get; set; }
+        public string? DriverProfileImageUrl { get; set; }
+        public LifecycleVehicleDto? Vehicle { get; set; }
+
         // Instant ya Scheduled
         public string RideMode { get; set; } = "";
 
@@ -15,6 +19,17 @@
         public string Origin { get; set; } = "";
 
         public string Destination { get; set; } = "";
+        // Journey ka agla pending stop
+        public int? NextStopId { get; set; }
+
+        // Agla stop pickup, dropoff ya driver stop hai
+        public string? NextStopType { get; set; }
+
+        // Agle stop ki sequence position
+        public int? NextStopOrder { get; set; }
+
+        // Driver intermediate stop complete kar sakta hai
+        public bool CanCompleteDriverStop { get; set; }
 
         // Journey ke important timestamps
         public DateTimeOffset? DepartureTime { get; set; }
@@ -58,6 +73,11 @@
 
         public int RiderUserId { get; set; }
 
+        // Sirf authorized booking ke rider ki display information.
+        public string? RiderName { get; set; }
+        public string? RiderProfileImageUrl { get; set; }
+        public List<int> SeatNumbers { get; set; } = new();
+
         public string BookingStatus { get; set; } = "";
 
         // Passenger ki journey locations
@@ -93,6 +113,15 @@
         public bool CanCancel { get; set; }
     }
 
+
+    public class LifecycleVehicleDto
+    {
+        public int VehicleId { get; set; }
+        public string? Make { get; set; }
+        public string? Model { get; set; }
+        public string? Color { get; set; }
+        public string? RegistrationNumber { get; set; }
+    }
 
     public class RideEventDto
     {

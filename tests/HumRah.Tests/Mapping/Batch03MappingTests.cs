@@ -79,7 +79,8 @@ public class Batch03MappingTests
             BaseAddress = new Uri("http://127.0.0.1:1"),
             Timeout = TimeSpan.FromMilliseconds(200)
         };
-        var controller = new RoutingController(new OsrmRoutingService(client));
+        var limits = Microsoft.Extensions.Options.Options.Create(new fyp_Humrah.DTOs.Matching.MatchingOptions());
+        var controller = new RoutingController(new PlannedStopRouteService(new OsrmRoutingService(client), limits), limits);
         var result = Assert.IsAssignableFrom<ObjectResult>(await controller.GetRoutes(
             new RouteRequestDto { Pickup = Point(33.59, 73.05), Destination = Point(33.7, 73.05) },
             CancellationToken.None));

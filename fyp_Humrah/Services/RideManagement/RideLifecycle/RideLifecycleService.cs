@@ -179,7 +179,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
         // ==========================================
 
         // Ride row lock se pehle tamam affected user aur plan IDs jama karo.
-        private async Task<HashSet<(HumrahWriteCoordinator.ResourceKind, int)>> ReadJourneyKeysAsync(int userId, int rideId)
+        internal async Task<HashSet<(HumrahWriteCoordinator.ResourceKind, int)>> ReadJourneyKeysAsync(int userId, int rideId)
         {
             var keys = new HashSet<(HumrahWriteCoordinator.ResourceKind, int)>
             {
@@ -502,6 +502,31 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 );
             }
 
+            await ApplyPassengerActionAsync(userId, ride, booking, action);
+
+            await transaction.CommitAsync();
+
+            // Arrival, pickup, dropoff, cancellation aur no-show ka hint.
+            await _realtime.LifecycleChangedAsync(rideId, bookingId);
+
+            return await GetStateAsync(userId, rideId);
+        }
+
+
+        // Caller pehle ride aur tamam participant keys lock karega.
+        internal async Task CancelTripPlanBookingAsync(int userId, int rideId, RideBooking booking)
+        {
+            var ride = await LockRideAsync(rideId);
+            if (booking.RideShareId != rideId || booking.RiderUserId != userId)
+                throw new RideOperationException(409, "Booking does not belong to this trip plan.");
+
+            await ApplyPassengerActionAsync(userId, ride, booking, "cancel");
+        }
+
+        private async Task ApplyPassengerActionAsync(int userId, RideShare ride,
+            RideBooking booking, string action)
+        {
+            int rideId = ride.RideShareId;
             // Check karna ke passenger ride se remove hua hai
             bool passengerRemoved = false;
 
@@ -607,14 +632,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             if (newNotificationEvents.Count > 0)
                 await _db.SaveChangesAsync();
 
-            await transaction.CommitAsync();
-
-            // Arrival, pickup, dropoff, cancellation aur no-show ka hint.
-            await _realtime.LifecycleChangedAsync(rideId, bookingId);
-
-            return await GetStateAsync(userId, rideId);
         }
-
 
         // ==========================================
         // 4. DRIVER ARRIVED AT PASSENGER PICKUP
@@ -644,7 +662,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             }
 
             // Passenger stops ki correct sequence follow karna
-            await EnsureNextPassengerStopAsync(
+            var retiredDriverStopIds = await EnsureNextPassengerStopAsync(
                 ride.RideShareId,
                 booking.BookingId,
                 "Pickup"
@@ -657,7 +675,8 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 ride.RideShareId,
                 booking.BookingId,
                 driverId,
-                "DriverArrived"
+                "DriverArrived",
+                new { retiredDriverStopIds }
             );
         }
 
@@ -690,7 +709,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             }
 
             // Correct passenger pickup sequence validate karna
-            await EnsureNextPassengerStopAsync(
+            var retiredDriverStopIds = await EnsureNextPassengerStopAsync(
                 ride.RideShareId,
                 booking.BookingId,
                 "Pickup"
@@ -706,7 +725,8 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 ride.RideShareId,
                 booking.BookingId,
                 driverId,
-                "PassengerPickedUp"
+                "PassengerPickedUp",
+                new { retiredDriverStopIds }
             );
         }
 
@@ -809,7 +829,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             }
 
             // Correct passenger dropoff sequence validate karna
-            await EnsureNextPassengerStopAsync(
+            var retiredDriverStopIds = await EnsureNextPassengerStopAsync(
                 ride.RideShareId,
                 booking.BookingId,
                 "Dropoff"
@@ -832,7 +852,8 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 ride.RideShareId,
                 booking.BookingId,
                 driverId,
-                "PassengerDroppedOff"
+                "PassengerDroppedOff",
+                new { retiredDriverStopIds }
             );
 
             // Sirf passenger ki journey complete hui hai
@@ -1133,12 +1154,10 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 );
             }
 
-            // Driver ke intermediate stops bhi complete hone chahiye
-            if (await GetNextPassengerStopAsync(ride.RideShareId) != null)
-            {
-                throw new RideOperationException(
-                    409, "Complete all remaining journey stops first.");
-            }
+            // Passenger bookings terminal hain; baqi optional stops completion nahin rokte.
+            var remaining = await RemainingRideStops.LoadAsync(_db, ride.RideShareId);
+            var retiredDriverStopIds = remaining.Where(s => !s.BookingId.HasValue)
+                .Select(s => s.StopoverId).ToList();
 
             // Tamam completed passengers ki final fare calculate karna
             await _settlement.SettleAsync(
@@ -1161,7 +1180,8 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 ride.RideShareId,
                 null,
                 driverId,
-                "RideCompleted"
+                "RideCompleted",
+                new { retiredDriverStopIds }
             );
         }
 
@@ -1273,9 +1293,9 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
 
         private async Task<Stopover?> GetNextPassengerStopAsync(int rideId)
         {
-            // Driver aur passenger dono ke remaining stops same order mein
+            // Sirf mandatory passenger stops action ko rok sakte hain; optional waypoint nahin.
             var remaining = await RemainingRideStops.LoadAsync(_db, rideId);
-            return remaining.FirstOrDefault();
+            return remaining.FirstOrDefault(s => s.BookingId.HasValue);
         }
 
 
@@ -1283,7 +1303,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
         // 13. VALIDATE PASSENGER STOP SEQUENCE
         // ==========================================
 
-        private async Task EnsureNextPassengerStopAsync(
+        private async Task<List<int>> EnsureNextPassengerStopAsync(
             int rideId,
             int bookingId,
             string stopType)
@@ -1292,7 +1312,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             var nextStop =
                 await GetNextPassengerStopAsync(rideId);
 
-            // Driver kisi preceding stop ko skip nahi kar sakta
+            // Driver preceding passenger stop skip nahin kar sakta; DriverStop optional hai.
             if (nextStop == null ||
                 nextStop.BookingId != bookingId ||
                 nextStop.StopType != stopType)
@@ -1302,6 +1322,13 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                     "Complete the preceding passenger stop first."
                 );
             }
+
+            // Isi confirmed passenger action ke event mein pehle optional stops retire karo.
+            // Stable list order RouteKm aur StopoverId se aata hai.
+            var remaining = await RemainingRideStops.LoadAsync(_db, rideId);
+            return remaining.TakeWhile(s => s.StopoverId != nextStop.StopoverId)
+                .Where(s => !s.BookingId.HasValue)
+                .Select(s => s.StopoverId).ToList();
         }
 
 
@@ -1355,6 +1382,28 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 );
             }
 
+            // Authorization ke baad sirf display fields load karo.
+            var driver = await _db.Users.AsNoTracking()
+                .Where(u => u.UserId == ride.DriverUserId)
+                .Select(u => new { u.FullName, u.ProfileImageUrl }).SingleOrDefaultAsync();
+            var vehicle = await _db.Set<Vehicle>().AsNoTracking()
+                .Where(v => v.VehicleId == ride.VehicleId && v.UserId == ride.DriverUserId)
+                .Select(v => new LifecycleVehicleDto
+                {
+                    VehicleId = v.VehicleId, Make = v.Make, Model = v.Model,
+                    Color = v.Color, RegistrationNumber = v.RegistrationNumber
+                }).SingleOrDefaultAsync();
+            var riderIds = bookings.Select(b => b.RiderUserId).ToList();
+            var riders = await _db.Users.AsNoTracking().Where(u => riderIds.Contains(u.UserId))
+                .Select(u => new { u.UserId, u.FullName, u.ProfileImageUrl })
+                .ToDictionaryAsync(u => u.UserId);
+            var bookingIds = bookings.Select(b => b.BookingId).ToList();
+            var seats = await _db.Set<RideSeat>().AsNoTracking()
+                .Where(seat => seat.RideShareId == rideId && seat.BookingId.HasValue &&
+                    bookingIds.Contains(seat.BookingId.Value) && seat.SeatNumber.HasValue)
+                .Select(seat => new { BookingId = seat.BookingId!.Value, Number = seat.SeatNumber!.Value })
+                .ToListAsync();
+
             DateTime now = DateTime.UtcNow;
 
             bool inProgress =
@@ -1364,12 +1413,15 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 ride.RideStatus == "Scheduled";
 
             Stopover? nextStop = null;
+            Stopover? nextPassengerStop = null;
 
-            // Active driver ko next passenger stop chahiye
+            // Driver ke navigation stop aur mandatory passenger action alag nikaalna
             if (isDriver && inProgress)
             {
-                nextStop =
-                    await GetNextPassengerStopAsync(rideId);
+                var remaining = await RemainingRideStops.LoadAsync(_db, rideId);
+                // Navigation ka optional stop aur passenger ka mandatory action alag hain.
+                nextStop = remaining.FirstOrDefault();
+                nextPassengerStop = remaining.FirstOrDefault(s => s.BookingId.HasValue);
             }
 
             // ==========================================
@@ -1379,6 +1431,23 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             RideLifecycleDto result = new RideLifecycleDto
             {
                 RideShareId = rideId,
+                // Driver ko journey ka agla pending stop batana
+                NextStopId = nextStop?.StopoverId,
+
+                NextStopType = nextStop?.StopType,
+
+                NextStopOrder = nextStop?.StopOrder,
+
+                // Agla DriverStop manual complete karna optional hai; passenger flags alag hain.
+                CanCompleteDriverStop =
+    isDriver &&
+    inProgress &&
+    nextStop != null &&
+    nextStop.StopType == "DriverStop" &&
+    nextStop.BookingId == null,
+                DriverName = driver?.FullName,
+                DriverProfileImageUrl = driver?.ProfileImageUrl,
+                Vehicle = vehicle,
 
                 DriverUserId =
                     Convert.ToInt32(ride.DriverUserId),
@@ -1436,7 +1505,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 CanComplete =
                     isDriver &&
                     inProgress &&
-                    nextStop == null &&
+                    nextPassengerStop == null &&
                     bookings.All(b =>
                         b.BookingStatus == "Completed" ||
                         b.BookingStatus == "Cancelled" ||
@@ -1490,13 +1559,13 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
 
                 // Yeh passenger next pickup hai ya nahi
                 bool isNextPickup =
-                    nextStop?.BookingId == booking.BookingId &&
-                    nextStop?.StopType == "Pickup";
+                    nextPassengerStop?.BookingId == booking.BookingId &&
+                    nextPassengerStop?.StopType == "Pickup";
 
                 // Yeh passenger next dropoff hai ya nahi
                 bool isNextDropoff =
-                    nextStop?.BookingId == booking.BookingId &&
-                    nextStop?.StopType == "Dropoff";
+                    nextPassengerStop?.BookingId == booking.BookingId &&
+                    nextPassengerStop?.StopType == "Dropoff";
 
                 bool arrived =
                     booking.BookingStatus == "Arrived";
@@ -1532,6 +1601,10 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                     new PassengerLifecycleDto
                     {
                         BookingId = booking.BookingId,
+                        RiderName = riders.GetValueOrDefault(booking.RiderUserId ?? 0)?.FullName,
+                        RiderProfileImageUrl = riders.GetValueOrDefault(booking.RiderUserId ?? 0)?.ProfileImageUrl,
+                        SeatNumbers = seats.Where(seat => seat.BookingId == booking.BookingId)
+                            .Select(seat => seat.Number).Distinct().OrderBy(number => number).ToList(),
 
                         RiderUserId =
                             Convert.ToInt32(booking.RiderUserId),

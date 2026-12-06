@@ -22,6 +22,9 @@ namespace fyp_Humrah.Controllers
         }
 
         // Driver ko tamam bookings aur rider ko sirf apni booking dikhani hai.
+        [ProducesResponseType(typeof(RideLifecycleDto), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [HttpGet]
         public Task<IActionResult> GetState(int rideId) =>
             ExecuteAsync(userId => _lifecycle.GetStateAsync(userId, rideId));

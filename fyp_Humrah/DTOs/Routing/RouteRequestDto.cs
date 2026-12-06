@@ -12,7 +12,14 @@
         public List<CoordinateDto?>? Stopovers { get; set; }
             = new List<CoordinateDto?>();
 
+        // Matching ke internal anchors user ke planned stopovers nahi hain.
+        internal const int MaximumMatchingWaypoints = 60;
+        internal bool IsMatchingRoute { get; set; }
+
         // Alternative routes bhi chahiye ya nahi
+        // Stops ke baghair preview ka selected alternative index.
+        public int BaselineRouteIndex { get; set; }
+
         public bool IncludeAlternatives { get; set; } = true;
 
         // Sirf active navigation ke liye detailed steps mangwana

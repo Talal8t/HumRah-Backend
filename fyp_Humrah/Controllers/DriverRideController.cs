@@ -1,6 +1,6 @@
 ﻿using fyp_Humrah.DTOs.DriverRide;
 using fyp_Humrah.Services.RideManagement.DriverRide;
-
+using fyp_Humrah.Services.CostSharing.CostEstimation;
 using HumRah.Routing;
 
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -22,13 +22,63 @@ namespace fyp_Humrah.Controllers
     {
         private readonly IDriverRideService _rideService;
 
+        // Journey cost calculate karne ke liye service
+        private readonly ICostEstimationService _costEstimation;
+
         public DriverRideController(
-            IDriverRideService rideService)
+            IDriverRideService rideService,
+            ICostEstimationService costEstimation)
         {
             _rideService = rideService;
+
+            _costEstimation = costEstimation;
         }
 
+        // ==========================================
+        // ESTIMATE JOURNEY COST
+        // ==========================================
 
+        [HttpGet("estimate")]
+        public IActionResult EstimateCost(
+    [FromQuery] decimal distanceKm)
+        {
+            // JWT se logged-in user verify karo
+            if (!int.TryParse(
+                User.FindFirst("sub")?.Value,
+                out int userId))
+            {
+                return Unauthorized();
+            }
+
+            // Distance ko 3 decimal places tak round karo
+            distanceKm = Math.Round(distanceKm, 3);
+
+            // Valid distance required hai
+            if (distanceKm <= 0)
+            {
+                return BadRequest(new
+                {
+                    message = "Route distance must be positive."
+                });
+            }
+
+            try
+            {
+                // Journey cost ki complete details hasil karo
+                var estimate = _costEstimation
+                    .EstimateJourneyCostDetails(distanceKm);
+
+                // Flutter ko complete cost breakdown return karo
+                return Ok(estimate);
+            }
+            catch (OverflowException)
+            {
+                return BadRequest(new
+                {
+                    message = "Invalid route distance."
+                });
+            }
+        }
         // ==========================================
         // 1. PUBLISH RIDE
         // ==========================================

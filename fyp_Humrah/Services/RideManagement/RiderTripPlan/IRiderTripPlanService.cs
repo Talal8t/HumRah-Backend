@@ -20,7 +20,7 @@ namespace fyp_Humrah.Services.RideManagement.RiderTripPlan
             int userId,
             int tripPlanId
         );
-
+        Task<int> GetSmokingPreferenceIdAsync();
         // Existing trip plan update karna
         Task<TripPlanResponseDto?> UpdateTripPlanAsync(
             int userId,

@@ -67,6 +67,31 @@ namespace fyp_Humrah.Services.CostSharing.CostEstimation
 
 
         // ==========================================
+        // DRIVER JOURNEY COST BREAKDOWN
+        // ==========================================
+
+        public JourneyCostEstimateDto EstimateJourneyCostDetails(
+            decimal distanceKm)
+        {
+            // Existing method hi total cost calculate karega.
+            decimal journeyCost = EstimateJourneyCost(distanceKm);
+
+            // Fuel price aur average actual backend configuration se lo.
+            return new JourneyCostEstimateDto
+            {
+                DistanceKm = distanceKm,
+                JourneyCost = journeyCost,
+                Currency = "PKR",
+                FuelPricePerLiter = _options.FuelPricePerLiter,
+                FuelEfficiencyKmPerLiter =
+                    _options.DefaultFuelEfficiencyKmPerLiter,
+                // Fuel quantity ko display ke waqt round karna.
+                EstimatedFuelLiters = distanceKm /
+                    _options.DefaultFuelEfficiencyKmPerLiter
+            };
+        }
+
+        // ==========================================
         // 2. ESTIMATE RIDER FARE
         // ==========================================
 

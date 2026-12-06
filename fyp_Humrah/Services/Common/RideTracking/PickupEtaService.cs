@@ -245,8 +245,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
 
                 if (stop.StopType == "DriverStop")
                 {
-                    // Intermediate stop par expected rukne ka waqt
-                    elapsedSeconds += _eta.DriverStopDwellSeconds;
+                    // Waypoint sirf route banata hai; is par rukne ya wait karne ka waqt nahin.
                     continue;
                 }
 

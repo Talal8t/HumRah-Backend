@@ -191,6 +191,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
             // Ride state ya remaining stops badle toh old route invalid hai
             bool wasOnRoute = state.Status == "OnRoute" && state.RouteId.HasValue;
             bool needsRoute = routeMissing;
+            bool waypointsRetired = false;
             if (routeMissing)
             {
                 state.Status = "WaitingForRoute";
@@ -202,8 +203,10 @@ namespace fyp_Humrah.Services.Common.RideTracking
             else if (newFix)
             {
                 // Sirf naye GPS fix par route deviation check karna
-                needsRoute = ProcessFix(
-                    state, activeRoute!, driver, gps, capturedAt);
+                var previousVersion = ride.RowVersion.ToArray();
+                needsRoute = await ProcessFixAsync(
+                    state, activeRoute!, driver, gps, capturedAt, ride);
+                waypointsRetired = !previousVersion.SequenceEqual(ride.RowVersion);
             }
 
             if (newFix)
@@ -245,7 +248,7 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 await RemainingRideStops.InvalidateEstimatesAsync(_db, rideId);
             }
 
-            bool estimatesRemoved = _db.ChangeTracker.Entries<BookingPickupEstimate>()
+            bool estimatesRemoved = waypointsRetired || _db.ChangeTracker.Entries<BookingPickupEstimate>()
                 .Any(entry => entry.State == EntityState.Deleted);
             int changes = await _db.SaveChangesAsync();
 
@@ -257,6 +260,9 @@ namespace fyp_Humrah.Services.Common.RideTracking
             // Navigation instructions sirf driver ke devices refresh karenge.
             if (changes > 0 && (snapshot == null || wasOnRoute))
                 await _realtime.NavigationChangedAsync(rideId);
+
+            if (waypointsRetired)
+                await _realtime.LifecycleChangedAsync(rideId);
 
             // Rerouting se purane ETA invalidate hue; riders ko refresh hint.
             if (estimatesRemoved)
@@ -270,9 +276,9 @@ namespace fyp_Humrah.Services.Common.RideTracking
         // ==========================================
         // 3. PROJECT GPS AND CONFIRM OFF-ROUTE MOVEMENT
         // ==========================================
-        private bool ProcessFix(
+        private async Task<bool> ProcessFixAsync(
             RideNavigationState state, RouteOptionDto route,
-            RideLiveStatus driver, CoordinateDto gps, DateTime capturedAt)
+            RideLiveStatus driver, CoordinateDto gps, DateTime capturedAt, RideShare ride)
         {
             double elapsed = state.LastOnRouteCapturedAt.HasValue
                 ? (capturedAt - state.LastOnRouteCapturedAt.Value).TotalSeconds
@@ -294,7 +300,51 @@ namespace fyp_Humrah.Services.Common.RideTracking
                 2 * (double)driver.LocationAccuracyMeters!.Value);
             state.DistanceFromRouteMeters = projection?.DistanceMeters;
 
-            // Pending stop cross karna bhi route deviation samajhna
+            // Sirf reliable bounded projection par pehle optional waypoints retire karna.
+            // Passenger pickup/dropoff GPS se khud complete nahin honge.
+            if (projection != null && projection.DistanceMeters <= threshold)
+            {
+                var stops = await RemainingRideStops.LoadAsync(_db, ride.RideShareId);
+                int optionalPrefix = stops.TakeWhile(s =>
+                    !s.BookingId.HasValue && s.StopType == "DriverStop").Count();
+                int passed = route.Legs.Count == stops.Count + 1
+                    ? VisualGuidanceCalculator.CountPassedDriverWaypoints(
+                        route, projection.AlongMeters, threshold, optionalPrefix)
+                    : 0;
+                if (passed > 0)
+                {
+                    _db.Set<RideEvent>().Add(new RideEvent
+                    {
+                        RideShareId = ride.RideShareId,
+                        UserId = ride.DriverUserId,
+                        EventType = "DriverWaypointRetired",
+                        OccurredAt = DateTime.UtcNow,
+                        EventDataJson = JsonSerializer.Serialize(new
+                        {
+                            retiredDriverStopIds = stops.Take(passed).Select(s => s.StopoverId).ToList(),
+                            reason = "RouteProgress",
+                            capturedAt
+                        }, JsonOptions)
+                    });
+                    await RemainingRideStops.InvalidateEstimatesAsync(_db, ride.RideShareId);
+                    // Purani route dobara use na ho, cooldown ke dauran bhi nahin.
+                    state.RouteId = null;
+                    state.Status = "WaitingForRoute";
+                    state.ConsecutiveOffRoute = 0;
+                    state.LastOffRouteCapturedAt = null;
+                    driver.RouteProgressKm = null;
+                    // Sirf rowversion badalna; asal route aur fares barqarar hain.
+                    await _db.Database.ExecuteSqlInterpolatedAsync($@"
+                        UPDATE dbo.RideShare SET DepartureTime = DepartureTime
+                        WHERE RideShareId = {ride.RideShareId}");
+                    ride.RowVersion = (await ReadLockedRideAsync(ride.RideShareId))!.RowVersion;
+                    // Isi transaction mein remaining stops aur snapshot ko latest history milni chahiye.
+                    await _db.SaveChangesAsync();
+                    return true;
+                }
+            }
+
+            // Mandatory passenger stop cross karna ab bhi deviation hai
             if (projection != null && projection.DistanceMeters <= threshold &&
                 !VisualGuidanceCalculator.HasPassedPendingStop(
                     route, projection.AlongMeters, threshold))

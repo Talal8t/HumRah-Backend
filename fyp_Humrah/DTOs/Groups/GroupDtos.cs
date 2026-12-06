@@ -21,6 +21,14 @@ public class GroupDto
     public bool IsActive { get; set; }
     public bool CanManage { get; set; }
     public List<int> MemberUserIds { get; set; } = new();
+    // Sirf active members ke display names; private contact details nahi.
+    public List<GroupMemberDto> Members { get; set; } = new();
+}
+
+public class GroupMemberDto
+{
+    public int UserId { get; set; }
+    public string? FullName { get; set; }
 }
 
 public class GroupInviteDto
@@ -35,6 +43,9 @@ public class GroupInvitationDto
     public int GroupId { get; set; }
     public int SenderUserId { get; set; }
     public int ReceiverUserId { get; set; }
+    // Invitation screen ke liye display names; database columns nahi.
+    public string? GroupName { get; set; }
+    public string? SenderName { get; set; }
     public string Status { get; set; } = "";
     public DateTime? ExpiresAt { get; set; }
 }

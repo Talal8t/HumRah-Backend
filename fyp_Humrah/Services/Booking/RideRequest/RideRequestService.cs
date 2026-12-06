@@ -29,7 +29,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
     {
         private readonly customDbContext _db;
         private readonly TimeProvider _clock;
-        private DateTime Now=>_clock.GetUtcNow().UtcDateTime;
+        private DateTime Now => _clock.GetUtcNow().UtcDateTime;
 
         private readonly IRouteMatchingService _matching;
         private readonly IRoutingService _routing;
@@ -52,10 +52,10 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             IRealtimeService realtime,
             RideNotificationService rideNotifications,
             GroupRideAccessService groupAccess,
-            IMatchingFilterService filters,TimeProvider? clock=null)
+            IMatchingFilterService filters, TimeProvider? clock = null)
         {
             _db = db;
-            _clock=clock??TimeProvider.System;
+            _clock = clock ?? TimeProvider.System;
             _matching = matching;
             _routing = routing;
             _costService = costService;
@@ -80,8 +80,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 request.TripPlanId <= 0 ||
                 request.RideRowVersion == null ||
                 request.RideRowVersion.Length != 8 ||
-                request.AcceptedPreferenceAgreement == null ||
-                request.AcceptedPreferenceAgreement.Count == 0)
+                request.AcceptedPreferenceAgreement == null)
             {
                 throw new RideOperationException(
                     400,
@@ -416,11 +415,12 @@ namespace fyp_Humrah.Services.Booking.RideRequest
         // ==========================================
 
         public async Task<List<RideRequestResponseDto>>
-            GetMyRequestsAsync(int userId)
+    GetMyRequestsAsync(int userId)
         {
-            // User rider hai ya ride ka driver hai
             var requests = await _db.Set<RequestEntity>()
                 .AsNoTracking()
+
+                // Sirf logged-in user ki requests
                 .Where(r =>
                     r.RiderUserId == userId ||
                     _db.Set<RideShare>().Any(ride =>
@@ -428,6 +428,15 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                         ride.DriverUserId == userId
                     )
                 )
+
+                // Incomplete historical accepted/rejected
+                // requests ko current list se exclude karo
+                .Where(r =>
+                    r.TripPlanId != null ||
+                    (r.RequestStatus != "Accepted" &&
+                     r.RequestStatus != "Rejected")
+                )
+
                 .OrderByDescending(r => r.RequestedAt)
                 .ThenByDescending(r => r.RequestId)
                 .ToListAsync();
@@ -645,7 +654,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 await _db.Database.BeginTransactionAsync(
                     IsolationLevel.Serializable
                 );
-        await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
+            await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys);
 
             // Request aur participants retrieve karna
             var data =
@@ -843,16 +852,31 @@ namespace fyp_Humrah.Services.Booking.RideRequest
         private static Dictionary<int, bool> ReadAgreement(
             string? json)
         {
+            // Missing agreement aur empty agreement alag hain
             if (string.IsNullOrWhiteSpace(json))
             {
-                return new Dictionary<int, bool>();
+                throw new RideOperationException(
+                    409,
+                    "Journey agreement is missing."
+                );
             }
 
             try
             {
-                return JsonSerializer.Deserialize<
-                    Dictionary<int, bool>>(json)
-                    ?? new Dictionary<int, bool>();
+                var result = JsonSerializer.Deserialize<
+                    Dictionary<int, bool>>(json);
+
+                // JSON null valid agreement nahi hai
+                if (result == null)
+                {
+                    throw new RideOperationException(
+                        409,
+                        "Saved journey agreement is invalid."
+                    );
+                }
+
+                // Empty dictionary {} bhi valid agreement hai
+                return result;
             }
             catch (JsonException)
             {
@@ -862,7 +886,17 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 );
             }
         }
+        // Purane requests display karne ke liye
+        private static Dictionary<int, bool> ReadAgreementForDisplay(
+            string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return new Dictionary<int, bool>();
+            }
 
+            return ReadAgreement(json);
+        }
 
         // ==========================================
         // 10. FIND REQUEST RECIPIENT
@@ -1017,10 +1051,9 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 RequestedAt =
                     ReadUtcTime(request.RequestedAt),
 
-                PreferenceAgreement =
-                    ReadAgreement(
-                        request.PreferenceAgreementJson
-                    ),
+                PreferenceAgreement = ReadAgreementForDisplay(
+    request.PreferenceAgreementJson
+),
 
                 EstimatedAmount =
                     calculation?.EstimatedAmount,

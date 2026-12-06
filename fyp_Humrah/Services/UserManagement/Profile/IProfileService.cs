@@ -43,6 +43,6 @@ namespace fyp_Humrah.Services.UserManagement.Profile
 
         Task<DriverPreferenceResult> SaveDriverPreferencesAsync(int userId,SaveDriverPreferencesDto request);
 
-
+        Task<List<DriverPreferenceDto>>GetDriverJourneyPreferencesAsync(int userId);
     }
 }

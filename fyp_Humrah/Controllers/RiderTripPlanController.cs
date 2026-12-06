@@ -198,5 +198,20 @@ namespace fyp_Humrah.Controllers
                 );
             }
         }
+        [HttpGet("smoking-preference")]
+        public Task<IActionResult> GetSmokingPreference()
+        {
+            return ExecuteAsync(async userId =>
+            {
+                int preferenceId =
+                    await _tripPlanService
+                        .GetSmokingPreferenceIdAsync();
+
+                return Ok(new
+                {
+                    preferenceId = preferenceId
+                });
+            });
+        }
     }
 }
