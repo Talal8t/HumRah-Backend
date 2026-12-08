@@ -63,9 +63,10 @@ if($id){
     Check 'Scheduled plan SQL' '2,1' "$($row.RequiredSeats),$($row.LuggageBags)"
     Check 'Read own plan' 200 (Api GET "$path/$id" $null $t).Status
     Check 'Read foreign plan' 404 (Api GET "$path/$id" $null $b.accessToken).Status
-    Check 'Update foreign plan' 404 (Api PUT "$path/$id" $plan $b.accessToken).Status
+    Check 'Foreign persisted plan editing is disabled' 403 (Api PUT "$path/$id" $plan $b.accessToken).Status
     $plan.luggageBags=2
-    Check 'Update own plan' 200 (Api PUT "$path/$id" $plan $t).Status ((Read-RegistrationSql 'SELECT LuggageBags FROM dbo.RiderTripPlan WHERE TripPlanId=@id' @{id=$id}).LuggageBags -eq 2)
+    # Persisted plan edit nahi hona chahiye; pehli luggage value barqarar rahe.
+    Check 'Own persisted plan editing is disabled' 403 (Api PUT "$path/$id" $plan $t).Status ((Read-RegistrationSql 'SELECT LuggageBags FROM dbo.RiderTripPlan WHERE TripPlanId=@id' @{id=$id}).LuggageBags -eq 1)
     Check 'Foreign matching access' 404 (Api GET "/api/matching/rider/$id/rides" $null $b.accessToken).Status
     $matches=Api GET "/api/matching/rider/$id/rides" $null $t
     $available=Read-RegistrationSql "SELECT COUNT(*) AS N FROM dbo.RideShare WHERE RideStatus='Published'"

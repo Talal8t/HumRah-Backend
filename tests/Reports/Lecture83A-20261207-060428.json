@@ -1,0 +1,65 @@
+{
+    "Checks":  [
+                   {
+                       "Scenario":  "Driver mode remains available",
+                       "Expected":  204,
+                       "Actual":  204,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Scenario":  "Existing multipart demo verification",
+                       "Expected":  200,
+                       "Actual":  200,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Scenario":  "Existing local routing",
+                       "Expected":  200,
+                       "Actual":  200,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Scenario":  "Existing waypoint routing",
+                       "Expected":  200,
+                       "Actual":  200,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Scenario":  "Publish ride with stored waypoint",
+                       "Expected":  true,
+                       "Actual":  true,
+                       "Status":  "PASS"
+                   },
+                   {
+                       "Scenario":  "Remaining fixture workflow",
+                       "Expected":  "completed",
+                       "Actual":  "MethodInvocationException",
+                       "Status":  "BLOCKED",
+                       "Line":  15,
+                       "Reason":  "Exception calling \"ExecuteReader\" with \"0\" argument(s): \"Incorrect syntax near the keyword \u0027RowCount\u0027.\""
+                   }
+               ],
+    "Fixtures":  {
+                     "Users":  [
+                                   779,
+                                   780,
+                                   781
+                               ],
+                     "Rides":  [
+                                   167
+                               ],
+                     "Plans":  [
+                                   288
+                               ],
+                     "Requests":  [
+
+                                  ],
+                     "Bookings":  [
+
+                                  ],
+                     "SetupChanges":  [
+
+                                      ]
+                 },
+    "CreatedUtc":  "2026-12-07T06:04:52.8670114Z"
+}

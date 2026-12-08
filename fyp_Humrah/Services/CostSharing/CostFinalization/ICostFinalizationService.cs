@@ -9,7 +9,7 @@ namespace fyp_Humrah.Services.CostSharing.CostFinalization
         Task<RideCostCalculation> CreateEstimateAsync(
             int requestId,
             FareQuoteDto quote,
-            decimal maximumAcceptedAmount
+            decimal? maximumAcceptedAmount
         );
 
         // Booking accept hone par amount lock karna

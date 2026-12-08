@@ -107,28 +107,15 @@ namespace fyp_Humrah.Controllers
         // ==========================================
 
         [HttpPut("{tripPlanId:int}")]
-        public Task<IActionResult> UpdateTripPlan(
+        public IActionResult UpdateTripPlan(
             int tripPlanId,
             [FromBody] CreateTripPlanDto request)
         {
-            return ExecuteAsync(async userId =>
+            // Published record edit nahi hoga; cancel karke naya record banao.
+            // Purana route compatibility ke liye hai; mutation service call nahi karni.
+            return StatusCode(403, new
             {
-                var plan = await _tripPlanService
-                    .UpdateTripPlanAsync(
-                        userId,
-                        tripPlanId,
-                        request
-                    );
-
-                if (plan == null)
-                {
-                    return NotFound(new
-                    {
-                        message = "Trip plan not found."
-                    });
-                }
-
-                return Ok(plan);
+                message = "Existing trip plans cannot be edited. Cancel the trip plan and create a new one."
             });
         }
 

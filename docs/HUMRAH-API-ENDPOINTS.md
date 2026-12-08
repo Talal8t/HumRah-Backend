@@ -22,6 +22,8 @@ Examples and activation contracts: [Completion guide](HUMRAH-COMPLETION.md). Exi
 | GET | /api/driver/documents/{documentId:int}/file | documentId: Int32 | DriverDocumentsController.GetDocumentFile |
 | GET | /api/driver/rides |  | DriverRideController.GetMyRides |
 | GET | /api/driver/rides/{rideId:int} | rideId: Int32 | DriverRideController.GetRideById |
+| GET | /api/driver/rides/{rideId:int}/finances | rideId: Int32 | DriverFinancialSummaryController.GetFinances |
+| GET | /api/driver/rides/estimate | distanceKm: Decimal | DriverRideController.EstimateCost |
 | GET | /api/driver/vehicles |  | DriverVehiclesController.GetMyVehicles |
 | GET | /api/driver/vehicles/{vehicleId:int} | vehicleId: Int32 | DriverVehiclesController.GetVehicleById |
 | GET | /api/driver/vehicles/{vehicleId:int}/documents | vehicleId: Int32 | DriverVehiclesController.Documents |
@@ -41,6 +43,7 @@ Examples and activation contracts: [Completion guide](HUMRAH-COMPLETION.md). Exi
 | GET | /api/notifications/{id:int} | id: Int32 | NotificationController.GetById |
 | GET | /api/notifications/unread-count |  | NotificationController.GetUnreadCount |
 | GET | /api/profile/driver/activity |  | ProfileActivityController.GetDriverActivity |
+| GET | /api/Profile/driver/journey-preferences |  | ProfileController.GetDriverJourneyPreferences |
 | GET | /api/Profile/driver/preferences |  | ProfileController.GetDriverPreferences |
 | GET | /api/Profile/emergency-contacts |  | ProfileController.GetEmergencyContacts |
 | GET | /api/Profile/me |  | ProfileController.GetMyProfile |
@@ -58,10 +61,12 @@ Examples and activation contracts: [Completion guide](HUMRAH-COMPLETION.md). Exi
 | GET | /api/ride-requests/{requestId:int}/preview | requestId: Int32 | RideRequestController.Preview |
 | GET | /api/rider/trip-plans |  | RiderTripPlanController.GetMyTripPlans |
 | GET | /api/rider/trip-plans/{tripPlanId:int} | tripPlanId: Int32 | RiderTripPlanController.GetTripPlanById |
+| GET | /api/rider/trip-plans/smoking-preference |  | RiderTripPlanController.GetSmokingPreference |
 | GET | /api/rides/{rideId:int}/lifecycle | rideId: Int32 | RideLifecycleController.GetState |
 | GET | /api/rides/{rideId:int}/tracking | rideId: Int32 | RideTrackingController.GetTracking |
 | GET | /api/rides/{rideId:int}/tracking/navigation | rideId: Int32 | RideNavigationController.Get |
 | GET | /api/rides/{rideId:int}/tracking/pickup-eta | rideId: Int32 | PickupEtaController.Get |
+| GET | /api/routing/limits |  | RoutingController.GetLimits |
 | GET | /api/safety/issues |  | SafetyController.MyIssues |
 | GET | /api/safety/shares |  | JourneySharingController.List |
 | GET | /api/tiles/{zoom:int}/{x:int}/{y:int}.pbf | zoom: Int32, x: Int32, y: Int32 | TilesController.GetTile |

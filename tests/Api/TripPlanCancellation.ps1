@@ -85,7 +85,7 @@ Expect 'Cancelled state persisted' (PlanStatus $tid) 'Cancelled'
 $tid = NewPlan
 $request = NewRequest $tid $rt
 Expect 'Reject fixture request' (Api PATCH "/api/ride-requests/$($request.Id)/reject" $null $dt).Status 200
-Expect 'Editing still rejects historical requests' (Api PUT "/api/rider/trip-plans/$tid" $planBody $rt).Status 409
+Expect 'Editing is disabled even with historical requests' (Api PUT "/api/rider/trip-plans/$tid" $planBody $rt).Status 403
 Expect 'Cancel trip with rejected request' (Cancel $tid $rt).Status 200
 Expect 'Rejection preserved' (RequestStatus $request.Id) 'Rejected'
 

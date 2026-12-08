@@ -14,6 +14,13 @@ namespace fyp_Humrah.DTOs.RideRequest
 
         public int RiderUserId { get; set; }
 
+        public string RiderName { get; set; } = "";
+        public string DriverName { get; set; } = "";
+        public int? BookingId { get; set; }
+        public DateTimeOffset? ExpiresAt { get; set; }
+        public decimal? MaximumAmount { get; set; }
+        public decimal? SharedDistanceKm { get; set; }
+
         // Kis user ne request initiate ki
         public int InitiatedByUserId { get; set; }
 

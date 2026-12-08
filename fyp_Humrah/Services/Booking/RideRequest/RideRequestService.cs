@@ -370,23 +370,12 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             // RequestId generate karne ke liye save karna
             await _db.SaveChangesAsync(cancellationToken);
 
-            RideCostCalculation? calculation = null;
-
-            // Sirf rider initiated request mein
-            // accepted maximum pehle se available hai
-            if (riderInitiated)
-            {
-                calculation =
-                    await _costService.CreateEstimateAsync(
-                        entity.RequestId,
-                        match.Fare,
-                        request.MaximumAcceptedAmount!.Value
-                    );
-
-                await _db.SaveChangesAsync(
-                    cancellationToken
-                );
-            }
+            // Dono directions ka authoritative estimate save karo.
+            // Driver invitation mein rider ki accepted maximum abhi null rahegi.
+            var calculation = await _costService.CreateEstimateAsync(
+                entity.RequestId, match.Fare,
+                riderInitiated ? request.MaximumAcceptedAmount : null);
+            await _db.SaveChangesAsync(cancellationToken);
 
             // Request aur notification dono same transaction mein commit hon.
             await _rideNotifications.RequestAsync(entity, ride, "created");
@@ -400,13 +389,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             // Request database mein commit ho gayi, ab dono users ko hint.
             await _realtime.RequestChangedAsync(entity.RequestId);
 
-            return MapResponse(
-                entity,
-                ride,
-                plan,
-                calculation,
-                userId
-            );
+            return await GetByIdAsync(userId, entity.RequestId);
         }
 
 
@@ -480,13 +463,18 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                         c.RequestId == requestId
                     );
 
-            return MapResponse(
-                data.Request,
-                data.Ride,
-                data.Plan,
-                calculation,
-                userId
-            );
+            var response = MapResponse(data.Request, data.Ride, data.Plan, calculation, userId);
+            // Sirf authorized journey participants ke public display names chahiye.
+            var names = await _db.Set<User>().AsNoTracking()
+                .Where(u => u.UserId == data.Request.RiderUserId || u.UserId == data.Ride.DriverUserId)
+                .Select(u => new { u.UserId, u.FullName }).ToDictionaryAsync(u => u.UserId);
+            if (names.TryGetValue(data.Request.RiderUserId!.Value, out var rider))
+                response.RiderName = rider.FullName ?? "";
+            if (names.TryGetValue(data.Ride.DriverUserId!.Value, out var driver))
+                response.DriverName = driver.FullName ?? "";
+            response.BookingId = await _db.Set<RideBooking>().AsNoTracking()
+                .Where(b => b.RequestId == requestId).Select(b => (int?)b.BookingId).FirstOrDefaultAsync();
+            return response;
         }
 
 
@@ -701,7 +689,8 @@ namespace fyp_Humrah.Services.Booking.RideRequest
             }
 
             // Accepted booking ko is method se cancel nahi karna
-            if (request.RequestStatus != "Pending")
+            if (request.RequestStatus != "Pending" ||
+                GetEffectiveStatus(request, data.Ride, data.Plan) != "Pending")
             {
                 throw new RideOperationException(
                     409,
@@ -1058,6 +1047,10 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                 EstimatedAmount =
                     calculation?.EstimatedAmount,
 
+                MaximumAmount = ReadQuotedMaximum(calculation),
+                SharedDistanceKm = calculation?.SharedDistanceKm,
+                ExpiresAt = ReadRequestExpiry(ride, plan),
+
                 MaximumAcceptedAmount =
                     calculation?.MaximumAcceptedAmount,
 
@@ -1084,7 +1077,7 @@ namespace fyp_Humrah.Services.Booking.RideRequest
                     currentUserId == recipientId,
 
                 CanCancel =
-                    request.RequestStatus == "Pending" &&
+                    pending &&
                     currentUserId ==
                         request.InitiatedByUserId
             };
@@ -1094,6 +1087,29 @@ namespace fyp_Humrah.Services.Booking.RideRequest
         // ==========================================
         // 13. READ COORDINATES
         // ==========================================
+
+        private static DateTimeOffset? ReadRequestExpiry(RideShare ride, RiderTripPlan plan)
+        {
+            var deadlines = new[] { ride.DepartureTime, plan.ExpiresAt, plan.DepartureWindowEnd }
+                .Where(t => t.HasValue).Select(t => t!.Value).ToArray();
+            return deadlines.Length == 0 ? null : ReadUtcTime(deadlines.Min());
+        }
+
+        // Saved quote ka maximum proposal hai, rider ki consent ya locked fare nahi.
+        private static decimal? ReadQuotedMaximum(RideCostCalculation? calculation)
+        {
+            if (string.IsNullOrWhiteSpace(calculation?.SegmentBreakdownJson)) return null;
+            try
+            {
+                using var doc = JsonDocument.Parse(calculation.SegmentBreakdownJson);
+                if ((doc.RootElement.TryGetProperty("maximumAmount", out var value) ||
+                     doc.RootElement.TryGetProperty("MaximumAmount", out value)) &&
+                    value.ValueKind == JsonValueKind.Number && value.TryGetDecimal(out var amount))
+                    return amount;
+            }
+            catch (JsonException) { /* Purana invalid snapshot ho toh amount invent na karo. */ }
+            return null;
+        }
 
         private static CoordinateDto? ReadCoordinate(
             decimal? latitude,

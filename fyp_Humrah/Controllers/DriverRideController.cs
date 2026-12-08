@@ -158,29 +158,15 @@ namespace fyp_Humrah.Controllers
         // ==========================================
 
         [HttpPut("{rideId:int}")]
-        public Task<IActionResult> UpdateRide(
+        public IActionResult UpdateRide(
             int rideId,
             [FromBody] UpdateRideRequestDto request)
         {
-            return ExecuteAsync(async userId =>
+            // Published record edit nahi hoga; cancel karke naya record banao.
+            // Purana route compatibility ke liye hai; mutation service call nahi karni.
+            return StatusCode(403, new
             {
-                var ride = await _rideService
-                    .UpdateRideAsync(
-                        userId,
-                        rideId,
-                        request,
-                        request.RowVersion
-                    );
-
-                if (ride == null)
-                {
-                    return NotFound(new
-                    {
-                        message = "Ride not found."
-                    });
-                }
-
-                return Ok(ride);
+                message = "Published rides cannot be edited. Cancel the ride and publish a new one."
             });
         }
 

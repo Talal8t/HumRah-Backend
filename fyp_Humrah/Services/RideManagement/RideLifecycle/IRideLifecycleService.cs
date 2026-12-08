@@ -4,6 +4,9 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
 {
     public interface IRideLifecycleService
     {
+        // Existing worker se server UTC ke mutabiq unstarted rides expire karna.
+        Task ExpireUnstartedAsync(CancellationToken ct = default);
+
         // Ride start karna
         Task StartAsync(
             int userId,

@@ -46,6 +46,7 @@ public class GroupInvitationDto
     // Invitation screen ke liye display names; database columns nahi.
     public string? GroupName { get; set; }
     public string? SenderName { get; set; }
+    public string? ReceiverName { get; set; }
     public string Status { get; set; } = "";
     public DateTime? ExpiresAt { get; set; }
 }
@@ -76,6 +77,7 @@ public class CreateGroupRouteDto
 
 public class GroupRouteDto : CreateGroupRouteDto
 {
+    public bool IsActive { get; set; }
     public int GroupRouteId { get; set; }
     public int GroupId { get; set; }
 }
@@ -96,6 +98,8 @@ public class CreateGroupScheduleDto
 
 public class GroupScheduleDto : CreateGroupScheduleDto
 {
+    public bool IsActive { get; set; }
+    public DateTime? NextDepartureUtc { get; set; }
     public int GroupScheduleId { get; set; }
     public int GroupId { get; set; }
 }

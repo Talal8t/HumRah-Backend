@@ -331,11 +331,12 @@ public class GroupService : IGroupService
             {
                 Invitation = i,
                 GroupName = i.Group == null ? null : i.Group.GroupName,
-                SenderName = i.SenderUser == null ? null : i.SenderUser.FullName
+                SenderName = i.SenderUser == null ? null : i.SenderUser.FullName,
+                ReceiverName = i.ReceiverUser == null ? null : i.ReceiverUser.FullName
             }).ToListAsync();
         // Sirf authenticated sender/receiver ki invitations ke display names.
         return rows.Select(i => MapInvitation(i.Invitation, i.GroupName,
-            i.SenderName)).ToList();
+            i.SenderName, i.ReceiverName)).ToList();
     }
 
     public async Task<GroupInvitationDto> RespondAsync(int userId,
@@ -413,11 +414,14 @@ public class GroupService : IGroupService
                 .Where(u => u.UserId == senderId)
                 .Select(u => u.FullName).SingleOrDefaultAsync();
         }
-        return MapInvitation(invitation, groupName, senderName);
+        var receiverName = await _db.Set<User>().AsNoTracking()
+            .Where(u => u.UserId == invitation.ReceiverUserId)
+            .Select(u => u.FullName).SingleOrDefaultAsync();
+        return MapInvitation(invitation, groupName, senderName, receiverName);
     }
 
     private GroupInvitationDto MapInvitation(GroupInvitation i,
-        string? groupName, string? senderName)
+        string? groupName, string? senderName, string? receiverName)
     {
         string status = i.InvitationStatus ?? "";
         if (status == "Pending" && (!i.ExpiresAt.HasValue ||
@@ -431,6 +435,7 @@ public class GroupService : IGroupService
             ReceiverUserId = i.ReceiverUserId ?? 0,
             GroupName = groupName,
             SenderName = senderName,
+            ReceiverName = receiverName,
             Status = status,
             ExpiresAt = i.ExpiresAt.HasValue ?
                 DateTime.SpecifyKind(i.ExpiresAt.Value, DateTimeKind.Utc) : null
@@ -533,6 +538,7 @@ public class GroupService : IGroupService
         {
             GroupRouteId = route.GroupRouteId,
             GroupId = route.GroupId ?? 0,
+            IsActive = route.IsActive == true,
             RouteName = route.RouteName ?? "",
             Origin = route.Origin ?? "",
             Destination = route.Destination ?? "",
@@ -627,11 +633,13 @@ public class GroupService : IGroupService
         return result;
     }
 
-    private static GroupScheduleDto MapSchedule(GroupSchedule s)
+    private GroupScheduleDto MapSchedule(GroupSchedule s)
     {
         return new GroupScheduleDto
         {
             GroupScheduleId = s.GroupScheduleId,
+            IsActive = s.IsActive == true,
+            NextDepartureUtc = NextScheduleDepartureUtc(s, Now),
             GroupId = s.GroupId ?? 0,
             GroupRouteId = s.GroupRouteId ?? 0,
             DaysOfWeekMask = s.DaysOfWeekMask ?? 0,
@@ -715,6 +723,28 @@ public class GroupService : IGroupService
                 "Open your group schedules to see current details.");
     }
 
+    // TimeOnly Pakistan ka local clock hai; UTC offset sirf occurrence banate waqt lagao.
+    public static DateTime? NextScheduleDepartureUtc(GroupSchedule schedule, DateTime nowUtc)
+    {
+        if (schedule.IsActive != true || !schedule.EffectiveFrom.HasValue ||
+            !schedule.DepartureTime.HasValue || !schedule.DaysOfWeekMask.HasValue) return null;
+        var today = DateOnly.FromDateTime(nowUtc.AddHours(5));
+        var start = today > schedule.EffectiveFrom.Value ? today : schedule.EffectiveFrom.Value;
+        for (int offset = 0; offset <= 7; offset++)
+        {
+            var day = start.AddDays(offset);
+            if (schedule.EffectiveUntil.HasValue && day > schedule.EffectiveUntil.Value) break;
+            int bit = 1 << (((int)day.DayOfWeek + 6) % 7);
+            if ((schedule.DaysOfWeekMask.Value & bit) == 0) continue;
+            var departure = ScheduleDepartureUtc(day, schedule.DepartureTime.Value);
+            if (departure >= nowUtc) return departure;
+        }
+        return null;
+    }
+
+    private static DateTime ScheduleDepartureUtc(DateOnly day, TimeOnly time) =>
+        day.ToDateTime(time, DateTimeKind.Utc).AddHours(-5);
+
     public async Task<List<GroupOccurrenceDto>> GetOccurrencesAsync(
         int userId, int groupId, int scheduleId, int days)
     {
@@ -764,7 +794,7 @@ public class GroupService : IGroupService
             result.Add(new GroupOccurrenceDto
             {
                 LocalDate = day,
-                DepartureUtc = day.ToDateTime(schedule.DepartureTime.Value, DateTimeKind.Utc).AddHours(-5),
+                DepartureUtc = ScheduleDepartureUtc(day, schedule.DepartureTime.Value),
                 Status = offers.Any(r => r.Status == "InProgress") ? "InProgress" :
                     offers.Any(r => r.Status == "Offered") ? "Offered" :
                     offers.Count > 0 ? "Completed" : "No driver yet",

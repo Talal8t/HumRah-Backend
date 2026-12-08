@@ -174,10 +174,12 @@ $rid=$raceRide.Data.rideShareId
 if($rid){
     $update=$ride.Clone();$update.rowVersion=$raceRide.Data.rowVersion
     $update.origin='Synthetic updated pickup'
-    Check 'Owner selects Rider before editing existing ride' 204 (Mode $dt 'Rider').Status
+    Check 'Owner selects Rider before prohibited edit attempt' 204 (Mode $dt 'Rider').Status
     $updated=Api PUT "/api/driver/rides/$rid" $update $dt
-    Check 'Existing ride update from Rider mode persists' 200 $updated.Status ((Read-RegistrationSql 'SELECT Origin FROM dbo.RideShare WHERE RideShareId=@id' @{id=$rid}).Origin -eq $update.origin)
-    Check 'Old ride RowVersion rejected' 409 (Api PUT "/api/driver/rides/$rid" $update $dt).Status
+    # Cancel aur republish rule har mode mein same hai; origin aur version nahi badalne.
+    $unchanged=Api GET "/api/driver/rides/$rid" $null $dt
+    Check 'Published ride editing from Rider mode is disabled' 403 $updated.Status ($unchanged.Data.origin -eq $ride.origin -and $unchanged.Data.rowVersion -eq $raceRide.Data.rowVersion)
+    Check 'Repeated published ride edit remains disabled' 403 (Api PUT "/api/driver/rides/$rid" $update $dt).Status
     Check 'Return to Driver for new publishing' 204 (Mode $dt 'Driver').Status
     $plan.departureWindowStart=$future.AddMinutes(-5).ToString('o')
     $plan.departureWindowEnd=$future.AddMinutes(25).ToString('o')
@@ -187,7 +189,8 @@ if($rid){
         $mid=$created.Data.tripPlanId
         $m=FindMatch $mid $rid $candidate.token
         if($m){
-            $stale=$m.PSObject.Copy();$stale.rideRowVersion=$raceRide.Data.rowVersion
+            # Blocked edit version nahi badalta; mismatch check ke liye alag valid 8-byte token do.
+            $stale=$m.PSObject.Copy();$stale.rideRowVersion=[Convert]::ToBase64String((New-Object byte[] 8))
             Check 'Request with stale matching RowVersion is rejected' 409 (NewRequest $stale $mid $candidate.token).Status
             $rr=NewRequest $m $mid $candidate.token
             Check 'Competing pending request created' 201 $rr.Status

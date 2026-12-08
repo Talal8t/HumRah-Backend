@@ -56,6 +56,8 @@ public partial class customDbContext : DbContext
     public virtual DbSet<Rating> Ratings { get; set; }
 
     public virtual DbSet<RideBooking> RideBookings { get; set; }
+    // Group chat messages ki table access karna.
+    public virtual DbSet<GroupMessage> GroupMessages { get; set; }
 
     public virtual DbSet<RideCostCalculation> RideCostCalculations { get; set; }
 
@@ -744,7 +746,59 @@ public partial class customDbContext : DbContext
                 .HasForeignKey<RideNavigationState>(e => e.RideShareId)
                 .OnDelete(DeleteBehavior.NoAction);
         });
+        modelBuilder.Entity<GroupMessage>(entity =>
+        {
+            // GroupMessage ka RideGroup ke saath relation.
+            entity.HasOne<RideGroup>()
+                .WithMany()
+                .HasForeignKey(e => e.GroupId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_GroupMessage_RideGroup");
 
+            // Message bhejne wale User ke saath relation.
+            entity.HasOne<User>()
+                .WithMany()
+                .HasForeignKey(e => e.SenderUserId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_GroupMessage_User");
+            // Actual SQL Server table ka naam.
+            entity.ToTable("GroupMessage", "dbo");
+
+            // Primary key.
+            entity.HasKey(e => e.GroupMessageId)
+                .HasName("PK_GroupMessage");
+
+            // Message ID database generate karega.
+            entity.Property(e => e.GroupMessageId)
+                .ValueGeneratedOnAdd();
+
+            // Message ki maximum length.
+            entity.Property(e => e.MessageText)
+                .HasMaxLength(500)
+                .IsRequired();
+
+            // Database timestamp ka default value.
+            entity.Property(e => e.SentAt)
+                .HasColumnType("datetime2(7)")
+                .HasDefaultValueSql("SYSUTCDATETIME()");
+
+            // Group messages retrieve karne ka index.
+            entity.HasIndex(e => new
+            {
+                e.GroupId,
+                e.GroupMessageId
+            })
+            .HasDatabaseName("IX_GroupMessage_Group_Message");
+
+            // Duplicate message save nahi hoga.
+            entity.HasIndex(e => new
+            {
+                e.SenderUserId,
+                e.ClientMessageId
+            })
+            .IsUnique()
+            .HasDatabaseName("UX_GroupMessage_Sender_ClientId");
+        });
         if (VehicleManagementEnabled)
         {
             modelBuilder.Entity<Vehicle>().Property(v=>v.VehicleType).HasMaxLength(10).IsUnicode(false);

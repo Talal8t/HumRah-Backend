@@ -53,6 +53,11 @@ namespace fyp_Humrah.Services.Common.Notifications
                         var reminders = reminderScope.ServiceProvider
                             .GetRequiredService<RideReminderService>();
                         await reminders.GenerateAsync(stop);
+                        // Alag scope: reminder ke tracked rows expiry mein mix na hon.
+                        using var expiryScope = _scopeFactory.CreateScope();
+                        var lifecycle = expiryScope.ServiceProvider.GetRequiredService<
+                            fyp_Humrah.Services.RideManagement.RideLifecycle.IRideLifecycleService>();
+                        await lifecycle.ExpireUnstartedAsync(stop);
                     }
 
                     await ExpireAttemptsAsync(stop);

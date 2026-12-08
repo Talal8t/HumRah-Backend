@@ -36,20 +36,17 @@ namespace fyp_Humrah.Services.CostSharing.CostFinalization
             CreateEstimateAsync(
                 int requestId,
                 FareQuoteDto quote,
-                decimal maximumAcceptedAmount)
+                decimal? maximumAcceptedAmount)
         {
             // Request aur fare aik transaction mein save hon
             EnsureTransaction();
 
             ValidateQuote(quote);
 
-            if (requestId <= 0 ||
-                maximumAcceptedAmount <
-                    quote.EstimatedAmount ||
-                maximumAcceptedAmount >
-                    quote.MaximumAmount ||
-                maximumAcceptedAmount !=
-                    Money(maximumAcceptedAmount))
+            if (requestId <= 0 || (maximumAcceptedAmount.HasValue &&
+                (maximumAcceptedAmount.Value < quote.EstimatedAmount ||
+                 maximumAcceptedAmount.Value > quote.MaximumAmount ||
+                 maximumAcceptedAmount.Value != Money(maximumAcceptedAmount.Value))))
             {
                 throw new RideOperationException(
                     400,
@@ -73,25 +70,25 @@ namespace fyp_Humrah.Services.CostSharing.CostFinalization
             }
 
             // Duplicate cost calculation prevent karna
-            bool alreadyExists =
-                await _db.Set<RideCostCalculation>()
-                    .AnyAsync(c =>
-                        c.RequestId == requestId
-                    );
+            var existing = await _db.Set<RideCostCalculation>()
+                .SingleOrDefaultAsync(c => c.RequestId == requestId);
+            var request = await _db.Set<RideRequest>().AsNoTracking()
+                .SingleAsync(r => r.RequestId == requestId);
+            bool driverInvitation = request.InitiatedByUserId != request.RiderUserId;
 
-            if (alreadyExists)
-            {
-                throw new RideOperationException(
-                    409,
-                    "Cost calculation already exists."
-                );
-            }
+            // Driver sirf estimate bhejta hai; maximum ki razamandi rider acceptance par dega.
+            if (!maximumAcceptedAmount.HasValue && !driverInvitation)
+                throw new RideOperationException(400, "Rider fare consent is required.");
+            if (existing != null &&
+                (!driverInvitation || existing.CalculationStatus != "Estimated" ||
+                 existing.MaximumAcceptedAmount.HasValue || !maximumAcceptedAmount.HasValue))
+                throw new RideOperationException(409, "Cost calculation already exists.");
+            if (existing != null && existing.JourneyCostSnapshot != quote.JourneyCostSnapshot)
+                throw new RideOperationException(409, "Journey cost has changed.");
 
-            RideCostCalculation calculation =
-                new RideCostCalculation();
-
-            calculation.RequestId =
-                requestId;
+            // Acceptance mein provisional row ko update karo; doosri estimate row na banao.
+            RideCostCalculation calculation = existing ?? new RideCostCalculation();
+            calculation.RequestId = requestId;
 
             calculation.CalculationStatus =
                 "Estimated";
@@ -106,8 +103,8 @@ namespace fyp_Humrah.Services.CostSharing.CostFinalization
             calculation.MaximumAcceptedAmount =
                 maximumAcceptedAmount;
 
-            calculation.CurrentAmount =
-                quote.EstimatedAmount;
+            calculation.CurrentAmount = maximumAcceptedAmount.HasValue
+                ? quote.EstimatedAmount : null;
 
             calculation.SharedDistanceKm =
                 quote.SharedDistanceKm;
@@ -129,8 +126,8 @@ namespace fyp_Humrah.Services.CostSharing.CostFinalization
             calculation.LastCalculatedAt =
                 DateTime.UtcNow;
 
-            _db.Set<RideCostCalculation>()
-                .Add(calculation);
+            if (existing == null)
+                _db.Set<RideCostCalculation>().Add(calculation);
 
             // SaveChanges parent service karegi
             return calculation;

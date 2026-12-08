@@ -55,7 +55,7 @@ namespace fyp_Humrah.Services.Common.Notifications
                     target = rider;
                     type = "RideRequestExpired";
                     title = "Ride request expired";
-                    message = "The ride started before the pending request was accepted.";
+                    message = "The ride is no longer accepting this pending request.";
                     break;
                 case "ride-cancelled":
                     // Driver ki cancelled ride ki pending request close ho gayi.
@@ -69,6 +69,11 @@ namespace fyp_Humrah.Services.Common.Notifications
             await AddAsync(target, ride.RideShareId, null, null,
                 $"request:{request.RequestId}:{action}", type, title, message);
         }
+
+        public Task RideExpiredAsync(RideShare ride) => AddAsync(
+            ride.DriverUserId!.Value, ride.RideShareId, null, null,
+            $"ride:{ride.RideShareId}:expired", "RideExpired", "Ride expired",
+            "The unbooked ride passed its departure time. Publish a new ride to travel.");
 
         // Booking confirm par driver aur rider dono ko durable item.
         public async Task BookingConfirmedAsync(RideShare ride, RideBooking booking)

@@ -205,6 +205,59 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             return keys;
         }
 
+        // Matching ka existing cutoff departure hai. Booked rides ko khud se cancel na karein.
+        public static bool ShouldExpireUnbooked(RideShare ride, DateTime nowUtc, bool hasActiveBooking) =>
+            ride.RideStatus == "Scheduled" && ride.DepartureTime.HasValue &&
+            ride.DepartureTime.Value <= nowUtc && !hasActiveBooking;
+
+        public async Task ExpireUnstartedAsync(CancellationToken ct = default)
+        {
+            DateTime cutoff = DateTime.UtcNow;
+            var candidates = await _db.Set<RideShare>().AsNoTracking()
+                .Where(r => r.RideStatus == "Scheduled" && r.DriverUserId.HasValue &&
+                    r.DepartureTime <= cutoff &&
+                    (!_db.Set<RideBooking>().Any(b => b.RideShareId == r.RideShareId &&
+                        (b.BookingStatus == "Confirmed" || b.BookingStatus == "Arrived" || b.BookingStatus == "PickedUp")) ||
+                     _db.Set<RequestEntity>().Any(q => q.RideShareId == r.RideShareId && q.RequestStatus == "Pending")))
+                .OrderBy(r => r.DepartureTime).ThenBy(r => r.RideShareId)
+                .Select(r => new { r.RideShareId, DriverId = r.DriverUserId!.Value })
+                .Take(100).ToListAsync(ct);
+            foreach (var candidate in candidates)
+            {
+                ct.ThrowIfCancellationRequested();
+                var keys = await ReadJourneyKeysAsync(candidate.DriverId, candidate.RideShareId);
+                using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+                await HumrahWriteCoordinator.AcquireResourcesAsync(_db, keys, ct);
+                var freshKeys = await ReadJourneyKeysAsync(candidate.DriverId, candidate.RideShareId);
+                if (!freshKeys.SetEquals(keys)) { await tx.RollbackAsync(ct); _db.ChangeTracker.Clear(); continue; }
+                var ride = await LockRideAsync(candidate.RideShareId);
+                DateTime now = DateTime.UtcNow;
+                if (ride.RideStatus != "Scheduled" || !ride.DepartureTime.HasValue || ride.DepartureTime > now)
+                { await tx.CommitAsync(ct); _db.ChangeTracker.Clear(); continue; }
+                bool booked = await _db.Set<RideBooking>().AnyAsync(b => b.RideShareId == ride.RideShareId &&
+                    (b.BookingStatus == "Confirmed" || b.BookingStatus == "Arrived" || b.BookingStatus == "PickedUp"), ct);
+                var pending = await _db.Set<RequestEntity>().Where(q =>
+                    q.RideShareId == ride.RideShareId && q.RequestStatus == "Pending").ToListAsync(ct);
+                foreach (var request in pending)
+                {
+                    request.RequestStatus = "Expired";
+                    await _rideNotifications.RequestAsync(request, ride, "expired");
+                }
+                bool expired = ShouldExpireUnbooked(ride, now, booked);
+                if (expired)
+                {
+                    ride.RideStatus = "Expired";
+                    await RemainingRideStops.InvalidateEstimatesAsync(_db, ride.RideShareId);
+                    await _rideNotifications.RideExpiredAsync(ride);
+                }
+                // Koi booking, seat ya locked fare tabdeel nahi hota; physical event bhi nahi banta.
+                await _db.SaveChangesAsync(ct);
+                await tx.CommitAsync(ct);
+                if (expired || pending.Count > 0) await _realtime.LifecycleChangedAsync(ride.RideShareId);
+                _db.ChangeTracker.Clear();
+            }
+        }
+
         public async Task<RideLifecycleDto> ChangeRideAsync(
             int userId,
             int rideId,
@@ -362,6 +415,12 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
             }
 
             DateTime now = DateTime.UtcNow;
+
+            bool hasActiveBooking = await _db.Set<RideBooking>().AnyAsync(b =>
+                b.RideShareId == ride.RideShareId && (b.BookingStatus == "Confirmed" ||
+                    b.BookingStatus == "Arrived" || b.BookingStatus == "PickedUp"));
+            if (ShouldExpireUnbooked(ride, now, hasActiveBooking))
+                throw new RideOperationException(409, "This unbooked ride has expired.");
 
             // Driver kitni jaldi ride start kar sakta hai
             DateTime earliestStart =
@@ -1496,6 +1555,7 @@ namespace fyp_Humrah.Services.RideManagement.RideLifecycle
                 CanStart =
                     isDriver &&
                     scheduled &&
+                    !ShouldExpireUnbooked(ride, now, bookings.Any(b => b.BookingStatus == "Confirmed" || b.BookingStatus == "Arrived" || b.BookingStatus == "PickedUp")) &&
                     ride.DepartureTime.HasValue &&
                     now >= ride.DepartureTime.Value.AddMinutes(
                         -_timing.EarlyStartMinutes

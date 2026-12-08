@@ -223,10 +223,15 @@ namespace fyp_Humrah.Services.Common.RealTime
         // Yeh public hub method nahi hai; sirf trusted backend call kare.
         public Task UserChangedAsync(int userId, string resource)
         {
-            // Sirf trusted server-side refresh resource allow karna.
-            if (resource != "Notifications" && resource != "Messages" &&
-                resource != "Groups" && resource != "GroupInvitations")
+            // Sirf trusted refresh events allow karo.
+            if (resource != "Notifications" &&
+                resource != "Messages" &&
+                resource != "Groups" &&
+                resource != "GroupInvitations" &&
+                resource != "GroupMessages")
+            {
                 throw new ArgumentException("Invalid user resource.");
+            }
 
             return PublishAsync(resource, db =>
                 Task.FromResult(new List<int> { userId }));
